@@ -1,0 +1,8575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fr" sourcelanguage="en">
+<context>
+    <name>AppFace</name>
+    <message>
+        <location filename="../qml/components/AppFace.qml" line="189"/>
+        <location filename="../qml/components/InfobarBanner.qml" line="83"/>
+        <source>Infobar</source>
+        <translation>Barre d’infos</translation>
+    </message>
+</context>
+<context>
+    <name>AppTile</name>
+    <message>
+        <source>Add an app</source>
+        <translation type="vanished">Ajouter une application</translation>
+    </message>
+</context>
+<context>
+    <name>Apps</name>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="153"/>
+        <source>All</source>
+        <translation>Toutes</translation>
+    </message>
+    <message>
+        <source>Built-in</source>
+        <translation type="vanished">Intégrées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="45"/>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="45"/>
+        <source>Sand</source>
+        <translation>Sable</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="45"/>
+        <source>Midnight</source>
+        <translation>Minuit</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="54"/>
+        <location filename="../qml/screens/Apps.qml" line="82"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="55"/>
+        <location filename="../qml/screens/Apps.qml" line="83"/>
+        <source>Box health</source>
+        <translation>Santé du récepteur</translation>
+    </message>
+    <message>
+        <source>All apps</source>
+        <translation type="vanished">Toutes les applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="154"/>
+        <location filename="../qml/screens/Apps.qml" line="199"/>
+        <source>%1 apps</source>
+        <translation>Applications %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="157"/>
+        <location filename="../qml/screens/Apps.qml" line="211"/>
+        <source>Modules</source>
+        <translation>Modules</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="155"/>
+        <location filename="../qml/screens/Apps.qml" line="201"/>
+        <source>Enigma2 plugins</source>
+        <translation>Plugins Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="148"/>
+        <source>Enigma2 plugins show here once the box has a newer %1 bridge.</source>
+        <translation>Les plugins Enigma2 s’affichent ici quand le récepteur a un pont %1 plus récent.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="150"/>
+        <source>No Enigma2 plugins on this box yet.</source>
+        <translation>Aucun plugin Enigma2 sur ce récepteur pour l’instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="125"/>
+        <location filename="../qml/screens/Apps.qml" line="149"/>
+        <location filename="../qml/screens/Apps.qml" line="288"/>
+        <location filename="../qml/screens/Apps.qml" line="299"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="338"/>
+        <source>Skins</source>
+        <translation>Habillages</translation>
+    </message>
+    <message>
+        <source>Get apps</source>
+        <translation type="vanished">Obtenir des applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="663"/>
+        <location filename="../qml/screens/Apps.qml" line="1832"/>
+        <source>On Home</source>
+        <translation>Sur l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="680"/>
+        <source>%1 app</source>
+        <translation>Application %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="681"/>
+        <source>Enigma2 plugin · opens in its own look</source>
+        <translation>Plugin Enigma2 · s&apos;ouvre dans son propre style</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="682"/>
+        <source>Module</source>
+        <translation>Module</translation>
+    </message>
+    <message>
+        <source>%1 apps · %2 on My apps</source>
+        <translation type="vanished">%1 applications · %2 affichées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1180"/>
+        <source>Soon</source>
+        <translation>Bientôt</translation>
+    </message>
+    <message>
+        <source>More apps from %1</source>
+        <translation type="vanished">Plus d’applications de %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="514"/>
+        <source>Coming later: apps checked and signed by %1.</source>
+        <translation>Bientôt : des applications vérifiées et signées par %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1745"/>
+        <source>Left or OK: go to the apps</source>
+        <translation>Gauche ou OK : aller aux applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1745"/>
+        <source>Right or OK: go to the apps</source>
+        <translation>Droite ou OK : aller aux applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="757"/>
+        <location filename="../qml/screens/Apps.qml" line="769"/>
+        <source>IPTV is switched off for this profile. Switch it on in Settings &gt; Apps.</source>
+        <translation>L’IPTV est désactivée pour ce profil. Activez-la dans Réglages &gt; Applications.</translation>
+    </message>
+    <message>
+        <source>The app store comes after the beta.</source>
+        <translation type="vanished">La boutique d’applications arrive après la bêta.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="663"/>
+        <source>Off</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <source>On My apps</source>
+        <translation type="vanished">Dans Mes applications</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation type="vanished">Masquée</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation type="vanished">Activé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/InfobarBanner.qml" line="305"/>
+        <location filename="../qml/screens/Apps.qml" line="666"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
+        <location filename="../qml/screens/Apps.qml" line="811"/>
+        <source>In use</source>
+        <translation>Utilisé</translation>
+    </message>
+    <message>
+        <source>Installed apps</source>
+        <translation type="vanished">Applications installées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="931"/>
+        <source>My apps</source>
+        <translation>Mes applications</translation>
+    </message>
+    <message>
+        <source>On / off</source>
+        <translation type="vanished">Activer / désactiver</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="777"/>
+        <location filename="../qml/screens/Apps.qml" line="778"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="849"/>
+        <source>Use</source>
+        <translation>Utiliser</translation>
+    </message>
+    <message>
+        <source>Hide from My apps</source>
+        <translation type="vanished">Retirer de Mes applications</translation>
+    </message>
+    <message>
+        <source>Show on My apps</source>
+        <translation type="vanished">Afficher dans Mes applications</translation>
+    </message>
+    <message>
+        <source>Needs a newer box</source>
+        <translation type="vanished">Box plus récente requise</translation>
+    </message>
+    <message>
+        <source>No accounts yet</source>
+        <translation type="vanished">Aucun compte</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n account(s)</source>
+        <translation type="vanished">
+            <numerusform>%n compte</numerusform>
+            <numerusform>%n comptes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Skin · in use</source>
+        <translation type="vanished">Habillage · utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="683"/>
+        <source>Skin</source>
+        <translation>Habillage</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="759"/>
+        <source>IPTV needs a newer %1 bridge on the box. Install the newest image.</source>
+        <translation>L&apos;IPTV nécessite un pont %1 plus récent sur la box. Installez la dernière image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="730"/>
+        <source>This skin is already in use.</source>
+        <translation>Cet habillage est déjà utilisé.</translation>
+    </message>
+    <message>
+        <source>No infobars in the store right now. The built-in ones are in Settings &gt; Interface &gt; Infobar style.</source>
+        <translation type="vanished">Aucune barre d’infos dans la boutique pour le moment. Les barres intégrées se trouvent dans Réglages &gt; Interface &gt; Style de barre d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="143"/>
+        <source>Showing the list from your last visit (%1). Downloading needs the internet.</source>
+        <translation>Liste de votre dernière visite (%1). Le téléchargement nécessite Internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="131"/>
+        <location filename="../qml/screens/Apps.qml" line="156"/>
+        <location filename="../qml/screens/Apps.qml" line="206"/>
+        <source>Infobars</source>
+        <translation>Barres d’infos</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="521"/>
+        <location filename="../qml/screens/Apps.qml" line="779"/>
+        <source>Try again</source>
+        <translation>Réessayer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="668"/>
+        <location filename="../qml/screens/Apps.qml" line="809"/>
+        <source>Downloading…</source>
+        <translation>Téléchargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="373"/>
+        <location filename="../qml/screens/Apps.qml" line="669"/>
+        <location filename="../qml/screens/Apps.qml" line="809"/>
+        <source>Removing…</source>
+        <translation>Suppression…</translation>
+    </message>
+    <message>
+        <source>In the store</source>
+        <translation type="vanished">Dans la boutique</translation>
+    </message>
+    <message>
+        <source>Infobar style · built in</source>
+        <translation type="vanished">Style de barre d’infos · intégré</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="684"/>
+        <source>Infobar style</source>
+        <translation>Style de barre d’infos</translation>
+    </message>
+    <message>
+        <source>Infobar style · downloaded</source>
+        <translation type="vanished">Style de barre d’infos · téléchargé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="733"/>
+        <source>Skin changed to %1.</source>
+        <translation>Habillage changé : %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="742"/>
+        <source>%1 is being downloaded. It takes a moment.</source>
+        <translation>%1 est en cours de téléchargement. Cela prend un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="745"/>
+        <source>The box cannot download now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas télécharger maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="746"/>
+        <source>Downloading %1…</source>
+        <translation>Téléchargement de %1…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="749"/>
+        <location filename="../qml/screens/Apps.qml" line="834"/>
+        <source>This infobar is already in use.</source>
+        <translation>Cette barre d’infos est déjà utilisée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="751"/>
+        <source>Infobar style changed to %1.</source>
+        <translation>Style de barre d’infos changé : %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="762"/>
+        <source>The box cannot open this now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas l’ouvrir maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="778"/>
+        <source>Details</source>
+        <translation>Détails</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation type="vanished">Télécharger</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="793"/>
+        <source>Another Enigma2 screen is still open. Try again in a moment.</source>
+        <translation>Un autre écran Enigma2 est encore ouvert. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="794"/>
+        <source>This plugin is no longer on the box.</source>
+        <translation>Ce plugin n’est plus sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="795"/>
+        <source>This plugin did not open. It may not work on this box.</source>
+        <translation>Ce plugin ne s’est pas ouvert. Il ne fonctionne peut-être pas sur ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="796"/>
+        <source>The box did not answer. Try again in a moment.</source>
+        <translation>Le récepteur n’a pas répondu. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="848"/>
+        <source>Use it now</source>
+        <translation>L’utiliser maintenant</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="848"/>
+        <source>Later</source>
+        <translation>Plus tard</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="784"/>
+        <location filename="../qml/screens/Apps.qml" line="811"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="849"/>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="851"/>
+        <source>Remove from Home</source>
+        <translation>Retirer de l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="851"/>
+        <source>Add to Home</source>
+        <translation>Ajouter à l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="885"/>
+        <location filename="../qml/screens/Apps.qml" line="2046"/>
+        <source>%1 is in Settings &gt; Interface &gt; Infobar style.</source>
+        <translation>%1 se trouve dans Réglages &gt; Interface &gt; Style de barre d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="420"/>
+        <location filename="../qml/screens/Apps.qml" line="836"/>
+        <location filename="../qml/screens/Apps.qml" line="890"/>
+        <source>The box cannot remove it now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas le supprimer maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <source>Downloading needs the internet. Check the connection, then try again in Apps &gt; Infobars.</source>
+        <translation type="vanished">Le téléchargement nécessite Internet. Vérifiez la connexion, puis réessayez dans Applications &gt; Barres d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="815"/>
+        <source>Checked and signed by %1. After the download you can use it at once.</source>
+        <translation>Vérifié et signé par %1. Après le téléchargement, vous pouvez l’utiliser tout de suite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="816"/>
+        <source>This infobar is in use. Pick another in Settings &gt; Interface &gt; Infobar style.</source>
+        <translation>Cette barre d’infos est utilisée. Choisissez-en une autre dans Réglages &gt; Interface &gt; Style de barre d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="817"/>
+        <source>Downloaded. It is also listed in Settings &gt; Interface &gt; Infobar style.</source>
+        <translation>Téléchargée. Elle figure aussi dans Réglages &gt; Interface &gt; Style de barre d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="134"/>
+        <location filename="../qml/screens/Apps.qml" line="905"/>
+        <source>Apps</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <source>No infobars in the store right now. The built-in ones are in My apps &gt; Looks.</source>
+        <translation type="vanished">Aucune barre d’infos dans la boutique pour le moment. Celles intégrées sont dans Mes applications &gt; Apparence.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="132"/>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="133"/>
+        <source>Themes</source>
+        <translation>Thèmes</translation>
+    </message>
+    <message>
+        <source>Featured</source>
+        <translation type="vanished">À la une</translation>
+    </message>
+    <message>
+        <source>Looks</source>
+        <translation type="vanished">Apparence</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="158"/>
+        <location filename="../qml/screens/Apps.qml" line="1131"/>
+        <source>Store</source>
+        <translation>Boutique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="208"/>
+        <source>Get more in the Store</source>
+        <translation>Plus dans la boutique</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Apps.qml" line="309"/>
+        <source>%n result(s) for “%1”</source>
+        <translation>
+            <numerusform>%n résultat pour « %1 »</numerusform>
+            <numerusform>%n résultats pour « %1 »</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="320"/>
+        <source>Add your own feeds in Settings &gt; Apps &amp; modules &gt; Your feeds. Their plugins show here.</source>
+        <translation>Ajoutez vos propres sources dans Réglages &gt; Applications et modules &gt; Vos sources. Leurs plugins s’affichent ici.</translation>
+    </message>
+    <message>
+        <source>From your feeds</source>
+        <translation type="vanished">De vos sources</translation>
+    </message>
+    <message>
+        <source>%1 · lists checked %2</source>
+        <translation type="vanished">%1 · listes vérifiées %2</translation>
+    </message>
+    <message>
+        <source>No plugins in your feeds yet. Check feeds in Settings &gt; Apps &amp; modules &gt; Your feeds.</source>
+        <translation type="vanished">Pas encore de plugins dans vos sources. Vérifiez-les dans Réglages &gt; Applications et modules &gt; Vos sources.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="328"/>
+        <source>Loading more…</source>
+        <translation>Chargement de la suite…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="330"/>
+        <source>Nothing found. Try another word.</source>
+        <translation>Rien trouvé. Essayez un autre mot.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="371"/>
+        <source>Installing…</source>
+        <translation>Installation…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="371"/>
+        <source>Checking…</source>
+        <translation>Vérification…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="374"/>
+        <location filename="../qml/screens/Apps.qml" line="783"/>
+        <source>Install</source>
+        <translation>Installer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="375"/>
+        <location filename="../qml/screens/Apps.qml" line="783"/>
+        <source>Update</source>
+        <translation>Mettre à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="339"/>
+        <location filename="../qml/screens/Apps.qml" line="375"/>
+        <source>Part of the system</source>
+        <translation>Fait partie du système</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="127"/>
+        <source>No infobars in the store right now. The built-in ones are in My apps &gt; Infobars.</source>
+        <translation>Aucune barre d’infos dans la boutique pour le moment. Celles intégrées sont dans Mes applications &gt; Barres d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="211"/>
+        <source>All modules are switched off. Switch them on in Settings &gt; Apps &amp; modules.</source>
+        <translation>Tous les modules sont désactivés. Activez-les dans Réglages &gt; Applications et modules.</translation>
+    </message>
+    <message>
+        <source>OpenPLi plugins</source>
+        <translation type="vanished">Plugins OpenPLi</translation>
+    </message>
+    <message>
+        <source>Built by %1</source>
+        <translation type="vanished">Compilé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="307"/>
+        <source>lists checked %1</source>
+        <translation>listes vérifiées %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="306"/>
+        <source>From OpenPLi and other authors</source>
+        <translation>D’OpenPLi et d’autres auteurs</translation>
+    </message>
+    <message>
+        <source>No OpenPLi plugins right now.</source>
+        <translation type="vanished">Aucun plugin OpenPLi pour le moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="317"/>
+        <source>No plugins in the %1 feed right now.</source>
+        <translation>Aucun plugin dans la source %1 pour le moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="318"/>
+        <source>No plugins in this feed yet. Check feeds in Settings &gt; Apps &amp; modules &gt; Your feeds.</source>
+        <translation>Pas encore de plugins dans cette source. Vérifiez les sources dans Réglages &gt; Applications et modules &gt; Vos sources.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="336"/>
+        <source>Extensions</source>
+        <translation>Extensions</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="336"/>
+        <source>System</source>
+        <translation>Système</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="338"/>
+        <source>Drivers</source>
+        <translation>Pilotes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="339"/>
+        <source>Other</source>
+        <translation>Autres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="342"/>
+        <source>Guide, media, recording and other add-ons</source>
+        <translation>Guide, médias, enregistrement et autres compléments</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="343"/>
+        <source>Tools for the box: network, tuners, remote</source>
+        <translation>Outils pour le récepteur : réseau, tuners, télécommande</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="344"/>
+        <source>Looks for Enigma2’s own screens</source>
+        <translation>Habillages pour les écrans d’Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="346"/>
+        <source>USB tuners and Wi-Fi sticks</source>
+        <translation>Tuners USB et clés Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="347"/>
+        <source>Already in the image; updates come with Software update</source>
+        <translation>Déjà dans l’image ; les mises à jour arrivent par la mise à jour du logiciel</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="348"/>
+        <source>Other packages</source>
+        <translation>Autres paquets</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="467"/>
+        <source>%1 is installed. Open it from Settings &gt; System &gt; Enigma2 menu.</source>
+        <translation>%1 est installé. Ouvrez-le depuis Réglages &gt; Système &gt; Menu Enigma2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="468"/>
+        <source>%1 is installed. It does not show in My apps: it works in the background or from Enigma2&apos;s own screens.</source>
+        <translation>%1 est installé. Il n&apos;apparaît pas dans Mes applications : il fonctionne en arrière-plan ou depuis les écrans d&apos;Enigma2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="675"/>
+        <source>Not in My apps: opens from Settings &gt; System &gt; Enigma2 menu</source>
+        <translation>Absent de Mes applications : s&apos;ouvre depuis Réglages &gt; Système &gt; Menu Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="676"/>
+        <source>Not in My apps: works in the background or from Enigma2&apos;s screens</source>
+        <translation>Absent de Mes applications : fonctionne en arrière-plan ou depuis les écrans d&apos;Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1750"/>
+        <source>OpenPLi&apos;s plugins, compiled from their source and signed by %1.</source>
+        <translation>Les plugins d&apos;OpenPLi, compilés depuis leur source et signés par %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="337"/>
+        <source>Softcams</source>
+        <translation>Softcams</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="305"/>
+        <source>Signed by %1</source>
+        <translation>Signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="345"/>
+        <source>For your own card or CAM. You are responsible for how you use them.</source>
+        <translation>Pour votre propre carte ou CAM. Vous êtes responsable de leur utilisation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="376"/>
+        <source>Not possible</source>
+        <translation>Impossible</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="391"/>
+        <source>This is part of the system. Its updates come with Software update.</source>
+        <translation>Ceci fait partie du système. Ses mises à jour arrivent par la mise à jour du logiciel.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="406"/>
+        <location filename="../qml/screens/Apps.qml" line="429"/>
+        <source>The box cannot install now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas installer maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="469"/>
+        <source>%1 is installed. If it does not show in My apps, restart Enigma2 in Settings &gt; System.</source>
+        <translation>%1 est installé. S’il n’apparaît pas dans Mes applications, redémarrez Enigma2 dans Réglages &gt; Système.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="473"/>
+        <source>%1 was removed.</source>
+        <translation>%1 a été supprimé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="513"/>
+        <source>Coming later: themes checked and signed by %1.</source>
+        <translation>Bientôt : des thèmes vérifiés et signés par %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="686"/>
+        <source>OpenPLi plugin · compiled and signed by %1</source>
+        <translation>Plugin OpenPLi · compilé et signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1748"/>
+        <source>Searches names and descriptions of the plugins of the feed picked next to it.</source>
+        <translation>Cherche dans les noms et descriptions des plugins de la source choisie à côté.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1749"/>
+        <source>Plugins from %1, checked and signed.</source>
+        <translation>Plugins de %1, vérifiés et signés.</translation>
+    </message>
+    <message>
+        <source>OpenPLi&apos;s plugins, built from their source and signed by %1.</source>
+        <translation type="vanished">Les plugins d&apos;OpenPLi, compilés depuis leur source et signés par %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1751"/>
+        <source>Plugins from this feed you added, not checked by us.</source>
+        <translation>Plugins de cette source que vous avez ajoutée, non vérifiés par nous.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1955"/>
+        <source>Searches names and descriptions of the plugins of the feed picked above. Results show a moment after you stop typing.</source>
+        <translation>Cherche dans les noms et descriptions des plugins de la source choisie au-dessus. Les résultats s’affichent peu après la fin de la saisie.</translation>
+    </message>
+    <message>
+        <source>Themes and apps are coming. They appear here once they are in the store&apos;s signed list.</source>
+        <translation type="vanished">Les thèmes et les applications arrivent. Ils apparaîtront ici dès qu’ils seront dans la liste signée de la boutique.</translation>
+    </message>
+    <message>
+        <source>Built-in infobars and the ones you installed are in My apps &gt; Looks.</source>
+        <translation type="vanished">Les barres d’infos intégrées et celles que vous avez installées sont dans Mes applications &gt; Apparence.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="666"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
+        <source>Built in</source>
+        <translation>Intégré</translation>
+    </message>
+    <message>
+        <source>Searches names and descriptions in our feed and your feeds, on the box. Results show a moment after you stop typing.</source>
+        <translation type="vanished">Cherche dans les noms et descriptions de notre source et de vos sources, sur le récepteur. Les résultats s’affichent peu après la fin de la saisie.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="374"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
+        <source>Installed</source>
+        <translation>Installé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="525"/>
+        <source>Built-in infobars and the ones you installed are in My apps &gt; Infobars.</source>
+        <translation>Les barres d’infos intégrées et celles que vous avez installées sont dans Mes applications &gt; Barres d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="685"/>
+        <source>Checked and signed by %1</source>
+        <translation>Vérifié et signé par %1</translation>
+    </message>
+    <message>
+        <source>OpenPLi plugin · built and signed by %1</source>
+        <translation type="vanished">Plugin OpenPLi · compilé et signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="687"/>
+        <source>From %1 · not checked by us</source>
+        <translation>De %1 · non vérifié par nous</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="725"/>
+        <source>This screen opens only with a box connected through the bridge.</source>
+        <translation>Cet écran s’ouvre seulement avec un récepteur connecté par le pont.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="781"/>
+        <location filename="../qml/screens/Apps.qml" line="1769"/>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="782"/>
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="810"/>
+        <source>Get</source>
+        <translation>Obtenir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="814"/>
+        <source>Downloading needs the internet. Check the connection, then try again in the Store.</source>
+        <translation>Le téléchargement nécessite Internet. Vérifiez la connexion, puis réessayez dans la boutique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="907"/>
+        <source>%1 apps · %2 on Home</source>
+        <translation>%1 applications · %2 sur l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1248"/>
+        <location filename="../qml/screens/Apps.qml" line="1734"/>
+        <location filename="../qml/screens/Apps.qml" line="1929"/>
+        <source>Search plugins</source>
+        <translation>Rechercher des plugins</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1302"/>
+        <source>Checked and signed</source>
+        <translation>Vérifié et signé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1302"/>
+        <source>Not checked by us</source>
+        <translation>Non vérifié par nous</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1517"/>
+        <source>Needs a newer system part: cannot install</source>
+        <translation>Demande une partie du système plus récente : installation impossible</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1746"/>
+        <source>Left and Right change the category. Down: its items.</source>
+        <translation>Gauche et Droite changent de catégorie. Bas : son contenu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1747"/>
+        <source>Infobars and, later, themes and apps checked and signed by %1.</source>
+        <translation>Des barres d’infos et, plus tard, des thèmes et des applications vérifiés et signés par %1.</translation>
+    </message>
+    <message>
+        <source>Searches names and descriptions in our feed and your feeds, on the box.</source>
+        <translation type="vanished">Cherche dans les noms et descriptions de notre source et de vos sources, sur le récepteur.</translation>
+    </message>
+    <message>
+        <source>Shows only this kind of plugin.</source>
+        <translation type="vanished">N’affiche que ce type de plugin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1152"/>
+        <location filename="../qml/screens/Apps.qml" line="1768"/>
+        <source>Options</source>
+        <translation>Options</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1770"/>
+        <location filename="../qml/screens/Apps.qml" line="1882"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1770"/>
+        <source>All groups</source>
+        <translation>Tous les groupes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1831"/>
+        <source>Downloaded. Use it now?</source>
+        <translation>Téléchargé. L’utiliser maintenant ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="1882"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="785"/>
+        <location filename="../qml/screens/Apps.qml" line="850"/>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation type="vanished">Haut</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation type="vanished">Filtres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Apps.qml" line="810"/>
+        <location filename="../qml/screens/Apps.qml" line="811"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="1770"/>
+        <location filename="../qml/screens/Apps.qml" line="1882"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="vanished">Accueil</translation>
+    </message>
+</context>
+<context>
+    <name>BoxHealth</name>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="109"/>
+        <source>Mbit/s</source>
+        <translation>Mbit/s</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="109"/>
+        <source>kbit/s</source>
+        <translation>kbit/s</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="117"/>
+        <source>%1 interface</source>
+        <translation>Interface %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="118"/>
+        <source>Video player (IPTV)</source>
+        <translation>Lecteur vidéo (IPTV)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="120"/>
+        <source>TV driver</source>
+        <translation>Pilote TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="123"/>
+        <source>Clock sync</source>
+        <translation>Synchro de l&apos;heure</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="130"/>
+        <source>Internal flash</source>
+        <translation>Mémoire flash interne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="131"/>
+        <source>USB stick</source>
+        <translation>Clé USB</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="132"/>
+        <source>Hard disk</source>
+        <translation>Disque dur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="133"/>
+        <source>Memory card</source>
+        <translation>Carte mémoire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="359"/>
+        <location filename="../qml/screens/BoxHealth.qml" line="361"/>
+        <source>Apps</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="359"/>
+        <source>Box health</source>
+        <translation>Santé du récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="361"/>
+        <source>Resume</source>
+        <translation>Reprendre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="361"/>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="361"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="399"/>
+        <source>Reading the box…</source>
+        <translation>Lecture du récepteur…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="400"/>
+        <source>Box health needs a newer %1 bridge on the box. Install the newest image.</source>
+        <translation>La santé du récepteur nécessite un pont %1 plus récent sur le récepteur. Installez l&apos;image la plus récente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="424"/>
+        <location filename="../qml/screens/BoxHealth.qml" line="527"/>
+        <source>Processor</source>
+        <translation>Processeur</translation>
+    </message>
+    <message>
+        <source>%1 cores · last 60 seconds</source>
+        <translation type="vanished">%1 cœurs · 60 dernières secondes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="449"/>
+        <source>Core %1</source>
+        <translation>Cœur %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="428"/>
+        <source>Average</source>
+        <translation>Moyenne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="482"/>
+        <source>Temperature</source>
+        <translation>Température</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="540"/>
+        <source>Hot</source>
+        <translation>Chaud</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="540"/>
+        <source>Warm</source>
+        <translation>Tiède</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="540"/>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="492"/>
+        <source>This box has no temperature sensor.</source>
+        <translation>Ce récepteur n&apos;a pas de capteur de température.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="558"/>
+        <source>Low %1 · high %2</source>
+        <translation>Min %1 · max %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="564"/>
+        <source>Fan %1 rpm</source>
+        <translation>Ventilateur %1 tr/min</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="575"/>
+        <source>Network</source>
+        <translation>Réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="600"/>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="601"/>
+        <source>Wired · %1</source>
+        <translation>Filaire · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="601"/>
+        <source>Wired</source>
+        <translation>Filaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="585"/>
+        <source>Not connected</source>
+        <translation>Non connecté</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="84"/>
+        <source>The box is hot</source>
+        <translation>Le boîtier est chaud</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="87"/>
+        <source>Storage almost full</source>
+        <translation>Stockage presque plein</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="89"/>
+        <source>Memory almost full</source>
+        <translation>Mémoire presque pleine</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="91"/>
+        <source>Processor busy</source>
+        <translation>Processeur occupé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="93"/>
+        <source>The box is warm</source>
+        <translation>Le boîtier chauffe</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="94"/>
+        <source>Everything looks fine</source>
+        <translation>Tout va bien</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="605"/>
+        <source>Download</source>
+        <translation>Réception</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="613"/>
+        <source>Upload</source>
+        <translation>Envoi</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="646"/>
+        <source>Memory</source>
+        <translation>Mémoire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="648"/>
+        <source>%1 of %2</source>
+        <translation>%1 sur %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="674"/>
+        <source>In use</source>
+        <translation>Utilisée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="675"/>
+        <source>Cache (freed when needed)</source>
+        <translation>Cache (libéré si besoin)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="676"/>
+        <source>Free</source>
+        <translation>Libre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="720"/>
+        <source>Storage</source>
+        <translation>Stockage</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="758"/>
+        <source>%1 left</source>
+        <translation>%1 restants</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="759"/>
+        <source>%1 free</source>
+        <translation>%1 libres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="785"/>
+        <source>Busiest apps</source>
+        <translation>Applications les plus actives</translation>
+    </message>
+    <message>
+        <source>By processor use</source>
+        <translation type="vanished">Par usage du processeur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="791"/>
+        <source>Measuring…</source>
+        <translation>Mesure en cours…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="805"/>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="811"/>
+        <source>RAM</source>
+        <translation>RAM</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/BoxHealth.qml" line="898"/>
+        <source>%1 is keeping a whole core busy.</source>
+        <translation>%1 occupe un cœur entier.</translation>
+    </message>
+</context>
+<context>
+    <name>BroadcastInfobar</name>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="48"/>
+        <source>Ku-band</source>
+        <translation>Bande Ku</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="48"/>
+        <source>C-band</source>
+        <translation>Bande C</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="50"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="56"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="131"/>
+        <source>Group</source>
+        <translation>Groupe</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="132"/>
+        <source>Guide</source>
+        <translation>Guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="132"/>
+        <source>Match one in Apps › IPTV</source>
+        <translation>Associez-en un dans Applications › IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="135"/>
+        <source>Subtitles</source>
+        <translation>Sous-titres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="136"/>
+        <source>Teletext</source>
+        <translation>Télétexte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="136"/>
+        <source>Yes</source>
+        <translation>Oui</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="141"/>
+        <source>Playing</source>
+        <translation>En cours de lecture</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="142"/>
+        <source>Stopped</source>
+        <translation>Arrêté</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="143"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="143"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="476"/>
+        <source>No channel</source>
+        <translation>Aucune chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="560"/>
+        <source>S:</source>
+        <translation>S :</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="561"/>
+        <source>Q:</source>
+        <translation>Q :</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="618"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="128"/>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="676"/>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="638"/>
+        <source>%1 min left</source>
+        <translation>Reste %1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="652"/>
+        <source>No guide for this channel</source>
+        <translation>Pas de guide pour cette chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="675"/>
+        <source>Player</source>
+        <translation>Lecteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/BroadcastInfobar.qml" line="677"/>
+        <source>Apps</source>
+        <translation>Applications</translation>
+    </message>
+</context>
+<context>
+    <name>ChannelCard</name>
+    <message>
+        <source>Press Yellow on a channel in the channel list to add it here.</source>
+        <translation type="vanished">Appuyez sur Jaune sur une chaîne de la liste des chaînes pour l’ajouter ici.</translation>
+    </message>
+    <message>
+        <source>IPTV</source>
+        <translation type="vanished">IPTV</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation type="vanished">Chargement…</translation>
+    </message>
+    <message>
+        <source>No IPTV favourites yet</source>
+        <translation type="vanished">Pas encore de favoris IPTV</translation>
+    </message>
+    <message>
+        <source>OK opens the channel list.</source>
+        <translation type="vanished">OK ouvre la liste des chaînes.</translation>
+    </message>
+    <message>
+        <source>No programme info</source>
+        <translation type="vanished">Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChannelCard.qml" line="171"/>
+        <source>No guide information</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+</context>
+<context>
+    <name>ChannelList</name>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="135"/>
+        <source>All channels</source>
+        <translation>Toutes les chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="136"/>
+        <source>Favourites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="139"/>
+        <source>Hidden</source>
+        <translation>Masquées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="313"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="314"/>
+        <source>No channels yet. Load them in Apps › IPTV.</source>
+        <translation>Pas encore de chaînes. Chargez-les dans Applications › IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="315"/>
+        <source>No favourites here yet. Press Yellow on a channel, then Add to favourites.</source>
+        <translation>Pas encore de favoris ici. Appuyez sur Jaune sur une chaîne, puis sur Ajouter aux favoris.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="316"/>
+        <source>No hidden channels.</source>
+        <translation>Aucune chaîne masquée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="317"/>
+        <source>This group has no channels.</source>
+        <translation>Ce groupe n&apos;a aucune chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="425"/>
+        <source>Removed from favourites.</source>
+        <translation>Retirée des favoris.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="425"/>
+        <source>Added to favourites.</source>
+        <translation>Ajoutée aux favoris.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="430"/>
+        <source>The channel shows again.</source>
+        <translation>La chaîne est de nouveau affichée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="430"/>
+        <source>Hidden. You find it under Hidden to show it again.</source>
+        <translation>Masquée. Vous la retrouvez dans Masquées pour l&apos;afficher à nouveau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="509"/>
+        <location filename="../qml/screens/ChannelList.qml" line="558"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="915"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1007"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="947"/>
+        <source>This bouquet has no channels.</source>
+        <translation>Ce bouquet ne contient aucune chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="978"/>
+        <source>Now</source>
+        <translation>Maintenant</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation type="vanished">Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1149"/>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <source>Favourite</source>
+        <translation type="vanished">Favori</translation>
+    </message>
+    <message>
+        <source>Picture in picture</source>
+        <translation type="vanished">Image dans l&apos;image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1153"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1312"/>
+        <source>Move</source>
+        <translation>Déplacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="586"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <source>Bouquets</source>
+        <translation>Bouquets</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1229"/>
+        <source>Remove from favourites</source>
+        <translation>Retirer des favoris</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1229"/>
+        <source>Add to favourites</source>
+        <translation>Ajouter aux favoris</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1230"/>
+        <source>Show again</source>
+        <translation>Afficher à nouveau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1230"/>
+        <source>Hide</source>
+        <translation>Masquer</translation>
+    </message>
+    <message>
+        <source>Watching IPTV channels is coming soon.</source>
+        <translation type="vanished">Le visionnage des chaînes IPTV arrive bientôt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1313"/>
+        <source>%1 is not available yet.</source>
+        <translation>%1 n&apos;est pas encore disponible.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="34"/>
+        <source>TV channels</source>
+        <translation>Chaînes TV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="586"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <source>Groups</source>
+        <translation>Groupes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1148"/>
+        <source>Source</source>
+        <translation>Source</translation>
+    </message>
+</context>
+<context>
+    <name>CinematicInfobar</name>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="36"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <source>Encrypted</source>
+        <translation type="vanished">Chiffrée</translation>
+    </message>
+    <message>
+        <source>Free to air</source>
+        <translation type="vanished">En clair</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="249"/>
+        <source>No channel</source>
+        <translation>Aucune chaîne</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="272"/>
+        <source>Now</source>
+        <translation>En cours</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="288"/>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="333"/>
+        <source>No programme info</source>
+        <translation>Aucune information sur le programme</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="261"/>
+        <source>%1 min left</source>
+        <translation>Encore %1 min</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="61"/>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="65"/>
+        <source>DOLBY</source>
+        <translation>DOLBY</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="62"/>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="67"/>
+        <source>SUB</source>
+        <translation>SUB</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="64"/>
+        <source>CRYPT</source>
+        <translation>CRYPT</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="66"/>
+        <source>TXT</source>
+        <translation>TXT</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="68"/>
+        <source>HBBTV</source>
+        <translation>HBBTV</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="327"/>
+        <source>Next</source>
+        <translation>Ensuite</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="342"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="395"/>
+        <source>Playing</source>
+        <translation>En cours de lecture</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="395"/>
+        <source>Stopped</source>
+        <translation>Arrêté</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="396"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="396"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="481"/>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="507"/>
+        <source>SIG</source>
+        <translation>SIG</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation type="vanished">Signal</translation>
+    </message>
+    <message>
+        <source>Errors %1</source>
+        <translation type="vanished">Erreurs %1</translation>
+    </message>
+</context>
+<context>
+    <name>CinematicTopStrip</name>
+    <message>
+        <source>CPU %1 %</source>
+        <translation type="vanished">Processeur %1 %</translation>
+    </message>
+    <message>
+        <source>Temperature %1 °C</source>
+        <translation type="vanished">Température %1 °C</translation>
+    </message>
+    <message>
+        <source>Memory %1 / %2 MB</source>
+        <translation type="vanished">Mémoire %1 / %2 Mo</translation>
+    </message>
+    <message>
+        <source>IPTV</source>
+        <translation type="vanished">IPTV</translation>
+    </message>
+</context>
+<context>
+    <name>DesignCheck</name>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="34"/>
+        <source>Profile: %1 · language: %2 · skin: %3</source>
+        <translation>Profil : %1 · langue : %2 · thème : %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="45"/>
+        <source>Design check</source>
+        <translation>Vérification du design</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="114"/>
+        <source>Match of the week</source>
+        <translation>Match de la semaine</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="122"/>
+        <source>Next: %1 at %2</source>
+        <translation>Ensuite : %1 à %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="122"/>
+        <source>Evening news</source>
+        <translation>Journal du soir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="139"/>
+        <source>Backend: %1 · bouquets: %2 · watching: %3</source>
+        <translation>Backend : %1 · bouquets : %2 · en cours : %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="206"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="228"/>
+        <source>Watch</source>
+        <translation>Regarder</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="228"/>
+        <source>Record</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="228"/>
+        <source>Picture in picture</source>
+        <translation>Image dans l&apos;image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="301"/>
+        <source>Last action: %1 · opened: %2</source>
+        <translation>Dernière action : %1 · ouvert : %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/DesignCheck.qml" line="311"/>
+        <source>Arrows move · Enter opens · Esc back · F2 language · F11 fullscreen · F12 safe-area guides</source>
+        <translation>Flèches : déplacer · Entrée : ouvrir · Échap : retour · F2 langue · F11 plein écran · F12 repères de zone sûre</translation>
+    </message>
+</context>
+<context>
+    <name>Feeds</name>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="41"/>
+        <source>Could not be read %1 (%2)</source>
+        <translation>Illisible %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="42"/>
+        <source>checked %1</source>
+        <translation>vérifiée %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="43"/>
+        <source>On</source>
+        <translation>Activée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="43"/>
+        <source>Off</source>
+        <translation>Désactivée</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Feeds.qml" line="68"/>
+        <source>Feeds checked. %n feed(s) could not be read.</source>
+        <translation>
+            <numerusform>Sources vérifiées. %n source n’a pas pu être lue.</numerusform>
+            <numerusform>Sources vérifiées. %n sources n’ont pas pu être lues.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="69"/>
+        <source>Feeds checked. Their plugins are in Apps &gt; Store &gt; Plugins.</source>
+        <translation>Sources vérifiées. Leurs plugins sont dans Applications &gt; Boutique &gt; Plugins.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="76"/>
+        <source>The feeds are being checked. It takes a moment.</source>
+        <translation>Les sources sont en cours de vérification. Cela prend un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="78"/>
+        <source>Add a feed first, or switch one on.</source>
+        <translation>Ajoutez d’abord une source, ou activez-en une.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="80"/>
+        <source>The box cannot check now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas vérifier maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="99"/>
+        <source>The box cannot add it now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas l’ajouter maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="109"/>
+        <source>Feed added. Press Check feeds now to see its plugins.</source>
+        <translation>Source ajoutée. Appuyez sur Vérifier les sources pour voir ses plugins.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="115"/>
+        <location filename="../qml/screens/Feeds.qml" line="345"/>
+        <source>Your feeds</source>
+        <translation>Vos sources</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="117"/>
+        <source>Settings › Apps &amp; modules</source>
+        <translation>Réglages › Applications et modules</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="118"/>
+        <location filename="../qml/screens/Feeds.qml" line="119"/>
+        <location filename="../qml/screens/Feeds.qml" line="120"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="118"/>
+        <location filename="../qml/screens/Feeds.qml" line="119"/>
+        <location filename="../qml/screens/Feeds.qml" line="120"/>
+        <source>Settings</source>
+        <translation>Réglages</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="119"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="120"/>
+        <source>On / off</source>
+        <translation>Activer / désactiver</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="120"/>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="127"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="143"/>
+        <source>Always on</source>
+        <translation>Toujours activée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="181"/>
+        <source>Signed</source>
+        <translation>Signée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="192"/>
+        <source>Updates, Store, system parts · cannot be removed</source>
+        <translation>Mises à jour, Boutique, parties du système · ne peut pas être supprimée</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Feeds.qml" line="203"/>
+        <location filename="../qml/screens/Feeds.qml" line="300"/>
+        <source>%n plugin(s)</source>
+        <translation>
+            <numerusform>%n plugin</numerusform>
+            <numerusform>%n plugins</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="212"/>
+        <source>Added by you · %1 of %2</source>
+        <translation>Ajoutées par vous · %1 sur %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="225"/>
+        <source>No feeds yet. Add the address of a feed of Enigma2 plugins that you trust.</source>
+        <translation>Aucune source pour l’instant. Ajoutez l’adresse d’une source de plugins Enigma2 en qui vous avez confiance.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="278"/>
+        <source>Not secure (http)</source>
+        <translation>Non sécurisé (http)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="289"/>
+        <source>Press Red again to remove this feed.</source>
+        <translation>Appuyez encore sur Rouge pour supprimer cette source.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="312"/>
+        <source>Add a feed</source>
+        <translation>Ajouter une source</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="313"/>
+        <source>Checking…</source>
+        <translation>Vérification…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="313"/>
+        <source>Check feeds now</source>
+        <translation>Vérifier les sources</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="333"/>
+        <source>How it works</source>
+        <translation>Comment ça marche</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="352"/>
+        <source>Its plugins show in the Store under “From your feeds”, marked “Not checked by us”.</source>
+        <translation>Ses plugins s’affichent dans la Boutique sous « De vos sources », marqués « Non vérifié par nous ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="353"/>
+        <source>It can add plugins. It can never replace Enigma2, %1 or other system parts: those only come from %1&apos;s signed feed.</source>
+        <translation>Elle peut ajouter des plugins. Elle ne peut jamais remplacer Enigma2, %1 ou d’autres parties du système : elles ne viennent que de la source signée de %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="354"/>
+        <source>Feeds are checked when you press “Check feeds now”, and once a night. Never while you watch.</source>
+        <translation>Les sources sont vérifiées quand vous appuyez sur « Vérifier les sources », et une fois par nuit. Jamais pendant que vous regardez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="369"/>
+        <source>Turn off or on</source>
+        <translation>Désactiver ou activer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="369"/>
+        <source>Red</source>
+        <translation>Rouge</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="369"/>
+        <source>Remove this feed</source>
+        <translation>Supprimer cette source</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="399"/>
+        <source>Feed address</source>
+        <translation>Adresse de la source</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="439"/>
+        <source>Only add feeds you trust. An address starting with http:// is not secure.</source>
+        <translation>N’ajoutez que des sources de confiance. Une adresse qui commence par http:// n’est pas sécurisée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="481"/>
+        <source>The box cannot change it now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas le modifier maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="489"/>
+        <source>The box cannot remove it now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas le supprimer maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Feeds.qml" line="491"/>
+        <source>Feed removed. Plugins you installed from it stay on the box.</source>
+        <translation>Source supprimée. Les plugins installés depuis celle-ci restent sur le récepteur.</translation>
+    </message>
+</context>
+<context>
+    <name>Guide</name>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="615"/>
+        <location filename="../qml/screens/Guide.qml" line="616"/>
+        <source>This list is empty. Press Yellow to pick another list.</source>
+        <translation>Cette liste est vide. Appuyez sur Jaune pour choisir une autre liste.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="244"/>
+        <source>Satellite</source>
+        <translation>Satellite</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="46"/>
+        <location filename="../qml/screens/Guide.qml" line="248"/>
+        <source>All channels</source>
+        <translation>Toutes les chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="46"/>
+        <location filename="../qml/screens/Guide.qml" line="247"/>
+        <source>Favourites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="46"/>
+        <location filename="../qml/screens/Guide.qml" line="252"/>
+        <source>Other</source>
+        <translation>Autres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="150"/>
+        <source>No programme at this time</source>
+        <translation>Aucun programme à cette heure</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="294"/>
+        <location filename="../qml/screens/Guide.qml" line="294"/>
+        <source>Guide</source>
+        <translation>Guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="150"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="246"/>
+        <location filename="../qml/screens/Guide.qml" line="294"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="364"/>
+        <location filename="../qml/screens/Guide.qml" line="778"/>
+        <source>Record</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="365"/>
+        <location filename="../qml/screens/Guide.qml" line="775"/>
+        <location filename="../qml/screens/Guide.qml" line="778"/>
+        <source>Remind</source>
+        <translation>Rappel</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="366"/>
+        <location filename="../qml/screens/Guide.qml" line="644"/>
+        <source>Lists</source>
+        <translation>Listes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="367"/>
+        <source>+1 day</source>
+        <translation>+1 jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="615"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <source>No channels yet. Load them in Apps › IPTV.</source>
+        <translation type="vanished">Pas encore de chaînes. Chargez-les dans Applications › IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="617"/>
+        <source>Loading channels…</source>
+        <translation>Chargement des chaînes…</translation>
+    </message>
+    <message>
+        <source>This bouquet is empty.</source>
+        <translation type="vanished">Ce bouquet est vide.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="617"/>
+        <source>Channels appear when the box answers.</source>
+        <translation>Les chaînes apparaîtront dès que le récepteur répondra.</translation>
+    </message>
+    <message>
+        <source>Watching IPTV channels is coming soon.</source>
+        <translation type="vanished">Le visionnage des chaînes IPTV arrive bientôt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Guide.qml" line="775"/>
+        <location filename="../qml/screens/Guide.qml" line="778"/>
+        <source>%1 is not available yet.</source>
+        <translation>%1 n&apos;est pas encore disponible.</translation>
+    </message>
+</context>
+<context>
+    <name>HandoverLayer</name>
+    <message>
+        <location filename="../qml/components/HandoverLayer.qml" line="42"/>
+        <source>Enigma2 screen: %1</source>
+        <translation>Écran Enigma2 : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverLayer.qml" line="50"/>
+        <source>Stand-in for the box&apos;s own screen. Press Back to return.</source>
+        <translation>Remplace l&apos;écran du décodeur. Appuyez sur Retour pour revenir.</translation>
+    </message>
+</context>
+<context>
+    <name>HandoverStuck</name>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="34"/>
+        <source>A recording is running. Try again when it has finished.</source>
+        <translation>Un enregistrement est en cours. Réessayez quand il sera terminé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="35"/>
+        <source>A recording starts in the next few minutes. Try again afterwards.</source>
+        <translation>Un enregistrement commence dans quelques minutes. Réessayez ensuite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="36"/>
+        <source>An update is being installed. Try again when it has finished.</source>
+        <translation>Une mise à jour est en cours d’installation. Réessayez quand elle sera terminée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="37"/>
+        <source>The box did not restart (%1).</source>
+        <translation>Le récepteur n’a pas redémarré (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="48"/>
+        <source>This needs the connection to the box.</source>
+        <translation>Il faut la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="79"/>
+        <source>An Enigma2 screen did not close</source>
+        <translation>Un écran Enigma2 ne s’est pas fermé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="89"/>
+        <source>The plugin or screen you opened is still running behind this one. Restarting Enigma2 closes it for sure: the picture comes back in about a minute.</source>
+        <translation>Le plugin ou l’écran que vous avez ouvert tourne encore derrière celui-ci. Redémarrer Enigma2 le ferme à coup sûr : l’image revient en une minute environ.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="110"/>
+        <source>Restart Enigma2</source>
+        <translation>Redémarrer Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/HandoverStuck.qml" line="111"/>
+        <source>Not now</source>
+        <translation>Pas maintenant</translation>
+    </message>
+</context>
+<context>
+    <name>Home</name>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="83"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="84"/>
+        <source>Box health</source>
+        <translation>Santé du récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="129"/>
+        <source>IPTV needs a newer %1 bridge on the box. Install the newest image.</source>
+        <translation>L’IPTV nécessite un pont %1 plus récent sur le récepteur. Installez la dernière image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="133"/>
+        <source>The box cannot open this now. Try again in a moment.</source>
+        <translation>Le récepteur ne peut pas l’ouvrir maintenant. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="140"/>
+        <source>Another Enigma2 screen is still open. Try again in a moment.</source>
+        <translation>Un autre écran Enigma2 est encore ouvert. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="141"/>
+        <source>This plugin is no longer on the box.</source>
+        <translation>Ce plugin n’est plus sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="142"/>
+        <source>This plugin did not open. It may not work on this box.</source>
+        <translation>Ce plugin ne s’est pas ouvert. Il ne fonctionne peut-être pas sur ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="143"/>
+        <source>The box did not answer. Try again in a moment.</source>
+        <translation>Le récepteur n’a pas répondu. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="282"/>
+        <source>Home</source>
+        <translation>Accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="283"/>
+        <location filename="../qml/screens/Home.qml" line="470"/>
+        <source>Live TV</source>
+        <translation>TV en direct</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="284"/>
+        <source>Guide</source>
+        <translation>Guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="285"/>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="286"/>
+        <source>Movies</source>
+        <translation>Films</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="287"/>
+        <source>Recordings</source>
+        <translation>Enregistrements</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="288"/>
+        <location filename="../qml/screens/Home.qml" line="620"/>
+        <source>Apps</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="289"/>
+        <source>Settings</source>
+        <translation>Réglages</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="389"/>
+        <source>Live now on %1</source>
+        <translation>En direct sur %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="389"/>
+        <source>On %1</source>
+        <translation>Sur %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="405"/>
+        <source>Nothing playing</source>
+        <translation>Rien en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="419"/>
+        <source>Pick a channel in Live TV.</source>
+        <translation>Choisissez une chaîne dans TV en direct.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="420"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="454"/>
+        <source>%1 min left</source>
+        <translation>%1 min restantes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ChannelList.qml" line="1143"/>
+        <location filename="../qml/screens/Home.qml" line="470"/>
+        <source>Watch</source>
+        <translation>Regarder</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="471"/>
+        <source>Record</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="472"/>
+        <source>Picture in picture</source>
+        <translation>Image dans l&apos;image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="561"/>
+        <location filename="../qml/screens/Home.qml" line="592"/>
+        <location filename="../qml/screens/Home.qml" line="622"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="562"/>
+        <source>No favourite channels yet. Press Yellow on a channel in the channel list, then Add to favourites.</source>
+        <translation>Pas encore de chaînes favorites. Dans la liste des chaînes, appuyez sur Jaune sur une chaîne, puis sur Ajouter aux favoris.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="563"/>
+        <source>No favourites yet.</source>
+        <translation>Pas encore de favoris.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="592"/>
+        <source>Channels you watch show up here.</source>
+        <translation>Les chaînes que vous regardez apparaissent ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="622"/>
+        <source>No apps on Home yet. In Apps, press Yellow on an app to add it.</source>
+        <translation>Aucune application sur l’accueil. Dans Applications, appuyez sur Jaune sur une application pour l’ajouter.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="624"/>
+        <source>Left and Right move the app · OK or Back to drop it</source>
+        <translation>Gauche et Droite déplacent l’application · OK ou Retour pour la poser</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="625"/>
+        <source>Hold OK to move an app</source>
+        <translation>Maintenez OK pour déplacer une application</translation>
+    </message>
+    <message>
+        <source>IPTV favourites</source>
+        <translation type="vanished">Favoris IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="590"/>
+        <source>Recently watched</source>
+        <translation>Regardés récemment</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="211"/>
+        <location filename="../qml/screens/Home.qml" line="515"/>
+        <source>%1 is not available yet.</source>
+        <translation>%1 n&apos;est pas encore disponible.</translation>
+    </message>
+    <message>
+        <source>Watching IPTV channels is coming soon.</source>
+        <translation type="vanished">Le visionnage des chaînes IPTV arrive bientôt.</translation>
+    </message>
+    <message>
+        <source>No channel to watch yet.</source>
+        <translation type="vanished">Aucune chaîne à regarder pour le moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="559"/>
+        <source>Favourites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
+        <source>No favourite channels yet.</source>
+        <translation type="vanished">Aucune chaîne favorite pour le moment.</translation>
+    </message>
+</context>
+<context>
+    <name>Infobar</name>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="57"/>
+        <location filename="../qml/components/Infobar.qml" line="387"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="64"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="64"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="85"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="85"/>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="106"/>
+        <location filename="../qml/components/Infobar.qml" line="111"/>
+        <source>Stopped</source>
+        <translation>Arrêtée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="120"/>
+        <source>DOLBY</source>
+        <translation>DOLBY</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="121"/>
+        <source>SUB</source>
+        <translation>SUB</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="122"/>
+        <source>TXT</source>
+        <translation>TXT</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="123"/>
+        <source>CRYPT</source>
+        <translation>CRYPT</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="131"/>
+        <source>Encrypted</source>
+        <translation>Crypté</translation>
+    </message>
+    <message>
+        <source>Free to air</source>
+        <translation type="vanished">En clair</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="303"/>
+        <source>%1 min left</source>
+        <translation>%1 min restantes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="321"/>
+        <source>No programme info</source>
+        <translation>Pas d&apos;infos programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="332"/>
+        <source>Next</source>
+        <translation>Ensuite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="394"/>
+        <location filename="../qml/components/Infobar.qml" line="449"/>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="450"/>
+        <source>ECM</source>
+        <translation>ECM</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="401"/>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Infobar.qml" line="405"/>
+        <source>Errors %1</source>
+        <translation>Erreurs %1</translation>
+    </message>
+</context>
+<context>
+    <name>IptvAccountForm</name>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="28"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="33"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="36"/>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="28"/>
+        <source>Optional: the server name is used</source>
+        <translation>Facultatif : le nom du serveur est utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="29"/>
+        <source>Server</source>
+        <translation>Serveur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="29"/>
+        <source>For example http://provider.example:8080</source>
+        <translation>Par exemple http://provider.example:8080</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="30"/>
+        <source>User name</source>
+        <translation>Nom d&apos;utilisateur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="31"/>
+        <source>Password</source>
+        <translation>Mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="33"/>
+        <source>Optional: the link&apos;s server is used</source>
+        <translation>Facultatif : le serveur du lien est utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="34"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="39"/>
+        <source>M3U link</source>
+        <translation>Lien M3U</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="34"/>
+        <source>Starts with http:// or https://</source>
+        <translation>Commence par http:// ou https://</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="35"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="38"/>
+        <source>Guide link</source>
+        <translation>Lien du guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="35"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="38"/>
+        <source>Optional (XMLTV)</source>
+        <translation>Facultatif (XMLTV)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="36"/>
+        <source>Optional: the file name is used</source>
+        <translation>Facultatif : le nom du fichier est utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="37"/>
+        <source>File on USB or HDD</source>
+        <translation>Fichier sur clé USB ou disque dur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="37"/>
+        <source>For example /media/usb/list.m3u</source>
+        <translation>Par exemple /media/usb/list.m3u</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="39"/>
+        <source>Xtream</source>
+        <translation>Xtream</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="40"/>
+        <source>USB file</source>
+        <translation>Fichier USB</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="85"/>
+        <source>M3U list</source>
+        <translation>Liste M3U</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="85"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="128"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="96"/>
+        <source>Enter the file&apos;s full place, for example /media/usb/list.m3u.</source>
+        <translation>Saisissez l&apos;emplacement complet du fichier, par exemple /media/usb/list.m3u.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="128"/>
+        <source>Add account</source>
+        <translation>Ajouter un compte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="131"/>
+        <source>Type</source>
+        <translation>Taper</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="131"/>
+        <source>Delete</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="131"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="132"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="131"/>
+        <source>Close keyboard</source>
+        <translation>Fermer le clavier</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="132"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="132"/>
+        <source>Edit</source>
+        <translation>Modifier</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="132"/>
+        <location filename="../qml/components/IptvAccountForm.qml" line="258"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="238"/>
+        <source>The password goes to the box once and is never shown again.</source>
+        <translation>Le mot de passe est envoyé une seule fois à la box et n&apos;est plus jamais affiché.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="248"/>
+        <source>Saving…</source>
+        <translation>Enregistrement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvAccountForm.qml" line="258"/>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+</context>
+<context>
+    <name>IptvApp</name>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="51"/>
+        <source>Xtream</source>
+        <translation>Xtream</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="52"/>
+        <source>M3U file on USB or HDD</source>
+        <translation>Fichier M3U sur clé USB ou disque dur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="52"/>
+        <source>M3U link</source>
+        <translation>Lien M3U</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="59"/>
+        <source>Active</source>
+        <translation>Actif</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="60"/>
+        <source>Expired</source>
+        <translation>Expiré</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="61"/>
+        <source>Banned</source>
+        <translation>Banni</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="62"/>
+        <source>Disabled</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="73"/>
+        <source>The previous list is kept.</source>
+        <translation>La liste précédente est conservée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="75"/>
+        <source>No channels yet. Press OK to load them.</source>
+        <translation>Pas encore de chaînes. Appuyez sur OK pour les charger.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/IptvApp.qml" line="76"/>
+        <location filename="../qml/screens/IptvApp.qml" line="524"/>
+        <source>%n channel(s)</source>
+        <translation>
+            <numerusform>%n chaîne</numerusform>
+            <numerusform>%n chaînes</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/IptvApp.qml" line="76"/>
+        <source>%n group(s)</source>
+        <translation>
+            <numerusform>%n groupe</numerusform>
+            <numerusform>%n groupes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="78"/>
+        <source>updated %1</source>
+        <translation>mis à jour %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="80"/>
+        <source>The guide could not be read.</source>
+        <translation>Le guide n&apos;a pas pu être lu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="124"/>
+        <source>The account was removed from this box.</source>
+        <translation>Le compte a été supprimé de cette box.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="127"/>
+        <source>Account added. Loading its channels…</source>
+        <translation>Compte ajouté. Chargement de ses chaînes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="142"/>
+        <location filename="../qml/screens/IptvApp.qml" line="146"/>
+        <location filename="../qml/screens/IptvApp.qml" line="147"/>
+        <location filename="../qml/screens/IptvApp.qml" line="149"/>
+        <source>Apps</source>
+        <translation>Applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="142"/>
+        <location filename="../qml/screens/IptvApp.qml" line="183"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="144"/>
+        <source>Show / hide</source>
+        <translation>Afficher / masquer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="144"/>
+        <location filename="../qml/screens/IptvApp.qml" line="146"/>
+        <location filename="../qml/screens/IptvApp.qml" line="147"/>
+        <location filename="../qml/screens/IptvApp.qml" line="149"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="144"/>
+        <location filename="../qml/screens/IptvApp.qml" line="322"/>
+        <source>Accounts</source>
+        <translation>Comptes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="146"/>
+        <source>On / off</source>
+        <translation>Activer / désactiver</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="147"/>
+        <location filename="../qml/screens/IptvApp.qml" line="389"/>
+        <source>Add account</source>
+        <translation>Ajouter un compte</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="148"/>
+        <source>Refresh</source>
+        <translation>Actualiser</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="148"/>
+        <source>Groups</source>
+        <translation>Groupes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="148"/>
+        <source>EPG and picons</source>
+        <translation>Guide et logos</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="149"/>
+        <location filename="../qml/screens/IptvApp.qml" line="621"/>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="194"/>
+        <source>Watch live channels from your own Xtream or M3U accounts. No channels or providers are included.</source>
+        <translation>Regardez les chaînes en direct de vos propres comptes Xtream ou M3U. Aucune chaîne ni aucun fournisseur n&apos;est inclus.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="203"/>
+        <source>Built-in</source>
+        <translation>Intégrées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="216"/>
+        <source>Signed by %1</source>
+        <translation>Signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="256"/>
+        <source>Enabled</source>
+        <translation>Activée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="285"/>
+        <source>IPTV shows in the channel list, the Guide, Home and Search.</source>
+        <translation>L’IPTV apparaît dans la liste des chaînes, le Guide, l’Accueil et la Recherche.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="286"/>
+        <source>Off: IPTV is hidden in the channel list, the Guide, Home and Search. Your accounts and lists stay on the box.</source>
+        <translation>Désactivée : l’IPTV est masquée dans la liste des chaînes, le Guide, l’Accueil et la Recherche. Vos comptes et listes restent sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="302"/>
+        <source>Your passwords stay on the box and are never shown again. Channel lists and guides are kept by the box, apart from your satellite channel lists.</source>
+        <translation>Vos mots de passe restent sur la box et ne sont plus jamais affichés. Les listes de chaînes et les guides sont gardés par la box, à part de vos listes satellite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="321"/>
+        <source>Groups shown in the channel list: %1</source>
+        <translation>Groupes affichés dans la liste des chaînes : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="559"/>
+        <source>This account has no groups yet. Load its channels first.</source>
+        <translation>Ce compte n&apos;a pas encore de groupes. Chargez d&apos;abord ses chaînes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="559"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="601"/>
+        <source>Remove “%1”?</source>
+        <translation>Supprimer « %1 » ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="611"/>
+        <source>Its login, channel list, guide, favourites and hidden channels are deleted from this box. Your account at the provider does not change.</source>
+        <translation>Ses identifiants, sa liste de chaînes, son guide, ses favoris et ses chaînes masquées sont effacés de cette box. Votre compte chez le fournisseur ne change pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/IptvApp.qml" line="621"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
+    <name>IptvGuidePanel</name>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="86"/>
+        <source>Type the guide link first, or press Back.</source>
+        <translation>Tapez d’abord le lien du guide, ou appuyez sur Retour.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="88"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="110"/>
+        <source>Saving…</source>
+        <translation>Enregistrement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="125"/>
+        <source>Saved. It is used at the next refresh.</source>
+        <translation>Enregistré. Pris en compte à la prochaine actualisation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="132"/>
+        <source>Match removed.</source>
+        <translation>Association supprimée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="132"/>
+        <source>Matched. This channel shows Enigma2&apos;s guide now.</source>
+        <translation>Associée. Cette chaîne affiche maintenant le guide d’Enigma2.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="133"/>
+        <source>Match removed. It applies at the next refresh.</source>
+        <translation>Association supprimée. Pris en compte à la prochaine actualisation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="134"/>
+        <source>Matched. This channel gets its guide at the next refresh.</source>
+        <translation>Associée. Cette chaîne reçoit son guide à la prochaine actualisation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="142"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="142"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
+        <source>EPG and picons</source>
+        <translation>Guide et logos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <source>Type</source>
+        <translation>Taper</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <source>Delete</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <source>Close keyboard</source>
+        <translation>Fermer le clavier</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
+        <source>Change</source>
+        <translation>Modifier</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
+        <source>Accounts</source>
+        <translation>Comptes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
+        <source>Choose its guide channel</source>
+        <translation>Choisir sa chaîne du guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="508"/>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <source>Match</source>
+        <translation>Associer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="215"/>
+        <source>Match guide</source>
+        <translation>Associer le guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="166"/>
+        <source>Match guide: %1</source>
+        <translation>Associer le guide : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="167"/>
+        <source>Guide channel for “%1”</source>
+        <translation>Chaîne du guide pour « %1 »</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="212"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="508"/>
+        <source>Guide link</source>
+        <translation>Lien du guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="213"/>
+        <source>Remove your own guide link</source>
+        <translation>Supprimer votre lien de guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="214"/>
+        <source>Guide days</source>
+        <translation>Jours de guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="216"/>
+        <source>Accept the certificate as it is</source>
+        <translation>Accepter le certificat tel quel</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="217"/>
+        <source>Refresh now</source>
+        <translation>Actualiser maintenant</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="228"/>
+        <source>Type the full link (XMLTV)</source>
+        <translation>Tapez le lien complet (XMLTV)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="229"/>
+        <source>Your own link is set. It is never shown again.</source>
+        <translation>Votre lien est enregistré. Il n’est plus jamais affiché.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="230"/>
+        <source>From the list or the provider. OK sets your own.</source>
+        <translation>Celui de la liste ou du fournisseur. OK pour mettre le vôtre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="231"/>
+        <source>None yet. OK sets your own.</source>
+        <translation>Aucun pour l’instant. OK pour mettre le vôtre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="232"/>
+        <source>The list&apos;s or the provider&apos;s guide is used again.</source>
+        <translation>Le guide de la liste ou du fournisseur est de nouveau utilisé.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/IptvGuidePanel.qml" line="233"/>
+        <source>%n day(s)</source>
+        <translation>
+            <numerusform>%n jour</numerusform>
+            <numerusform>%n jours</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="234"/>
+        <source>Channels without guide data: pick it by hand.</source>
+        <translation>Chaînes sans guide : choisissez-le à la main.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="235"/>
+        <source>On: the provider&apos;s https certificate is not checked</source>
+        <translation>Activé : le certificat https du fournisseur n’est pas vérifié</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="236"/>
+        <source>Off. Turn it on only for a provider you trust.</source>
+        <translation>Désactivé. Seulement pour un fournisseur de confiance.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="238"/>
+        <source>Loads the list and the guide again with these settings.</source>
+        <translation>Recharge la liste et le guide avec ces réglages.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/IptvGuidePanel.qml" line="251"/>
+        <source>Up to %n day(s) of guide are kept in the box&apos;s memory.</source>
+        <translation>
+            <numerusform>La mémoire de la box garde jusqu’à %n jour de guide.</numerusform>
+            <numerusform>La mémoire de la box garde jusqu’à %n jours de guide.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="335"/>
+        <source>Matched by hand: %1</source>
+        <translation>Associée à la main : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="336"/>
+        <source>No guide data</source>
+        <translation>Pas de guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="352"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="471"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="352"/>
+        <source>Every channel of this account has guide data.</source>
+        <translation>Toutes les chaînes de ce compte ont un guide.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="385"/>
+        <source>Search the guide&apos;s channels</source>
+        <translation>Chercher dans les chaînes du guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="442"/>
+        <source>No match (remove the one made by hand)</source>
+        <translation>Aucune association (supprimer celle faite à la main)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="455"/>
+        <source>Enigma2 guide</source>
+        <translation>Guide Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="472"/>
+        <source>No guide channel matches “%1”.</source>
+        <translation>Aucune chaîne du guide ne correspond à « %1 ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="473"/>
+        <source>This account has no guide yet. Set a guide link and refresh first.</source>
+        <translation>Ce compte n’a pas encore de guide. Mettez un lien de guide et actualisez d’abord.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="548"/>
+        <source>Channel logos</source>
+        <translation>Logos des chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="548"/>
+        <source>How matching works</source>
+        <translation>Comment fonctionne l’association</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="560"/>
+        <source>Your own picons come first: the box looks in your Enigma2 picon folders, by the channel&apos;s guide id and then its name, as Enigma2 skins do. Then the provider&apos;s logo, then a tile with the channel&apos;s name. No logos are included.</source>
+        <translation>Vos propres picons d’abord : le récepteur cherche dans vos dossiers de picons Enigma2, par l’identifiant de guide de la chaîne puis par son nom, comme les skins Enigma2. Ensuite le logo du fournisseur, puis une vignette avec le nom de la chaîne. Aucun logo n’est fourni.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="561"/>
+        <source>The box finds most guide channels by their id or name, in the provider&apos;s guide first, then in Enigma2&apos;s own guide (EPG Import or satellite). For the others, pick the right guide channel here. Matches are kept by the box for everyone using it. A match to the provider&apos;s guide is used at the next refresh, one to Enigma2&apos;s guide at once.</source>
+        <translation>Le récepteur trouve la plupart des chaînes du guide par leur identifiant ou leur nom, d’abord dans le guide du fournisseur, puis dans le guide d’Enigma2 (EPG Import ou satellite). Pour les autres, choisissez ici la bonne chaîne du guide. Les associations sont gardées par le récepteur pour tous ses utilisateurs. Une association au guide du fournisseur est prise en compte à la prochaine actualisation, une association au guide d’Enigma2 tout de suite.</translation>
+    </message>
+    <message>
+        <source>The box finds most guide channels by their id or name. For the others, pick the right guide channel here. Matches are kept by the box for everyone using it and are used at the next refresh.</source>
+        <translation type="vanished">Le récepteur trouve la plupart des chaînes du guide par leur identifiant ou leur nom. Pour les autres, choisissez ici la bonne chaîne du guide. Les associations sont gardées par le récepteur pour tous ses utilisateurs et prises en compte à la prochaine actualisation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="572"/>
+        <source>A new guide link, guide days and matches are used at the next refresh.</source>
+        <translation>Un nouveau lien de guide, les jours de guide et les associations sont pris en compte à la prochaine actualisation.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/IptvGuidePanel.qml" line="582"/>
+        <source>%n guide channel(s)</source>
+        <translation>
+            <numerusform>%n chaîne du guide</numerusform>
+            <numerusform>%n chaînes du guide</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>IptvText</name>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="13"/>
+        <source>Accounts can be changed only on the box itself, with its remote.</source>
+        <translation>Les comptes ne peuvent être modifiés que sur la box elle-même, avec sa télécommande.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="15"/>
+        <source>The box is busy with another list. Try again when it has finished.</source>
+        <translation>La box est occupée avec une autre liste. Réessayez quand elle aura terminé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="17"/>
+        <source>The box did not answer. Check the connection and try again.</source>
+        <translation>La box n&apos;a pas répondu. Vérifiez la connexion et réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="21"/>
+        <location filename="../qml/components/IptvText.qml" line="87"/>
+        <source>Your provider says this account has expired.</source>
+        <translation>Votre fournisseur indique que ce compte a expiré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="23"/>
+        <source>The provider did not accept the user name or password.</source>
+        <translation>Le fournisseur n&apos;a pas accepté le nom d&apos;utilisateur ou le mot de passe.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="24"/>
+        <source>Your provider says: %1.</source>
+        <translation>Votre fournisseur indique : %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="27"/>
+        <source>The server name was not found. Check the server address and the box&apos;s internet connection.</source>
+        <translation>Le nom du serveur est introuvable. Vérifiez l&apos;adresse du serveur et la connexion internet de la box.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="29"/>
+        <source>The provider&apos;s certificate was refused. If you trust this provider, turn on &quot;Accept the certificate as it is&quot; (Green).</source>
+        <translation>Le certificat du fournisseur a été refusé. Si vous faites confiance à ce fournisseur, activez « Accepter le certificat tel quel » (Vert).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="31"/>
+        <source>Could not connect to the server. Check the address and the box&apos;s internet connection.</source>
+        <translation>Connexion au serveur impossible. Vérifiez l&apos;adresse et la connexion internet de la box.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="35"/>
+        <source>The server refused the login. Check the user name and password.</source>
+        <translation>Le serveur a refusé la connexion. Vérifiez le nom d&apos;utilisateur et le mot de passe.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="37"/>
+        <source>The server does not know this address. Check the link.</source>
+        <translation>Le serveur ne connaît pas cette adresse. Vérifiez le lien.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="38"/>
+        <source>The server answered with an error (%1). Try again later.</source>
+        <translation>Le serveur a répondu par une erreur (%1). Réessayez plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="41"/>
+        <source>The server took too long to answer. Try again later.</source>
+        <translation>Le serveur a mis trop de temps à répondre. Réessayez plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="43"/>
+        <source>The download broke off. Try again.</source>
+        <translation>Le téléchargement s&apos;est interrompu. Réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="45"/>
+        <source>The server&apos;s answer is not an Xtream list. Check the server address.</source>
+        <translation>La réponse du serveur n&apos;est pas une liste Xtream. Vérifiez l&apos;adresse du serveur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="47"/>
+        <source>Addresses of the box itself cannot be used.</source>
+        <translation>Les adresses de la box elle-même ne peuvent pas être utilisées.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="49"/>
+        <source>The link is not valid. It must start with http:// or https://.</source>
+        <translation>Le lien n&apos;est pas valide. Il doit commencer par http:// ou https://.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="51"/>
+        <source>The list file was not found. Check the USB stick or HDD.</source>
+        <translation>Le fichier de liste est introuvable. Vérifiez la clé USB ou le disque dur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="53"/>
+        <source>The list file must be on a USB stick or HDD.</source>
+        <translation>Le fichier de liste doit être sur une clé USB ou un disque dur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="55"/>
+        <source>The list is too large (more than 50 MB).</source>
+        <translation>La liste est trop grande (plus de 50 Mo).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="57"/>
+        <source>This list is damaged: one of its lines is far too long. Check the link or the file, or ask your provider.</source>
+        <translation>Cette liste est abîmée : une de ses lignes est beaucoup trop longue. Vérifiez le lien ou le fichier, ou contactez votre fournisseur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="59"/>
+        <source>This list is too large for the box&apos;s memory.</source>
+        <translation>Cette liste est trop grande pour la mémoire de la box.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="61"/>
+        <source>The box holds up to 20 accounts. Remove one first.</source>
+        <translation>La box accepte jusqu&apos;à 20 comptes. Supprimez-en un d&apos;abord.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="63"/>
+        <source>Give the account a name.</source>
+        <translation>Donnez un nom au compte.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="65"/>
+        <source>Enter the server address.</source>
+        <translation>Saisissez l&apos;adresse du serveur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="67"/>
+        <source>Enter the user name and the password.</source>
+        <translation>Saisissez le nom d&apos;utilisateur et le mot de passe.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="69"/>
+        <source>Enter the M3U link or the file.</source>
+        <translation>Saisissez le lien M3U ou le fichier.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="71"/>
+        <source>This account is no longer on the box.</source>
+        <translation>Ce compte n&apos;est plus sur la box.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="73"/>
+        <source>The box could not save the list. Check its free space.</source>
+        <translation>La box n&apos;a pas pu enregistrer la liste. Vérifiez son espace libre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="74"/>
+        <source>Something went wrong (%1). Try again.</source>
+        <translation>Un problème est survenu (%1). Réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="81"/>
+        <source>Watching IPTV is not available on this box yet. It comes with a software update.</source>
+        <translation>Regarder l’IPTV n’est pas encore possible sur ce récepteur. Cela arrivera avec une mise à jour.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="83"/>
+        <source>IPTV channels play only on the box itself, with its remote.</source>
+        <translation>Les chaînes IPTV ne se regardent que sur le récepteur lui-même, avec sa télécommande.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="85"/>
+        <source>Your provider allows no more connections for this account right now. Stop watching it on another device and try again.</source>
+        <translation>Votre fournisseur n’autorise plus de connexion pour ce compte en ce moment. Arrêtez de le regarder sur un autre appareil et réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="89"/>
+        <source>This channel did not start. Its link may not work right now: try again later or pick another channel.</source>
+        <translation>Cette chaîne n&apos;a pas démarré. Son lien ne fonctionne peut-être pas en ce moment : réessayez plus tard ou choisissez une autre chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="91"/>
+        <source>This channel stopped: the provider ended the stream. Try again or pick another channel.</source>
+        <translation>Cette chaîne s’est arrêtée : le fournisseur a coupé le flux. Réessayez ou choisissez une autre chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="93"/>
+        <source>This channel could not be started. The provider may be busy: try again or pick another channel.</source>
+        <translation>Cette chaîne n’a pas pu démarrer. Le fournisseur est peut-être occupé : réessayez ou choisissez une autre chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="95"/>
+        <source>This channel is no longer in the list. Refresh the account in Apps › IPTV.</source>
+        <translation>Cette chaîne n’est plus dans la liste. Actualisez le compte dans Applications › IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="101"/>
+        <source>Downloading the list…</source>
+        <translation>Téléchargement de la liste…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="102"/>
+        <source>Downloading the channels…</source>
+        <translation>Téléchargement des chaînes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="103"/>
+        <source>Saving the channels…</source>
+        <translation>Enregistrement des chaînes…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="104"/>
+        <source>Reading the guide…</source>
+        <translation>Lecture du guide…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="105"/>
+        <source>Stopping: it took too long…</source>
+        <translation>Arrêt : c&apos;était trop long…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="106"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="117"/>
+        <source>today %1</source>
+        <translation>aujourd&apos;hui %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="122"/>
+        <source>Other</source>
+        <translation>Autres</translation>
+    </message>
+</context>
+<context>
+    <name>Licenses</name>
+    <message>
+        <source>%1: licence to be decided</source>
+        <extracomment>%1 is the product name from the branding file</extracomment>
+        <translation type="vanished">%1 : licence à définir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="23"/>
+        <source>Not open source (as its recipe declares)</source>
+        <translation>Non libre (selon sa recette de build)</translation>
+    </message>
+    <message>
+        <source>Our own code (interface, bridge, branding): licence to be decided before the public beta.</source>
+        <translation type="vanished">Notre propre code (interface, passerelle, marque) : licence à définir avant la bêta publique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="31"/>
+        <source>Source code</source>
+        <translation>Code source</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="34"/>
+        <source>The source code of the GPL parts and of %1 will be published with the public beta.</source>
+        <extracomment>%1 is the product name from the branding file</extracomment>
+        <translation>Le code source des parties GPL et de %1 sera publié avec la bêta publique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="35"/>
+        <source>Built on</source>
+        <translation>Construit avec</translation>
+    </message>
+    <message>
+        <source>OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, used as shared libraries), FFmpeg and GStreamer (LGPL-2.1+), Readex Pro font (SIL Open Font License 1.1). Thanks to all their authors.</source>
+        <translation type="vanished">OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, en bibliothèques partagées), FFmpeg et GStreamer (LGPL-2.1+), police Readex Pro (SIL Open Font License 1.1). Merci à tous leurs auteurs.</translation>
+    </message>
+    <message>
+        <source>OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, used as shared libraries), FFmpeg and GStreamer (LGPL-2.1+), ServiceApp and exteplayer3 for internet streams (GPL-2.0), Readex Pro font (SIL Open Font License 1.1). Thanks to all their authors.</source>
+        <translation type="vanished">OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, en bibliothèques partagées), FFmpeg et GStreamer (LGPL-2.1+), ServiceApp et exteplayer3 pour les flux internet (GPL-2.0), police Readex Pro (SIL Open Font License 1.1). Merci à tous leurs auteurs.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="30"/>
+        <source>Our own code (interface, bridge, image layer): GPL-2.0 or later. Modules and skins may use any licence. The name and logo are not covered (TRADEMARKS.md).</source>
+        <translation>Notre propre code (interface, passerelle, couche d’image) : GPL-2.0 ou ultérieure. Les modules et les skins peuvent avoir n’importe quelle licence. Le nom et le logo ne sont pas couverts (TRADEMARKS.md).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="36"/>
+        <source>OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, used as shared libraries), FFmpeg (GPL-2.0+, as built in this image), GStreamer (LGPL-2.1+), ServiceApp and exteplayer3 for internet streams (GPL-2.0), Readex Pro font (SIL Open Font License 1.1). Thanks to all their authors.</source>
+        <translation>OpenPLi Enigma2 (GPL-2.0), Linux, Qt 6 (LGPL-3.0, en bibliothèques partagées), FFmpeg (GPL-2.0+, tel que compilé dans cette image), GStreamer (LGPL-2.1+), ServiceApp et exteplayer3 pour les flux internet (GPL-2.0), police Readex Pro (SIL Open Font License 1.1). Merci à tous leurs auteurs.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="38"/>
+        <source>Components of this image (%1), built %2</source>
+        <translation>Composants de cette image (%1), construite le %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="39"/>
+        <source>Component list not available.</source>
+        <translation>Liste des composants indisponible.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="43"/>
+        <source>%1 artwork</source>
+        <translation>Illustrations %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="49"/>
+        <source>Screen driver (GigaBlue UHD Trio 4K)</source>
+        <translation>Pilote d’écran (GigaBlue UHD Trio 4K)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="50"/>
+        <source>GigaBlue&apos;s screen driver is closed source and comes unchanged from OpenPLi. In this image its screen size limit is raised from 1920x1080 to 2560x2160, the same 4-byte change as OpenATV&apos;s published WQHD patch, for the sharper interface sizes. Nothing else in the driver is changed. We will remove this change if GigaBlue asks.</source>
+        <translation>Le pilote d’écran de GigaBlue est à code fermé et vient d’OpenPLi sans modification. Dans cette image, sa limite de taille d’écran passe de 1920x1080 à 2560x2160, la même modification de 4 octets que le correctif WQHD publié par OpenATV, pour les tailles d’interface plus nettes. Rien d’autre n’est changé dans le pilote. Nous retirerons cette modification si GigaBlue le demande.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="60"/>
+        <source>Licenses</source>
+        <translation>Licences</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="61"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="61"/>
+        <source>Full licence</source>
+        <translation>Licence complète</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="61"/>
+        <source>Page</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="61"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Licenses.qml" line="61"/>
+        <source>Return</source>
+        <translation>Revenir</translation>
+    </message>
+    <message>
+        <source>Slate artwork</source>
+        <translation type="vanished">Illustrations Slate</translation>
+    </message>
+    <message>
+        <source>Slate Terracotta artwork and layout: Obsidian FHD, copyright 2026 dali44g. Adapted for this interface. CC BY-NC-SA 4.0: attribution, noncommercial use and share alike. Licence and notices are included with the artwork.</source>
+        <translation type="vanished">Illustrations et disposition Slate Terracotta : Obsidian FHD, copyright 2026 dali44g. Adaptées à cette interface. CC BY-NC-SA 4.0 : attribution, utilisation non commerciale et partage dans les mêmes conditions. La licence et les mentions accompagnent les illustrations.</translation>
+    </message>
+</context>
+<context>
+    <name>LiveVideo</name>
+    <message>
+        <location filename="../qml/components/LiveVideo.qml" line="22"/>
+        <source>This channel uses a format the PC cannot play.</source>
+        <translation>Cette chaîne utilise un format que le PC ne peut pas lire.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LiveVideo.qml" line="23"/>
+        <location filename="../qml/components/LiveVideo.qml" line="31"/>
+        <source>This channel cannot be played right now. Try again later or pick another channel.</source>
+        <translation>Impossible de lire cette chaîne pour le moment. Réessayez plus tard ou choisissez une autre chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LiveVideo.qml" line="48"/>
+        <source>This channel is not responding. Try again later or pick another channel.</source>
+        <translation>Cette chaîne ne répond pas. Réessayez plus tard ou choisissez une autre chaîne.</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../qml/Main.qml" line="317"/>
+        <source>Test screens</source>
+        <translation>Écrans de test</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="205"/>
+        <source>Cannot reach the box. Check that it is switched on and connected to the network. Trying again…</source>
+        <translation>Impossible de joindre le récepteur. Vérifiez qu&apos;il est allumé et connecté au réseau. Nouvel essai en cours…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="233"/>
+        <source>Sleep timer: the box goes to standby in 1 minute. Change it in Settings, System.</source>
+        <translation>Minuterie de mise en veille : le récepteur se met en veille dans 1 minute. Modifiez-la dans Réglages, Système.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="60"/>
+        <source>Standby needs the connection to the box. Try again in a moment.</source>
+        <translation>La mise en veille a besoin de la connexion au récepteur. Réessayez dans un instant.</translation>
+    </message>
+</context>
+<context>
+    <name>MyApps</name>
+    <message>
+        <source>IPTV</source>
+        <translation type="vanished">IPTV</translation>
+    </message>
+    <message>
+        <source>Box health</source>
+        <translation type="vanished">Santé du récepteur</translation>
+    </message>
+    <message>
+        <source>My apps</source>
+        <translation type="vanished">Mes applications</translation>
+    </message>
+    <message>
+        <source>Left and Right move the app · OK or Back to drop it</source>
+        <translation type="vanished">Gauche et Droite déplacent l’application · OK ou Retour pour la poser</translation>
+    </message>
+    <message>
+        <source>Up and Down change line · Hold OK to move an app</source>
+        <translation type="vanished">Haut et Bas changent de ligne · Maintenez OK pour déplacer une application</translation>
+    </message>
+    <message>
+        <source>%1 apps</source>
+        <translation type="vanished">Applications %1</translation>
+    </message>
+    <message>
+        <source>Enigma2 plugins</source>
+        <translation type="vanished">Plugins Enigma2</translation>
+    </message>
+    <message>
+        <source>Loading…</source>
+        <translation type="vanished">Chargement…</translation>
+    </message>
+    <message>
+        <source>Enigma2 plugins show here once the box has a newer %1 bridge.</source>
+        <translation type="vanished">Les plugins Enigma2 s’affichent ici quand le récepteur a un pont %1 plus récent.</translation>
+    </message>
+    <message>
+        <source>All plugins are hidden. Add them back with “Add an app”.</source>
+        <translation type="vanished">Tous les plugins sont masqués. Remettez-les avec « Ajouter une application ».</translation>
+    </message>
+    <message>
+        <source>No Enigma2 plugins on this box yet.</source>
+        <translation type="vanished">Aucun plugin Enigma2 sur ce récepteur pour l’instant.</translation>
+    </message>
+    <message>
+        <source>%1 app</source>
+        <translation type="vanished">Application %1</translation>
+    </message>
+    <message>
+        <source>Enigma2 plugin</source>
+        <translation type="vanished">Plugin Enigma2</translation>
+    </message>
+    <message>
+        <source>Another Enigma2 screen is still open. Try again in a moment.</source>
+        <translation type="vanished">Un autre écran Enigma2 est encore ouvert. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <source>This plugin is no longer on the box.</source>
+        <translation type="vanished">Ce plugin n’est plus sur le récepteur.</translation>
+    </message>
+    <message>
+        <source>This plugin did not open. It may not work on this box.</source>
+        <translation type="vanished">Ce plugin ne s’est pas ouvert. Il ne fonctionne peut-être pas sur ce récepteur.</translation>
+    </message>
+    <message>
+        <source>The box did not answer. Try again in a moment.</source>
+        <translation type="vanished">Le récepteur n’a pas répondu. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <source>IPTV needs a newer %1 bridge on the box. Install the newest image.</source>
+        <translation type="vanished">L’IPTV nécessite un pont %1 plus récent sur le récepteur. Installez la dernière image.</translation>
+    </message>
+    <message>
+        <source>The box cannot open this now. Try again in a moment.</source>
+        <translation type="vanished">Le récepteur ne peut pas l’ouvrir maintenant. Réessayez dans un instant.</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationBell</name>
+    <message>
+        <location filename="../qml/components/NotificationBell.qml" line="16"/>
+        <source>Notifications, %1 new</source>
+        <translation>Notifications, %1 nouvelles</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationBell.qml" line="17"/>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+</context>
+<context>
+    <name>Notifications</name>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="95"/>
+        <source>Software updated</source>
+        <translation>Logiciel mis à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="96"/>
+        <source>This box now runs interface version %1.</source>
+        <translation>Interface mise à jour en version %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="99"/>
+        <source>Update available</source>
+        <translation>Mise à jour disponible</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="100"/>
+        <source>A new version is ready. Nothing is installed until you choose Install.</source>
+        <translation>Une nouvelle version est prête. Rien n&apos;est installé tant que vous ne choisissez pas Installer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="101"/>
+        <source>%1 new versions are ready. Nothing is installed until you choose Install.</source>
+        <translation>%1 nouvelles versions sont prêtes. Rien n&apos;est installé tant que vous ne choisissez pas Installer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="104"/>
+        <source>Installed from the Store</source>
+        <translation>Installé depuis le Store</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="105"/>
+        <source>%1 is ready to use.</source>
+        <translation>%1 est prêt à l’emploi.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="107"/>
+        <source>Could not install</source>
+        <translation>Installation impossible</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="108"/>
+        <source>%1 could not be installed. Try again in the Store.</source>
+        <translation>%1 n’a pas pu être installé. Réessayez dans le Store.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="110"/>
+        <source>Removed</source>
+        <translation>Supprimé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="111"/>
+        <source>%1 was removed from this box.</source>
+        <translation>%1 a été supprimé de ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="113"/>
+        <source>Could not remove</source>
+        <translation>Suppression impossible</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="114"/>
+        <source>%1 could not be removed. Try again in Apps.</source>
+        <translation>%1 n’a pas pu être supprimé. Réessayez dans Applications.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="116"/>
+        <source>IPTV refresh failed</source>
+        <translation>Actualisation IPTV échouée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="117"/>
+        <source>The channel list of “%1” could not be refreshed. The last list stays in use.</source>
+        <translation>La liste de chaînes de « %1 » n’a pas pu être actualisée. La dernière liste reste utilisée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="119"/>
+        <source>Notification</source>
+        <translation>Notification</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="127"/>
+        <source>Just now</source>
+        <translation>À l’instant</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="129"/>
+        <source>%1 min ago</source>
+        <translation>Il y a %1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="135"/>
+        <source>Yesterday</source>
+        <translation>Hier</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Notifications.qml" line="201"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+</context>
+<context>
+    <name>NotificationsPanel</name>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="94"/>
+        <source>Notifications</source>
+        <translation>Notifications</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="113"/>
+        <source>%1 new</source>
+        <translation>%1 nouvelles</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="278"/>
+        <source>No notifications</source>
+        <translation>Aucune notification</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="287"/>
+        <source>Messages from the box, the Store and software updates show up here.</source>
+        <translation>Les messages du récepteur, du Store et des mises à jour s’affichent ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1142"/>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
+        <source>Clear all</source>
+        <translation>Tout effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
+        <location filename="../qml/components/NotificationsPanel.qml" line="303"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
+        <location filename="../qml/components/NotificationsPanel.qml" line="303"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1152"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordKeyboard</name>
+    <message>
+        <location filename="../qml/components/PasswordKeyboard.qml" line="63"/>
+        <source>Hide</source>
+        <translation>Masquer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PasswordKeyboard.qml" line="63"/>
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PasswordKeyboard.qml" line="63"/>
+        <source>Space</source>
+        <translation>Espace</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PasswordKeyboard.qml" line="64"/>
+        <source>Delete</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PasswordKeyboard.qml" line="65"/>
+        <source>Done</source>
+        <translation>Terminé</translation>
+    </message>
+</context>
+<context>
+    <name>PerfOverlay</name>
+    <message>
+        <location filename="../qml/components/PerfOverlay.qml" line="33"/>
+        <source>Performance (developer)</source>
+        <translation>Performances (développeur)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PerfOverlay.qml" line="37"/>
+        <source>%1 fps while drawing · slowest %2 ms · %3 slow</source>
+        <translation>%1 i/s en dessin · plus lente %2 ms · %3 lentes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PerfOverlay.qml" line="42"/>
+        <source>Drawing work %1 ms · drawn at %2 · %3 Hz</source>
+        <translation>Dessin %1 ms · dessiné en %2 · %3 Hz</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PerfOverlay.qml" line="46"/>
+        <source>UI memory %1 MB (peak %2) · free %3 MB</source>
+        <translation>Mémoire de l’interface %1 Mo (pic %2) · libre %3 Mo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PerfOverlay.qml" line="50"/>
+        <source>Screen buffer %1 MB · textures not counted</source>
+        <translation>Tampon d’écran %1 Mo · textures non comptées</translation>
+    </message>
+</context>
+<context>
+    <name>PictureSafety</name>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="100"/>
+        <source>Keep this picture?</source>
+        <translation>Garder cette image ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="100"/>
+        <source>Started at %1</source>
+        <translation>Démarré en %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="111"/>
+        <source>Going back to %1 in %2 s.</source>
+        <translation>Retour à %1 dans %2 s.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="112"/>
+        <source>Your screen did not say which resolutions it can show, so the box started at %1 instead of your %2. Switch now? If the screen stays black, wait: the picture comes back by itself after 15 seconds.</source>
+        <translation>Votre écran n&apos;a pas indiqué les résolutions qu&apos;il accepte, le récepteur a donc démarré en %1 au lieu de votre %2. Passer en %2 maintenant ? Si l&apos;écran reste noir, attendez : l&apos;image revient d&apos;elle-même après 15 secondes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="125"/>
+        <source>Switch to %1</source>
+        <translation>Passer en %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="126"/>
+        <source>Not now</source>
+        <translation>Pas maintenant</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="131"/>
+        <source>Keep</source>
+        <translation>Garder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="131"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="131"/>
+        <source>Undo</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PictureSafety.qml" line="151"/>
+        <source>Picture set to 720p. Change it in Settings, Resolution.</source>
+        <translation>Image réglée en 720p. Modifiable dans Réglages, Résolution.</translation>
+    </message>
+</context>
+<context>
+    <name>PlayerPanel</name>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="37"/>
+        <source>Automatic</source>
+        <translation>Automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="42"/>
+        <source>Playing now</source>
+        <translation>Lecture en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="44"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="48"/>
+        <source>No internet channel is playing.</source>
+        <translation>Aucune chaîne par Internet n&apos;est en cours de lecture.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="54"/>
+        <source>Player for this channel</source>
+        <translation>Lecteur pour cette chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="56"/>
+        <source>Only GStreamer is installed on this box.</source>
+        <translation>Seul GStreamer est installé sur ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="60"/>
+        <source>Use the general setting</source>
+        <translation>Utiliser le réglage général</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="63"/>
+        <source>Plays the most kinds of stream</source>
+        <translation>Lit le plus de types de flux</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="65"/>
+        <source>Lighter; try it when a channel does not play well</source>
+        <translation>Plus léger ; à essayer si une chaîne se lit mal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="66"/>
+        <source>Could not be saved: the box&apos;s storage may be full.</source>
+        <translation>Impossible d&apos;enregistrer : la mémoire du récepteur est peut-être pleine.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="67"/>
+        <source>Kept for this channel.</source>
+        <translation>Gardé pour cette chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="68"/>
+        <source>Only while you watch it: remembering is off in Settings.</source>
+        <translation>Seulement pendant que vous la regardez : la mémorisation est désactivée dans les Réglages.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="160"/>
+        <source>Player</source>
+        <translation>Lecteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="308"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="308"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml" line="308"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Sound</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Playing for</source>
+        <translation>Lecture depuis</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>%1 · chosen automatically</source>
+        <translation>%1 · choisi automatiquement</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Less than a minute</source>
+        <translation>Moins d’une minute</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>%1 h %2 min</source>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Started with %1</source>
+        <translation>Démarrée avec %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Opened with %1</source>
+        <translation>Ouverte avec %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>%1 could not play it</source>
+        <translation>%1 n’a pas pu la lire</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>The stream stopped</source>
+        <translation>Le flux s’est arrêté</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Reconnected</source>
+        <translation>Reconnectée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Could not reconnect</source>
+        <translation>Reconnexion impossible</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>On this channel</source>
+        <translation>Sur cette chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/PlayerPanel.qml"/>
+        <source>%n track(s)</source>
+        <translation>
+            <numerusform>%n piste</numerusform>
+            <numerusform>%n pistes</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>PluginInstallDialog</name>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="24"/>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="25"/>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="26"/>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="318"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="25"/>
+        <source>Update</source>
+        <translation>Mettre à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="25"/>
+        <source>Install</source>
+        <translation>Installer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="26"/>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>Built by %1</source>
+        <translation type="vanished">Compilé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="87"/>
+        <source>Checked and signed</source>
+        <translation>Vérifié et signé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="87"/>
+        <source>Not checked by us</source>
+        <translation>Non vérifié par nous</translation>
+    </message>
+    <message>
+        <source>From OpenPLi&apos;s plugin collection</source>
+        <translation type="vanished">De la collection de plugins d&apos;OpenPLi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="86"/>
+        <source>Signed by %1</source>
+        <translation>Signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="96"/>
+        <source>From OpenPLi&apos;s plugin collection, compiled and signed by %1</source>
+        <translation>De la collection de plugins d&apos;OpenPLi, compilé et signé par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="97"/>
+        <source>From %1</source>
+        <translation>De %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="97"/>
+        <source>From your feed %1</source>
+        <translation>De votre source %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="108"/>
+        <source>Remove %1?</source>
+        <translation>Supprimer %1 ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="109"/>
+        <source>Update %1?</source>
+        <translation>Mettre à jour %1 ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="110"/>
+        <source>Install %1?</source>
+        <translation>Installer %1 ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="128"/>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="146"/>
+        <source>Also installs</source>
+        <translation>Installe aussi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="158"/>
+        <source>Checking what it needs…</source>
+        <translation>Vérification de ce qu’il demande…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="159"/>
+        <source>Nothing else</source>
+        <translation>Rien d’autre</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="169"/>
+        <source>Feed address</source>
+        <translation>Adresse de la source</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="198"/>
+        <source>Not secure (http)</source>
+        <translation>Non sécurisé (http)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="228"/>
+        <source>%1 did not check this plugin. Like every Enigma2 plugin, it gets full access to the box.</source>
+        <translation>%1 n’a pas vérifié ce plugin. Comme tout plugin Enigma2, il a un accès complet au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="237"/>
+        <source>It cannot replace Enigma2, %1 or other system parts. If it needs a newer system part, the install stops and nothing changes.</source>
+        <translation>Il ne peut pas remplacer Enigma2, %1 ou d’autres parties du système. S’il demande une partie du système plus récente, l’installation s’arrête et rien ne change.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="249"/>
+        <source>It is removed from the box. You can install it again from the Store.</source>
+        <translation>Il est supprimé du récepteur. Vous pourrez le réinstaller depuis la Boutique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="285"/>
+        <source>Don&apos;t ask again for this feed</source>
+        <translation>Ne plus demander pour cette source</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="298"/>
+        <source>Removing…</source>
+        <translation>Suppression…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="298"/>
+        <source>Installing… This can take a minute.</source>
+        <translation>Installation… Cela peut prendre une minute.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="318"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/PluginInstallDialog.qml" line="318"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileScreen</name>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="18"/>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="20"/>
+        <source>Type</source>
+        <translation>Saisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="20"/>
+        <location filename="../qml/screens/ProfileScreen.qml" line="21"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="20"/>
+        <source>Close keyboard</source>
+        <translation>Fermer le clavier</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="21"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="21"/>
+        <source>Return without saving</source>
+        <translation>Retour sans enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/ProfileScreen.qml" line="38"/>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+</context>
+<context>
+    <name>Search</name>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="37"/>
+        <source>Space</source>
+        <translation>Espace</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="38"/>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Delete</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="39"/>
+        <source>Clear</source>
+        <translation>Tout effacer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="78"/>
+        <source>Search channels</source>
+        <translation>Rechercher une chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="82"/>
+        <source>Open in the channel list</source>
+        <translation>Ouvrir dans la liste des chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="111"/>
+        <source>Type a channel name or number</source>
+        <translation>Tapez un nom ou un numéro de chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="194"/>
+        <source>Results show here as you type.</source>
+        <translation>Les résultats s’affichent pendant la saisie.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="197"/>
+        <source>No channel matches “%1”.</source>
+        <translation>Aucune chaîne ne correspond à « %1 ».</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="199"/>
+        <source>First %1 channels: type more to narrow down.</source>
+        <translation>%1 premières chaînes : tapez la suite pour affiner.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="200"/>
+        <source>Channels found: %1</source>
+        <translation>Chaînes trouvées : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="202"/>
+        <source>(still loading lists…)</source>
+        <translation>(listes en cours de chargement…)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="262"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="82"/>
+        <source>Watch</source>
+        <translation>Regarder</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="82"/>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Type</source>
+        <translation>Saisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="82"/>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="82"/>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Return</source>
+        <translation>Revenir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Digits</source>
+        <translation>Chiffres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Search.qml" line="83"/>
+        <source>Red</source>
+        <translation>Rouge</translation>
+    </message>
+</context>
+<context>
+    <name>Session</name>
+    <message>
+        <source>Logs saved on your USB stick or hard disk: %1. Passwords are hidden. Attach this file to your bug report.</source>
+        <translation type="vanished">Journaux enregistrés sur votre clé USB ou disque dur : %1. Les mots de passe sont masqués. Joignez ce fichier à votre signalement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="38"/>
+        <source>Sharp (1920x1620)</source>
+        <translation>Nette (1920x1620)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="39"/>
+        <source>High (WQHD)</source>
+        <translation>Élevée (WQHD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="40"/>
+        <source>Sharpest (2560x2160, slower)</source>
+        <translation>Très nette (2560x2160, plus lente)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="41"/>
+        <source>Standard (Full HD)</source>
+        <translation>Standard (Full HD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="52"/>
+        <source>Good morning</source>
+        <translation>Bonjour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="52"/>
+        <source>Good afternoon</source>
+        <translation>Bon après-midi</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="52"/>
+        <source>Good evening</source>
+        <translation>Bonsoir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="54"/>
+        <source>Good morning, %1</source>
+        <translation>Bonjour, %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="54"/>
+        <source>Good afternoon, %1</source>
+        <translation>Bon après-midi, %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="54"/>
+        <source>Good evening, %1</source>
+        <translation>Bonsoir, %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="57"/>
+        <source>Home</source>
+        <comment>profile name when none is typed</comment>
+        <translation>Maison</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="215"/>
+        <source>Can&apos;t reach the store. Check that the box is connected to the internet, then try again.</source>
+        <translation>Impossible de joindre la boutique. Vérifiez que le récepteur est connecté à Internet, puis réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="217"/>
+        <source>The box&apos;s clock is wrong, so the store can&apos;t be checked safely. Check Settings &gt; Time zone.</source>
+        <translation>L’horloge du récepteur est fausse : la boutique ne peut pas être vérifiée en toute sécurité. Vérifiez Réglages &gt; Fuseau horaire.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="219"/>
+        <source>The store&apos;s list didn&apos;t pass our safety check, so it isn&apos;t used. Try again later.</source>
+        <translation>La liste de la boutique n’a pas passé notre contrôle de sécurité : elle n’est pas utilisée. Réessayez plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="221"/>
+        <source>This box isn&apos;t set up for the store. Install the newest image to use it.</source>
+        <translation>Ce récepteur n’est pas prêt pour la boutique. Installez la dernière image pour l’utiliser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="223"/>
+        <location filename="../qml/components/Session.qml" line="256"/>
+        <location filename="../qml/components/Session.qml" line="294"/>
+        <source>The box is busy with another download or update. Try again in a moment.</source>
+        <translation>Le récepteur est occupé par un autre téléchargement ou une mise à jour. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="224"/>
+        <source>The store isn&apos;t answering right now. Try again in a few minutes.</source>
+        <translation>La boutique ne répond pas pour le moment. Réessayez dans quelques minutes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="244"/>
+        <source>%1 MB</source>
+        <translation>%1 Mo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="245"/>
+        <source>%1 KB</source>
+        <translation>%1 Ko</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="249"/>
+        <source>Extensions</source>
+        <translation>Extensions</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="249"/>
+        <source>System</source>
+        <translation>Système</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="250"/>
+        <source>Media</source>
+        <translation>Médias</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="250"/>
+        <source>Skins</source>
+        <translation>Habillages</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="251"/>
+        <source>Tools</source>
+        <translation>Outils</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="251"/>
+        <source>Channel logos</source>
+        <translation>Logos des chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="252"/>
+        <source>Softcams</source>
+        <translation>Softcams</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="257"/>
+        <source>The box is restarting part of its software. Try again in a moment.</source>
+        <translation>Le récepteur redémarre une partie de son logiciel. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="258"/>
+        <source>This plugin needs a newer system part. It cannot be installed, and nothing was changed.</source>
+        <translation>Ce plugin demande une partie du système plus récente. Il ne peut pas être installé, et rien n’a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="259"/>
+        <source>This plugin needs a part that its feed does not have. Nothing was changed.</source>
+        <translation>Ce plugin demande une partie que sa source ne propose pas. Rien n’a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="260"/>
+        <source>Installing it would change parts of the system, so it was stopped. Nothing was changed.</source>
+        <translation>L’installer changerait des parties du système, elle a donc été arrêtée. Rien n’a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="261"/>
+        <source>This plugin needs a package that is not allowed here. Nothing was changed.</source>
+        <translation>Ce plugin demande un paquet qui n’est pas autorisé ici. Rien n’a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="262"/>
+        <source>The feed changed since you looked. Nothing was installed. Try again.</source>
+        <translation>La source a changé depuis votre consultation. Rien n’a été installé. Réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="263"/>
+        <source>This plugin is no longer in its feed. Check feeds again.</source>
+        <translation>Ce plugin n’est plus dans sa source. Vérifiez à nouveau les sources.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="264"/>
+        <source>This feed is switched off. Switch it on in Settings &gt; Apps &amp; modules &gt; Your feeds.</source>
+        <translation>Cette source est désactivée. Activez-la dans Réglages &gt; Applications et modules &gt; Vos sources.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="265"/>
+        <source>This is part of the system. It cannot be removed here.</source>
+        <translation>Ceci fait partie du système. Il ne peut pas être supprimé ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="266"/>
+        <source>This plugin is not installed.</source>
+        <translation>Ce plugin n’est pas installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="267"/>
+        <source>Not enough free space on the box. Nothing was changed.</source>
+        <translation>Pas assez d’espace libre sur le récepteur. Rien n’a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="268"/>
+        <source>The download didn&apos;t pass the safety check, so nothing was installed.</source>
+        <translation>Le téléchargement n’a pas passé le contrôle de sécurité, rien n’a donc été installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="269"/>
+        <source>The box could not reach the feed. Check the internet connection.</source>
+        <translation>Le récepteur n’a pas pu joindre la source. Vérifiez la connexion internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="270"/>
+        <source>That is not a feed address. It must start with http:// or https://.</source>
+        <translation>Ce n’est pas une adresse de source. Elle doit commencer par http:// ou https://.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="271"/>
+        <source>This feed is already in your list.</source>
+        <translation>Cette source est déjà dans votre liste.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="272"/>
+        <source>You can add up to 10 feeds. Remove one first.</source>
+        <translation>Vous pouvez ajouter jusqu’à 10 sources. Supprimez-en une d’abord.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="273"/>
+        <source>Your own feeds need a newer %1 image.</source>
+        <translation>Vos propres sources demandent une image %1 plus récente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="274"/>
+        <source>Another screen has the remote. Try again from the TV.</source>
+        <translation>Un autre écran a la télécommande. Réessayez depuis le téléviseur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="275"/>
+        <source>It did not work (%1). Try again later.</source>
+        <translation>Cela n’a pas fonctionné (%1). Réessayez plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="279"/>
+        <source>no answer</source>
+        <translation>pas de réponse</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="279"/>
+        <source>too slow</source>
+        <translation>trop lente</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="280"/>
+        <source>list too big</source>
+        <translation>liste trop grande</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="280"/>
+        <source>certificate not trusted</source>
+        <translation>certificat non fiable</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="281"/>
+        <source>not a feed</source>
+        <translation>pas une source</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="286"/>
+        <source>not checked yet</source>
+        <translation>pas encore vérifiée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="290"/>
+        <source>today %1</source>
+        <translation>aujourd’hui %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="295"/>
+        <source>This infobar is no longer in the store.</source>
+        <translation>Cette barre d’infos n’est plus dans la boutique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="296"/>
+        <source>The box could not reach the store. Check the internet connection.</source>
+        <translation>Le récepteur n’a pas pu joindre la boutique. Vérifiez la connexion Internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="297"/>
+        <source>The download didn&apos;t pass our safety check, so nothing was installed.</source>
+        <translation>Le téléchargement n’a pas passé notre contrôle de sécurité : rien n’a été installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="298"/>
+        <source>The download did not work (%1). Try again later.</source>
+        <translation>Le téléchargement n’a pas fonctionné (%1). Réessayez plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="330"/>
+        <source>%1 removed.</source>
+        <translation>%1 supprimé.</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="obsolete">Accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="351"/>
+        <source>Logs saved on your USB stick or hard disk: %1. Passwords are hidden; look inside before posting it. Attach this file to your bug report.</source>
+        <translation>Journaux enregistrés sur votre clé USB ou disque dur : %1. Les mots de passe sont masqués ; regardez le contenu avant de le publier. Joignez ce fichier à votre rapport de bug.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="353"/>
+        <source>No USB stick or hard disk took the file, so the logs were saved on the box: %1. Plug one in (with free space) and export again.</source>
+        <translation>Aucune clé USB ni aucun disque dur n’a accepté le fichier : les journaux ont été enregistrés sur le récepteur : %1. Branchez-en un (avec de l’espace libre) et exportez à nouveau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="354"/>
+        <source>Logs saved to %1. Passwords are hidden; look inside before posting it. Attach this file to your bug report.</source>
+        <translation>Journaux enregistrés dans %1. Les mots de passe sont masqués ; regardez le contenu avant de le publier. Joignez ce fichier à votre rapport de bug.</translation>
+    </message>
+    <message>
+        <source>Logs saved to %1. Passwords are hidden. Attach this file to your bug report.</source>
+        <translation type="vanished">Journaux enregistrés dans %1. Les mots de passe sont masqués. Joignez ce fichier à votre signalement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="349"/>
+        <source>The logs could not be saved. Check that there is free space.</source>
+        <translation>Impossible d’enregistrer les journaux. Vérifiez qu’il reste de la place.</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsScreen</name>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
+        <source>Infobar direction</source>
+        <translation>Sens de l’infobarre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="298"/>
+        <source>Follow the language mirrors the infobar for Arabic. Left to right keeps the picon on the left and the titles reading from the left, which suits guides written in Latin letters. The labels stay in Arabic.</source>
+        <translation>Suivre la langue inverse l’infobarre pour l’arabe. De gauche à droite garde le picon à gauche et les titres lus depuis la gauche, ce qui convient aux guides écrits en lettres latines. Les libellés restent en arabe.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="815"/>
+        <source>Left to right</source>
+        <translation>De gauche à droite</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="815"/>
+        <source>Follow the language</source>
+        <translation>Suivre la langue</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1134"/>
+        <source>Finish the last update first: restart Enigma2 (Restart now in Software update, or Restart Enigma2 here).</source>
+        <translation>Terminez d’abord la dernière mise à jour : redémarrez Enigma2 (Redémarrer maintenant dans Mise à jour du logiciel, ou Redémarrer Enigma2 ici).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="389"/>
+        <source>Get early updates</source>
+        <translation>Recevoir les mises à jour en avance</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="390"/>
+        <source>Pre-release versions of %1, a few days before everyone else, to help find problems. They are signed by %1 like every update, and nothing installs until you choose Install. When you turn it off, the box keeps its versions until the normal updates catch up.</source>
+        <translation>Préversions de %1, quelques jours avant tout le monde, pour aider à trouver les problèmes. Elles sont signées par %1 comme toute mise à jour, et rien ne s’installe tant que vous n’avez pas choisi Installer. Si vous le désactivez, le récepteur garde ses versions jusqu’à ce que les mises à jour normales le rattrapent.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1133"/>
+        <source>An update is running. Try again when it has finished.</source>
+        <translation>Une mise à jour est en cours. Réessayez quand elle sera terminée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1135"/>
+        <source>The box did not change it (%1).</source>
+        <translation>Le récepteur n’a pas fait le changement (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="773"/>
+        <source>How sharp menus and text look on a 4K TV. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself.</source>
+        <translation>Netteté des menus et du texte sur un téléviseur 4K. Choisissez avec ‹ ›, puis OK : l’interface redémarre et vous demande de garder ce choix. Sans réponse, elle revient à Standard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="777"/>
+        <source>%1: recommended, the best balance of sharpness and smooth movement.</source>
+        <translation>%1 : recommandé, le meilleur équilibre entre netteté et fluidité.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="779"/>
+        <source>%1: sharper text; menus move a little less smoothly.</source>
+        <translation>%1 : texte plus net ; les menus bougent un peu moins fluidement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="781"/>
+        <source>%1: finer detail, but large letters can show small steps on this box.</source>
+        <translation>%1 : détails plus fins, mais les grandes lettres peuvent montrer de petites marches sur ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="783"/>
+        <source>%1: finer detail; menus move a little less smoothly.</source>
+        <translation>%1 : détails plus fins ; les menus bougent un peu moins fluidement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="785"/>
+        <source>%1: the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz.</source>
+        <translation>%1 : le plus de détails ; les menus en mouvement sont nettement moins fluides. Utilise le 50 Hz : le choisir passe l’image en 50 Hz.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="994"/>
+        <source>Interface sharpness Sharpest works at 50 Hz only. To use %1, first choose another interface sharpness.</source>
+        <translation>La netteté d’interface Très nette ne fonctionne qu’en 50 Hz. Pour utiliser %1, choisissez d’abord une autre netteté d’interface.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="52"/>
+        <source>All white</source>
+        <translation>Tout en blanc</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="54"/>
+        <source>On a light plate</source>
+        <translation>Sur fond clair</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="61"/>
+        <source>As they are</source>
+        <translation>Tels quels</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation type="vanished">Général</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="282"/>
+        <source>Language</source>
+        <translation>Langue</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="283"/>
+        <source>The language of all menus. Arabic also mirrors the layout.</source>
+        <translation>La langue de tous les menus. L’arabe inverse aussi la mise en page.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="284"/>
+        <source>Skin</source>
+        <translation>Thème</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="285"/>
+        <source>Colours and shapes of the whole interface. More skins come later.</source>
+        <translation>Couleurs et formes de toute l’interface. D’autres thèmes arriveront plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="301"/>
+        <source>Hide infobar after</source>
+        <translation>Masquer la barre d’infos après</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="303"/>
+        <source>Leave Home after</source>
+        <translation>Quitter l’accueil après</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="304"/>
+        <source>With no key pressed for this long, Home closes and the channel plays full screen. This also protects TVs that can keep a still picture.</source>
+        <translation>Sans touche pressée pendant ce temps, l’accueil se ferme et la chaîne passe en plein écran. Cela protège aussi les téléviseurs qui peuvent garder une image fixe.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="820"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="302"/>
+        <source>How long the infobar stays on screen after you change channel.</source>
+        <translation>Durée d’affichage de la barre d’infos après un changement de chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="250"/>
+        <source>Channel logos</source>
+        <translation>Logos des chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="251"/>
+        <source>How your own channel logos (picons) are drawn, so they all look alike. Channels without one get a tile with their name.</source>
+        <translation>Comment vos propres logos de chaînes (picons) sont affichés, pour qu&apos;ils se ressemblent tous. Les chaînes sans logo reçoivent une tuile avec leur nom.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="132"/>
+        <source>Picture &amp; sound</source>
+        <translation>Image et son</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="199"/>
+        <source>Resolution</source>
+        <translation>Résolution</translation>
+    </message>
+    <message>
+        <source>Shows the %1 versions on this box and installs newer ones. Only updates signed by %1, and only %1 parts.</source>
+        <translation type="vanished">Affiche les versions de %1 sur ce récepteur et installe les plus récentes. Seuls les composants de %1 sont mis à jour, uniquement avec des mises à jour signées par %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="793"/>
+        <source>The picture size sent to your TV. You see the new picture at once; press OK to keep it. If your TV shows nothing, wait: the old picture comes back by itself after 15 seconds.</source>
+        <translation>La taille d’image envoyée au téléviseur. La nouvelle image s’affiche tout de suite ; appuyez sur OK pour la garder. Si l’écran reste noir, attendez : l’ancienne image revient d’elle-même après 15 secondes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="204"/>
+        <source>Refresh rate</source>
+        <translation>Fréquence</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="36"/>
+        <source>%1 (not installed)</source>
+        <translation>%1 (non installé)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="43"/>
+        <source>Press OK to open the store and download more infobar styles.</source>
+        <translation>Appuyez sur OK pour ouvrir la boutique et télécharger d’autres styles de barre d’infos.</translation>
+    </message>
+    <message>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. More styles are in Apps &gt; Infobars.</source>
+        <translation type="vanished">Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception. Unifié regroupe la chaîne, le programme et la réception dans une seule barre. D’autres styles sont dans Applications &gt; Barres d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="67"/>
+        <source>Skin default</source>
+        <translation>Comme le skin</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Blue</source>
+        <translation>Bleu</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Teal</source>
+        <translation>Bleu canard</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Violet</source>
+        <translation>Violet</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Rose</source>
+        <translation>Rose</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Amber</source>
+        <translation>Ambre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <source>Green</source>
+        <translation>Vert</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <source>Round</source>
+        <translation>Arrondis</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <source>Soft</source>
+        <translation>Doux</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <source>Square</source>
+        <translation>Carrés</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="74"/>
+        <source>Large</source>
+        <translation>Grand</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="74"/>
+        <source>Extra large</source>
+        <translation>Très grand</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <source>Lift and glow</source>
+        <translation>Relief et halo</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <source>Ring only</source>
+        <translation>Contour seul</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <source>Ring and grow</source>
+        <translation>Contour et zoom</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="76"/>
+        <source>Calm</source>
+        <translation>Calmes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="77"/>
+        <source>Light</source>
+        <translation>Légère</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="77"/>
+        <source>Strong</source>
+        <translation>Forte</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="78"/>
+        <source>Clear</source>
+        <translation>Transparent</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="78"/>
+        <source>Solid</source>
+        <translation>Opaque</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="81"/>
+        <source>Medium</source>
+        <translation>Moyen</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="92"/>
+        <source>Text would be hard to read with that choice and this skin, so it was not used.</source>
+        <translation>Avec ce choix et ce skin, le texte serait difficile à lire : il n’a pas été appliqué.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="112"/>
+        <source>Picon on the left</source>
+        <translation>Logo à gauche</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="112"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
+        <source>Classic</source>
+        <translation>Classique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
+        <source>Flat launcher</source>
+        <translation>Lanceur plat</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="112"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
+        <source>Liquid glass</source>
+        <translation>Verre liquide</translation>
+    </message>
+    <message>
+        <source>High (WQHD)</source>
+        <translation type="vanished">Élevée (WQHD)</translation>
+    </message>
+    <message>
+        <source>Standard (Full HD)</source>
+        <translation type="vanished">Standard (Full HD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="134"/>
+        <source>Satellite, scan, channel lists, guide</source>
+        <translation>Satellite, recherche, listes, guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="202"/>
+        <source>Interface sharpness</source>
+        <translation>Netteté de l’interface</translation>
+    </message>
+    <message>
+        <source>On a 4K TV, High draws menus and text with more detail. It is experimental: lists can feel slower. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself.</source>
+        <translation type="vanished">Sur un téléviseur 4K, Élevée affiche les menus et le texte avec plus de détails. C’est expérimental : les listes peuvent sembler plus lentes. Choisissez avec ‹ ›, puis appuyez sur OK : l’interface redémarre en quelques secondes et vous demande de la garder. Sans réponse, elle revient d’elle-même à Standard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="205"/>
+        <source>50 Hz suits European channels, 60 Hz American ones. &quot;Follow the programme&quot; switches with each channel. Also confirmed with OK.</source>
+        <translation>50 Hz convient aux chaînes européennes, 60 Hz aux chaînes américaines. « Suivre le programme » change avec chaque chaîne. À confirmer aussi avec OK.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="207"/>
+        <source>TV shape</source>
+        <translation>Format du téléviseur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="208"/>
+        <source>The shape of your TV screen. Most TVs today are 16:9.</source>
+        <translation>La forme de l’écran. La plupart des téléviseurs actuels sont en 16:9.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="210"/>
+        <source>Old 4:3 programmes</source>
+        <translation>Anciens programmes 4:3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="211"/>
+        <source>How programmes made for old square TVs fill a wide TV.</source>
+        <translation>Comment les programmes faits pour les anciens écrans carrés remplissent un écran large.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="213"/>
+        <source>Wide programmes on a 4:3 TV</source>
+        <translation>Programmes larges sur un écran 4:3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="214"/>
+        <source>Only matters with an old square TV.</source>
+        <translation>Utile seulement avec un ancien écran carré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="216"/>
+        <source>Dolby Digital sound</source>
+        <translation>Son Dolby Digital</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="217"/>
+        <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes Dolby itself.</source>
+        <translation>La stéréo fonctionne sur tous les téléviseurs. Choisissez le mode direct seulement si un ampli ou une barre de son décode le Dolby.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="219"/>
+        <source>AAC sound</source>
+        <translation>Son AAC</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="220"/>
+        <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes AAC itself.</source>
+        <translation>La stéréo fonctionne sur tous les téléviseurs. Choisissez le mode direct seulement si un ampli ou une barre de son décode l’AAC.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="256"/>
+        <source>Programme guide</source>
+        <translation>Guide des programmes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="257"/>
+        <source>Update the guide automatically</source>
+        <translation>Mettre à jour le guide automatiquement</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="258"/>
+        <source>Once a day the box fetches the TV guide: from the guide sources you chose for satellite and terrestrial channels, and from your internet TV providers. The box must be on or in standby at that time; if it was off, internet channels catch up a few minutes after it starts.</source>
+        <translation>Une fois par jour, le récepteur récupère le guide TV : depuis les sources de guide que vous avez choisies pour les chaînes satellite et TNT, et depuis vos fournisseurs de TV par internet. Le récepteur doit être allumé ou en veille à cette heure-là ; s’il était éteint, les chaînes internet se mettent à jour quelques minutes après son démarrage.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="259"/>
+        <source>Update time</source>
+        <translation>Heure de mise à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="261"/>
+        <source>Guide sources</source>
+        <translation>Sources du guide</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="263"/>
+        <source>Update now</source>
+        <translation>Mettre à jour maintenant</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="264"/>
+        <source>Fetches the guide now instead of waiting for the update time. It takes a few minutes; internet channels update one account after another, never while one of them is playing.</source>
+        <translation>Récupère le guide maintenant, sans attendre l’heure de mise à jour. Cela prend quelques minutes ; les chaînes internet se mettent à jour un compte après l’autre, jamais pendant que l’une d’elles est regardée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="265"/>
+        <source>Last update</source>
+        <translation>Dernière mise à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="290"/>
+        <source>Home channel tiles</source>
+        <translation>Tuiles des chaînes de l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
+        <source>How channels look in Home&apos;s rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge.</source>
+        <translation>L’aspect des chaînes dans les rangées de l’accueil. Classique affiche le logo ou le nom sur la tuile, avec le programme dessous. Logo à gauche place le logo à gauche, et le nom, le programme et la progression dans la tuile. Verre liquide place le logo sur une tuile en verre transparent au bord lumineux.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="292"/>
+        <source>Home app tiles</source>
+        <translation>Tuiles des applications de l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="293"/>
+        <source>How apps look in Home&apos;s Apps row. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge.</source>
+        <translation>L’aspect des applications dans la rangée Applications de l’accueil. Lanceur plat donne à chaque application une seule couleur unie et un logo plus grand. Verre liquide place le logo sur une tuile en verre transparent au bord lumineux.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="305"/>
+        <source>Theme style</source>
+        <translation>Style du thème</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="306"/>
+        <source>Accent colour</source>
+        <translation>Couleur d’accent</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="307"/>
+        <source>The colour of highlights, progress and chosen items. You see each colour at once.</source>
+        <translation>La couleur des surlignages, de la progression et des éléments choisis. Chaque couleur s’affiche aussitôt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="308"/>
+        <source>Corners</source>
+        <translation>Coins</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="309"/>
+        <source>How round the corners of panels, tiles and buttons are.</source>
+        <translation>L’arrondi des coins des panneaux, des tuiles et des boutons.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="310"/>
+        <source>Text size</source>
+        <translation>Taille du texte</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="311"/>
+        <source>Bigger text everywhere. Very long names are shortened sooner.</source>
+        <translation>Un texte plus grand partout. Les noms très longs sont raccourcis plus tôt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="312"/>
+        <source>Focus effect</source>
+        <translation>Effet de sélection</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="313"/>
+        <source>How the item you are on stands out: it lifts and glows, gets a ring, or a ring and grows a little.</source>
+        <translation>Comment l’élément sélectionné ressort : il se soulève avec un halo, reçoit un contour, ou un contour et grandit un peu.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="314"/>
+        <source>Animations</source>
+        <translation>Animations</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="315"/>
+        <source>How menus move. Calm is slower; Off moves at once, which also helps slower boxes.</source>
+        <translation>La façon dont les menus bougent. Calmes est plus lent ; Désactivé change aussitôt, ce qui aide aussi les récepteurs lents.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="316"/>
+        <source>Shade over live TV</source>
+        <translation>Ombre sur la TV en direct</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="317"/>
+        <source>How dark the screens are over the TV picture. Strong keeps text readable over bright pictures.</source>
+        <translation>L’assombrissement des écrans au-dessus de l’image TV. Forte garde le texte lisible sur les images claires.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="318"/>
+        <source>Panel see-through</source>
+        <translation>Transparence des panneaux</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="319"/>
+        <source>How much of the TV picture shows through panels. Choices that would make text hard to read are not used.</source>
+        <translation>Quelle part de l’image TV se voit à travers les panneaux. Les choix qui rendraient le texte difficile à lire ne sont pas appliqués.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="320"/>
+        <source>Reset to skin defaults</source>
+        <translation>Revenir aux réglages du skin</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="321"/>
+        <source>Puts every Theme style choice back to how the skin has it.</source>
+        <translation>Remet chaque choix du style du thème comme dans le skin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="349"/>
+        <source>Modules</source>
+        <translation>Modules</translation>
+    </message>
+    <message>
+        <source>Box screens</source>
+        <translation type="vanished">Écrans du récepteur</translation>
+    </message>
+    <message>
+        <source>Exit brings you back.</source>
+        <translation type="vanished">Exit vous ramène ici.</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation type="vanished">Récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="335"/>
+        <source>Box address</source>
+        <translation>Adresse du récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="336"/>
+        <source>The network address of your receiver, for example 192.168.1.50. Your box password stays in config.local.json.</source>
+        <translation>L’adresse réseau de votre récepteur, par exemple 192.168.1.50. Le mot de passe reste dans config.local.json.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="381"/>
+        <source>Run setup again</source>
+        <translation>Refaire la configuration</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
+        <source>Opens the first-start setup. Nothing changes until you choose something there, and Back brings you here.</source>
+        <translation>Ouvre la configuration du premier démarrage. Rien ne change tant que vous n&apos;y choisissez rien, et Retour vous ramène ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="384"/>
+        <source>Software update</source>
+        <translation>Mise à jour du logiciel</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
+        <source>Help</source>
+        <translation>Aide</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
+        <source>Export logs</source>
+        <translation>Exporter les journaux</translation>
+    </message>
+    <message>
+        <source>Saves the app&apos;s logs in one zip file for a bug report. Passwords and logins are hidden.</source>
+        <translation type="vanished">Enregistre les journaux de l’application dans un fichier zip pour signaler un problème. Les mots de passe et identifiants sont masqués.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="396"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="397"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="399"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
+        <source>About</source>
+        <translation>À propos</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="396"/>
+        <source>Receiver</source>
+        <translation>Récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="397"/>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="558"/>
+        <source>Interface %1, bridge %2. Mention these in a bug report.</source>
+        <translation>Interface %1, passerelle %2. Indiquez-les dans un rapport de bug.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="560"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="565"/>
+        <source>not connected</source>
+        <translation>non connectée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
+        <source>Licenses</source>
+        <translation>Licences</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="152"/>
+        <source>Broadcast</source>
+        <translation>Diffusion</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="153"/>
+        <source>Detailed</source>
+        <translation>Détaillé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="154"/>
+        <source>Minimal</source>
+        <translation>Minimal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="105"/>
+        <source>Apps only</source>
+        <translation>Applications seulement</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="105"/>
+        <source>Favourites and Apps</source>
+        <translation>Favoris et Applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="106"/>
+        <source>Recently watched and Apps</source>
+        <translation>Regardés récemment et Applications</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="106"/>
+        <source>Favourites and Recently watched</source>
+        <translation>Favoris et Regardés récemment</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="132"/>
+        <source>Resolution, TV shape, Dolby</source>
+        <translation>Résolution, format TV, Dolby</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="133"/>
+        <source>The picture sent to your TV and how sound reaches it.</source>
+        <translation>L’image envoyée à votre téléviseur et la façon dont le son lui parvient.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="134"/>
+        <source>Channels &amp; tuner</source>
+        <translation>Chaînes et tuner</translation>
+    </message>
+    <message>
+        <source>Satellite, scan, channel lists</source>
+        <translation type="vanished">Satellite, recherche, listes de chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="135"/>
+        <source>Change satellites, search for channels and edit your channel lists.</source>
+        <translation>Changez de satellite, recherchez des chaînes et modifiez vos listes de chaînes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="136"/>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="136"/>
+        <source>Language, skin, infobar</source>
+        <translation>Langue, thème, barre d’infos</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="137"/>
+        <source>Your profile, the language of the menus, colours and the infobar.</source>
+        <translation>Votre profil, la langue des menus, les couleurs et la barre d’infos.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="138"/>
+        <source>Network</source>
+        <translation>Réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="138"/>
+        <source>Connection, Wi-Fi, address</source>
+        <translation>Connexion, Wi-Fi, adresse</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="139"/>
+        <source>How the box connects to your home network and the internet.</source>
+        <translation>Comment le récepteur se connecte à votre réseau et à internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="140"/>
+        <source>Recordings &amp; media</source>
+        <translation>Enregistrements et médias</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="140"/>
+        <source>Recordings, timers, media player</source>
+        <translation>Enregistrements, programmations, lecteur multimédia</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="141"/>
+        <source>Your recordings, planned recordings and files from a USB stick or hard disk.</source>
+        <translation>Vos enregistrements, les enregistrements programmés et les fichiers d’une clé USB ou d’un disque dur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="142"/>
+        <source>Apps &amp; modules</source>
+        <translation>Applications et modules</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="142"/>
+        <source>Modules, plugins, CI menu</source>
+        <translation>Modules, plugins, menu CI</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="143"/>
+        <source>Turn built-in modules on or off, and open the box&apos;s plugins and CI menu.</source>
+        <translation>Activez ou désactivez les modules intégrés, et ouvrez les plugins et le menu CI du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="144"/>
+        <source>System</source>
+        <translation>Système</translation>
+    </message>
+    <message>
+        <source>Software update, setup, Enigma2 menu</source>
+        <translation type="vanished">Mise à jour, configuration, menu Enigma2</translation>
+    </message>
+    <message>
+        <source>Updates, the first-start setup and the box&apos;s own full menu.</source>
+        <translation type="vanished">Les mises à jour, la configuration du premier démarrage et le menu complet du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
+        <source>Help &amp; about</source>
+        <translation>Aide et à propos</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
+        <source>Version, box information, logs</source>
+        <translation>Version, infos du récepteur, journaux</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="147"/>
+        <source>What runs on this box, logs for a bug report, and the licences.</source>
+        <translation>Ce qui tourne sur ce récepteur, les journaux pour signaler un bug, et les licences.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="198"/>
+        <source>Picture</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="198"/>
+        <source>Sound</source>
+        <translation>Son</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="226"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="229"/>
+        <source>Languages</source>
+        <translation>Langues</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="226"/>
+        <source>Audio language</source>
+        <translation>Langue audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="227"/>
+        <source>The language picked first when a programme has several. It applies to every channel; a language you pick during a programme still wins.</source>
+        <translation>La langue choisie en premier quand un programme en propose plusieurs. Elle vaut pour toutes les chaînes ; une langue choisie pendant un programme reste prioritaire.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="229"/>
+        <source>Subtitles</source>
+        <translation>Sous-titres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="230"/>
+        <source>Subtitles in this language switch on by themselves when a programme has them. None: subtitles stay off until you turn them on.</source>
+        <translation>Les sous-titres dans cette langue s’affichent d’eux-mêmes quand un programme en a. Aucun : les sous-titres restent éteints tant que vous ne les activez pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="235"/>
+        <source>Channel lists</source>
+        <translation>Listes de chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="235"/>
+        <source>Satellites &amp; scan</source>
+        <translation>Satellites et recherche</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="236"/>
+        <source>Satellite &amp; tuner setup</source>
+        <translation>Réglage satellite et tuner</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="237"/>
+        <source>Which satellites your dish points at and how each tuner is connected. Change it when you add a dish, a satellite or a cable.</source>
+        <translation>Les satellites visés par votre parabole et le branchement de chaque tuner. À changer quand vous ajoutez une parabole, un satellite ou un câble.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="238"/>
+        <source>Signal finder</source>
+        <translation>Pointage de la parabole</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="239"/>
+        <source>Shows signal strength and quality while you turn your dish. Live TV stops while it is open and comes back afterwards.</source>
+        <translation>Affiche la force et la qualité du signal pendant que vous orientez la parabole. La TV en direct s’arrête pendant ce temps et revient ensuite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
+        <source>Automatic scan</source>
+        <translation>Recherche automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="241"/>
+        <source>Searches your satellites for new and changed channels. Live TV stops while the scan runs and comes back afterwards.</source>
+        <translation>Cherche les chaînes nouvelles et modifiées sur vos satellites. La TV en direct s’arrête pendant la recherche et revient ensuite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="242"/>
+        <source>Manual scan</source>
+        <translation>Recherche manuelle</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="243"/>
+        <source>Searches one frequency that you type in, for channels the automatic scan did not find. Live TV stops while it runs.</source>
+        <translation>Cherche sur une fréquence que vous saisissez, pour les chaînes que la recherche automatique n’a pas trouvées. La TV en direct s’arrête pendant ce temps.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="246"/>
+        <source>Signal information</source>
+        <translation>Informations sur le signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="248"/>
+        <source>Edit channel lists</source>
+        <translation>Modifier les listes de chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
+        <source>Opens the receiver&apos;s own channel list. Press Menu there to add, move or remove channels, favourites and bouquets.</source>
+        <translation>Ouvre la liste des chaînes du récepteur. Appuyez sur Menu pour ajouter, déplacer ou supprimer des chaînes, des favoris et des bouquets.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="262"/>
+        <source>Opens the receiver&apos;s EPG Import list. Choose the guide sources for your satellites or region with OK, then save with Green. %1 never chooses sources for you.</source>
+        <translation>Ouvre la liste EPG Import du récepteur. Choisissez les sources de guide de vos satellites ou de votre région avec OK, puis enregistrez avec Vert. %1 ne choisit jamais de sources à votre place.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="280"/>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="281"/>
+        <source>The name and icon shown on Home. More profiles for family members come later here.</source>
+        <translation>Le nom et l’icône affichés sur l’accueil. D’autres profils pour la famille arriveront plus tard ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="286"/>
+        <source>Home layout</source>
+        <translation>Disposition de l&apos;accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="287"/>
+        <source>Where Home shows its menu: across the top, or in a panel down the side with the clock. The rest of Home stays the same.</source>
+        <translation>Où l&apos;accueil affiche son menu : en haut, ou dans un panneau sur le côté avec l&apos;horloge. Le reste de l&apos;accueil ne change pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="288"/>
+        <source>Home rows</source>
+        <translation>Rangées de l’accueil</translation>
+    </message>
+    <message>
+        <source>Which channel rows Home shows under the programme: Favourites and Recently watched, or only one of them.</source>
+        <translation type="vanished">Les rangées de chaînes que l’accueil affiche sous le programme : Favoris et Regardés récemment, ou une seule des deux.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
+        <source>Time</source>
+        <translation>Heure</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
+        <source>Time zone region</source>
+        <translation>Région du fuseau horaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="324"/>
+        <source>The part of the world your time zone is in. Then choose the time zone below.</source>
+        <translation>La partie du monde de votre fuseau horaire. Choisissez ensuite le fuseau en dessous.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
+        <source>Time zone</source>
+        <translation>Fuseau horaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="327"/>
+        <source>The time zone of the clock, the guide and recordings. The clock follows at once.</source>
+        <translation>Le fuseau horaire de l’horloge, du guide et des enregistrements. L’horloge suit aussitôt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="330"/>
+        <source>Connection</source>
+        <translation>Connexion</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="331"/>
+        <source>Network setup</source>
+        <translation>Configuration réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
+        <source>Recordings</source>
+        <translation>Enregistrements</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
+        <source>Your recordings, in the receiver&apos;s own list. A recording you pick plays in its player; stop it to come back here.</source>
+        <translation>Vos enregistrements, dans la liste du récepteur. L’enregistrement choisi se lit dans son lecteur ; arrêtez-le pour revenir ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="342"/>
+        <source>Timers</source>
+        <translation>Programmations</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="343"/>
+        <source>Planned recordings and reminders, in the receiver&apos;s own timer list.</source>
+        <translation>Les enregistrements programmés et les rappels, dans la liste du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="344"/>
+        <source>Media player</source>
+        <translation>Lecteur multimédia</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="345"/>
+        <source>Plays videos, music and pictures from a USB stick or hard disk. Live TV stops while a file plays and comes back afterwards.</source>
+        <translation>Lit vidéos, musique et photos depuis une clé USB ou un disque dur. La TV en direct s’arrête pendant la lecture et revient ensuite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="358"/>
+        <source>Plugins and CI</source>
+        <translation>Plugins et CI</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="364"/>
+        <source>Store</source>
+        <translation>Boutique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="364"/>
+        <source>Your feeds</source>
+        <translation>Vos sources</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="365"/>
+        <source>Add feeds of Enigma2 plugins that you trust. Their plugins show in Apps &gt; Store &gt; Plugins, marked “Not checked by us”. They can never replace system parts.</source>
+        <translation>Ajoutez des sources de plugins Enigma2 en qui vous avez confiance. Leurs plugins s’affichent dans Applications &gt; Boutique &gt; Plugins, marqués « Non vérifié par nous ». Elles ne peuvent jamais remplacer des parties du système.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="369"/>
+        <source>Power</source>
+        <translation>Alimentation</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="370"/>
+        <source>Sleep timer</source>
+        <translation>Minuterie de mise en veille</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="371"/>
+        <source>Puts the box in standby after this time, also while you watch. A message comes a minute before. It goes off when the box goes to standby another way.</source>
+        <translation>Met le récepteur en veille après ce délai, même pendant que vous regardez. Un message s’affiche une minute avant. Elle s’arrête si le récepteur se met en veille autrement.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="372"/>
+        <source>Standby</source>
+        <translation>Mise en veille</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="373"/>
+        <source>The box goes to standby now, like the Power button.</source>
+        <translation>Le récepteur se met en veille maintenant, comme avec le bouton Marche/Arrêt.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="374"/>
+        <source>Restart interface</source>
+        <translation>Redémarrer l’interface</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="375"/>
+        <source>Starts this interface again. Live TV keeps playing. Useful when something looks wrong.</source>
+        <translation>Relance cette interface. La TV en direct continue. Utile quand quelque chose semble anormal.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="376"/>
+        <source>Restart Enigma2</source>
+        <translation>Redémarrer Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="377"/>
+        <source>Restarts the receiver&apos;s TV software. Live TV stops for about a minute. Not while a recording runs or is about to start.</source>
+        <translation>Redémarre le logiciel TV du récepteur. La TV en direct s’arrête environ une minute. Pas pendant un enregistrement, ni juste avant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="378"/>
+        <source>Restart the box</source>
+        <translation>Redémarrer le récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="379"/>
+        <source>Switches the receiver off and on again. It takes a few minutes. Not while a recording runs or is about to start.</source>
+        <translation>Éteint et rallume le récepteur. Cela prend quelques minutes. Pas pendant un enregistrement, ni juste avant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="380"/>
+        <source>Setup and updates</source>
+        <translation>Configuration et mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="385"/>
+        <source>Shows the %1 versions on this box and installs newer ones. Only updates signed by %1: its own parts and the Enigma2 parts it tested.</source>
+        <translation>Affiche les versions de %1 sur ce récepteur et installe les plus récentes. Uniquement des mises à jour signées par %1 : ses propres éléments et les éléments d’Enigma2 qu’il a testés.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
+        <source>Advanced</source>
+        <translation>Avancé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
+        <source>Enigma2 menu (advanced)</source>
+        <translation>Menu Enigma2 (avancé)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="392"/>
+        <source>Enigma2&apos;s own full menu, for every box setting not in this list yet. A few settings there are also here (resolution, language): this screen reads the box again when you come back.</source>
+        <translation>Le menu complet d’Enigma2, pour tous les réglages du récepteur qui ne sont pas encore ici. Quelques réglages existent aux deux endroits (résolution, langue) : cet écran relit le récepteur à votre retour.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="395"/>
+        <source>Saves the logs of %1 in one zip file for a bug report, on your USB stick or hard disk when one is plugged in. Passwords and logins are hidden.</source>
+        <translation>Enregistre les journaux de %1 dans un fichier zip pour signaler un problème, sur votre clé USB ou disque dur s’il y en a un de branché. Les mots de passe et identifiants sont masqués.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="399"/>
+        <source>Made by</source>
+        <translation>Conçu par</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="400"/>
+        <source>%1 is made by %2. Thanks to the OpenPLi and Enigma2 community, whose work it is built on.</source>
+        <translation>%1 est conçu par %2. Merci à la communauté OpenPLi et Enigma2, sur le travail de laquelle il repose.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="403"/>
+        <source>The open-source parts of this box, their licences, and where the source code is published.</source>
+        <translation>Les parties libres de ce boîtier, leurs licences et où le code source est publié.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="529"/>
+        <source>This needs a satellite chosen in Satellite &amp; tuner setup first.</source>
+        <translation>Choisissez d’abord un satellite dans Réglage satellite et tuner.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="530"/>
+        <source>This screen could not open on the box. Try again in a moment.</source>
+        <translation>Cet écran n’a pas pu s’ouvrir sur le récepteur. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="538"/>
+        <source>Follow the programme</source>
+        <translation>Suivre le programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="192"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="538"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="539"/>
+        <source>Automatic</source>
+        <translation>Automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="183"/>
+        <source>The setting could not be saved: the box&apos;s storage may be full.</source>
+        <translation>Le réglage n&apos;a pas pu être enregistré : la mémoire du récepteur est peut-être pleine.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="185"/>
+        <source>Kept players cleared. The general setting applies the next time a channel opens.</source>
+        <translation>Lecteurs gardés effacés. Le réglage général s&apos;applique à la prochaine ouverture d&apos;une chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="271"/>
+        <source>IPTV playback</source>
+        <translation>Lecture IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="272"/>
+        <source>Player</source>
+        <translation>Lecteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="273"/>
+        <source>Automatic plays each internet channel with GStreamer and switches once to exteplayer3 when the channel does not start. Pick one player to use it for every channel, without switching. A player you pick for one channel (Green while you watch it) goes first.</source>
+        <translation>Automatique lit chaque chaîne par Internet avec GStreamer et passe une fois à exteplayer3 quand la chaîne ne démarre pas. Choisissez un lecteur pour l&apos;utiliser sur toutes les chaînes, sans changement. Un lecteur choisi pour une chaîne (Vert pendant que vous la regardez) passe en premier.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="274"/>
+        <source>Remember per channel</source>
+        <translation>Mémoriser par chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="275"/>
+        <source>On: a channel keeps the player that worked for it, or the one you picked, also after a restart. Off: every channel starts with the setting above.</source>
+        <translation>Activé : une chaîne garde le lecteur qui a fonctionné pour elle, ou celui que vous avez choisi, même après un redémarrage. Désactivé : chaque chaîne démarre avec le réglage ci-dessus.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="276"/>
+        <source>Reset all channels</source>
+        <translation>Réinitialiser toutes les chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="277"/>
+        <source>Every channel goes back to the setting above. The players kept for channels are forgotten.</source>
+        <translation>Chaque chaîne revient au réglage ci-dessus. Les lecteurs gardés pour les chaînes sont oubliés.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="540"/>
+        <source>Black bars at the sides</source>
+        <translation>Bandes noires sur les côtés</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="540"/>
+        <source>Zoom (cuts top and bottom)</source>
+        <translation>Zoom (coupe haut et bas)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="541"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="543"/>
+        <source>Stretch</source>
+        <translation>Étirer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="541"/>
+        <source>Stretch the edges</source>
+        <translation>Étirer les bords</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="541"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="543"/>
+        <source>Best fit</source>
+        <translation>Ajustement optimal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="542"/>
+        <source>Black bars top and bottom</source>
+        <translation>Bandes noires en haut et en bas</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="542"/>
+        <source>Cut the sides</source>
+        <translation>Couper les côtés</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="544"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="545"/>
+        <source>Stereo</source>
+        <translation>Stéréo</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="544"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="545"/>
+        <source>Passthrough to amplifier</source>
+        <translation>Direct vers l’ampli</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="561"/>
+        <source>%1. %2</source>
+        <translation>%1. %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
+        <source>Connect to a box through the bridge to see its details.</source>
+        <translation>Connectez un récepteur via la passerelle pour voir ses détails.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="575"/>
+        <source>Image: %1 %2, built %3</source>
+        <translation>Image : %1 %2, construite le %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="578"/>
+        <source>Linux kernel: %1</source>
+        <translation>Noyau Linux : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="580"/>
+        <source>Chip: %1, %2 cores</source>
+        <translation>Puce : %1, %2 cœurs</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="582"/>
+        <source>Memory: %1 free of %2</source>
+        <translation>Mémoire : %1 libres sur %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="584"/>
+        <source>Internal flash</source>
+        <translation>Mémoire flash interne</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="585"/>
+        <source>%1 free of %2</source>
+        <translation>%1 libres sur %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="614"/>
+        <source>Internet channel</source>
+        <translation>Chaîne internet</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="616"/>
+        <source>Nothing playing</source>
+        <translation>Rien en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="618"/>
+        <source>Tuner %1: no signal</source>
+        <translation>Tuner %1 : pas de signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="619"/>
+        <source>Tuner %1: quality %2 %</source>
+        <translation>Tuner %1 : qualité %2 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="623"/>
+        <source>The signal of the channel playing now, read from its tuner every second. It never changes channel.</source>
+        <translation>Le signal de la chaîne en cours, lu sur son tuner chaque seconde. Ne change jamais de chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="625"/>
+        <source>The channel playing now comes from the internet, so there is no dish signal to show.</source>
+        <translation>La chaîne en cours vient d&apos;Internet : il n&apos;y a pas de signal de parabole à afficher.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="627"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="628"/>
+        <source>Locked</source>
+        <translation>Accroché</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="628"/>
+        <source>No signal: check the dish and the cable</source>
+        <translation>Pas de signal : vérifiez la parabole et le câble</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="630"/>
+        <source>Quality: %1 %</source>
+        <translation>Qualité : %1 %</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="632"/>
+        <source>SNR: %1 dB</source>
+        <translation>SNR : %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="663"/>
+        <source>No dish settings needed</source>
+        <translation>Aucun réglage de parabole nécessaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="665"/>
+        <source>Tuner %1: found automatically</source>
+        <translation>Tuner %1 : détecté automatiquement</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="667"/>
+        <source>Not set up yet</source>
+        <translation>Pas encore configuré</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="670"/>
+        <source>Tuner %1: %2</source>
+        <translation>Tuner %1 : %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="672"/>
+        <source>+%1 more</source>
+        <translation>+%1 autres</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="686"/>
+        <source>No channels yet</source>
+        <translation>Aucune chaîne pour l’instant</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="687"/>
+        <source>%1 TV · %2 radio</source>
+        <translation>%1 TV · %2 radio</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="690"/>
+        <source>One frequency</source>
+        <translation>Une fréquence</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="692"/>
+        <source>Favourites, bouquets</source>
+        <translation>Favoris, bouquets</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="695"/>
+        <source>Chosen: %1</source>
+        <translation>Choisies : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="695"/>
+        <source>None chosen yet</source>
+        <translation>Aucune choisie</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
+        <source>Never</source>
+        <translation>Jamais</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="730"/>
+        <source>Satellite and terrestrial guide: not fetched yet.</source>
+        <translation>Guide satellite et TNT : pas encore récupéré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="731"/>
+        <source>Satellite and terrestrial guide: %1, %2 programmes.</source>
+        <translation>Guide satellite et TNT : %1, %2 programmes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="732"/>
+        <source>Satellite and terrestrial guide: %1.</source>
+        <translation>Guide satellite et TNT : %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="734"/>
+        <source>Choose guide sources first, or this part stays empty.</source>
+        <translation>Choisissez d’abord des sources de guide, sinon cette partie reste vide.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="736"/>
+        <source>It is being fetched now.</source>
+        <translation>Récupération en cours.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="740"/>
+        <source>Internet channels: no provider added.</source>
+        <translation>Chaînes internet : aucun fournisseur ajouté.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="742"/>
+        <source>Internet channels: %1.</source>
+        <translation>Chaînes internet : %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="743"/>
+        <source>Internet channels: not fetched yet.</source>
+        <translation>Chaînes internet : pas encore récupéré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="745"/>
+        <source>Internet channels are being updated now.</source>
+        <translation>Les chaînes internet sont en cours de mise à jour.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="750"/>
+        <source>When the daily update runs. Choose a time when the box is usually in standby; ‹ › moves it by half an hour.</source>
+        <translation>L’heure de la mise à jour quotidienne. Choisissez une heure où le récepteur est d’habitude en veille ; ‹ › la déplace d’une demi-heure.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="752"/>
+        <source>EPG Import still uses %1 until you change the time here.</source>
+        <translation>EPG Import utilise encore %1 tant que vous ne changez pas l’heure ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="825"/>
+        <source>Get more…</source>
+        <translation>Obtenir plus…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="851"/>
+        <source>%1 kept</source>
+        <translation>%1 gardé(s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="851"/>
+        <source>None kept</source>
+        <translation>Aucun gardé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="857"/>
+        <source>Updating…</source>
+        <translation>Mise à jour…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="863"/>
+        <source>Press OK again</source>
+        <translation>Appuyez encore sur OK</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="866"/>
+        <source>%1 min, until %2</source>
+        <translation>%1 min, jusqu’à %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="895"/>
+        <source>Theme style is back to the skin&apos;s own.</source>
+        <translation>Le style du thème est revenu à celui du skin.</translation>
+    </message>
+    <message>
+        <source>Every channel uses the general player setting again.</source>
+        <translation type="vanished">Toutes les chaînes utilisent de nouveau le réglage général du lecteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1037"/>
+        <source>Choose guide sources or add an internet TV provider first.</source>
+        <translation>Choisissez d’abord des sources de guide ou ajoutez un fournisseur de TV par internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1041"/>
+        <source>The guide is being updated. It takes a few minutes.</source>
+        <translation>Le guide est en cours de mise à jour. Cela prend quelques minutes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1046"/>
+        <source>The sleep timer needs the connection to the box.</source>
+        <translation>La minuterie a besoin de la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1055"/>
+        <source>Standby needs the connection to the box. Try again in a moment.</source>
+        <translation>La mise en veille a besoin de la connexion au récepteur. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1086"/>
+        <source>None</source>
+        <translation>Aucun</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1086"/>
+        <source>Original</source>
+        <translation>Originale</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1086"/>
+        <source>Arabic</source>
+        <translation>Arabe</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1086"/>
+        <source>English</source>
+        <translation>Anglais</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1086"/>
+        <source>French</source>
+        <translation>Français</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1087"/>
+        <source>German</source>
+        <translation>Allemand</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1087"/>
+        <source>Italian</source>
+        <translation>Italien</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1087"/>
+        <source>Spanish</source>
+        <translation>Espagnol</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1087"/>
+        <source>Turkish</source>
+        <translation>Turc</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1087"/>
+        <source>Dutch</source>
+        <translation>Néerlandais</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1088"/>
+        <source>Portuguese</source>
+        <translation>Portugais</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1088"/>
+        <source>Polish</source>
+        <translation>Polonais</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1088"/>
+        <source>Russian</source>
+        <translation>Russe</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1092"/>
+        <source>Africa</source>
+        <translation>Afrique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1092"/>
+        <source>America</source>
+        <translation>Amérique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1092"/>
+        <source>Antarctica</source>
+        <translation>Antarctique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1092"/>
+        <source>Arctic</source>
+        <translation>Arctique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1093"/>
+        <source>Asia</source>
+        <translation>Asie</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1093"/>
+        <source>Atlantic</source>
+        <translation>Atlantique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1093"/>
+        <source>Australia</source>
+        <translation>Australie</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1093"/>
+        <source>Europe</source>
+        <translation>Europe</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1094"/>
+        <source>Indian Ocean</source>
+        <translation>Océan Indien</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1094"/>
+        <source>Pacific</source>
+        <translation>Pacifique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1112"/>
+        <source>The interface can restart itself only on the box.</source>
+        <translation>L’interface ne peut se relancer elle-même que sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="168"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1008"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1017"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1022"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1032"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1039"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1114"/>
+        <source>This needs the connection to the box.</source>
+        <translation>Il faut la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="47"/>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Broadcast shows a large channel number, the transponder and signal bars. More styles are in Apps &gt; Store.</source>
+        <translation>Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception. Unifié regroupe la chaîne, le programme et la réception dans une seule barre. Diffusion montre un grand numéro de chaîne, le transpondeur et les barres de signal. D’autres styles sont dans Applications &gt; Boutique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1116"/>
+        <source>The box restarts. The picture comes back in a few minutes.</source>
+        <translation>Le récepteur redémarre. L’image revient dans quelques minutes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1117"/>
+        <source>Enigma2 restarts. The picture comes back in about a minute.</source>
+        <translation>Enigma2 redémarre. L’image revient dans une minute environ.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1138"/>
+        <source>A recording is running. Try again when it has finished.</source>
+        <translation>Un enregistrement est en cours. Réessayez quand il sera terminé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1139"/>
+        <source>A recording starts in the next few minutes. Try again afterwards.</source>
+        <translation>Un enregistrement commence dans quelques minutes. Réessayez ensuite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1140"/>
+        <source>An update is being installed. Try again when it has finished.</source>
+        <translation>Une mise à jour est en cours d’installation. Réessayez quand elle sera terminée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1141"/>
+        <source>The box did not restart (%1).</source>
+        <translation>Le récepteur n’a pas redémarré (%1).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1775"/>
+        <source>Opens Enigma2&apos;s own screen. Exit brings you back here.</source>
+        <translation>Ouvre l’écran d’Enigma2. Exit vous ramène ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1808"/>
+        <source>opens Enigma2&apos;s own screen · Exit brings you back</source>
+        <translation>ouvre l’écran d’Enigma2 · Exit vous ramène ici</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="564"/>
+        <source>Network %1 (%2): %3</source>
+        <translation>Réseau %1 (%2) : %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="98"/>
+        <source>Side menu</source>
+        <translation>Menu latéral</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="98"/>
+        <source>Top menu</source>
+        <translation>Menu en haut</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="104"/>
+        <source>Favourites only</source>
+        <translation>Favoris seulement</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="104"/>
+        <source>Recently watched only</source>
+        <translation>Regardés récemment seulement</translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation type="vanished">Les deux</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="144"/>
+        <source>Sleep timer, restart, updates, Enigma2 menu</source>
+        <translation>Minuterie, redémarrage, mises à jour, menu Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="145"/>
+        <source>Sleep timer, standby and restarts, updates, the first-start setup and the box&apos;s own full menu.</source>
+        <translation>Minuterie, mise en veille et redémarrages, mises à jour, configuration du premier démarrage et menu complet du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="289"/>
+        <source>Which rows Home shows under the programme: two of Favourites, Recently watched and Apps, or one of them alone. Apps shows the apps you add to Home from Apps (Yellow).</source>
+        <translation>Les rangées affichées sous le programme : deux parmi Favoris, Regardés récemment et Applications, ou une seule. Applications montre celles que vous ajoutez à l’accueil depuis Applications (Jaune).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="294"/>
+        <source>Infobar style</source>
+        <translation>Style de l’infobarre</translation>
+    </message>
+    <message>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information when the channel provides it.</source>
+        <translation type="vanished">Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception lorsque la chaîne les fournit.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="332"/>
+        <source>Wired and Wi-Fi settings, in the receiver&apos;s own network screen. While the network restarts, the box is offline for a moment.</source>
+        <translation>Les réglages filaire et Wi-Fi, dans l’écran réseau du récepteur. Pendant le redémarrage du réseau, le récepteur est hors ligne un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="564"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="606"/>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="564"/>
+        <source>wired</source>
+        <translation>filaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
+        <source>Running for: %1 d %2 h</source>
+        <translation>Allumé depuis : %1 j %2 h</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="596"/>
+        <source>The box&apos;s network connections as it reports them.</source>
+        <translation>Les connexions réseau du récepteur, telles qu’il les indique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="605"/>
+        <source>Not connected</source>
+        <translation>Non connecté</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="606"/>
+        <source>Wired</source>
+        <translation>Filaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="795"/>
+        <source>Your TV does not tell the box which sizes it can show, so all are offered. 2160p needs a 4K TV.</source>
+        <translation>Votre téléviseur n’indique pas au récepteur les tailles qu’il accepte, toutes sont donc proposées. La 2160p demande un téléviseur 4K.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="798"/>
+        <source>Skipped because your TV showed nothing: %1. They are offered again after the box restarts.</source>
+        <translation>Ignorées car votre téléviseur n’a rien affiché : %1. Elles sont de nouveau proposées après un redémarrage du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="805"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="845"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="849"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="853"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1620"/>
+        <source>On</source>
+        <translation>Activé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="76"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="805"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="820"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="845"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="849"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="853"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="867"/>
+        <source>Off</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. More styles are in Apps &gt; Store.</source>
+        <translation type="vanished">Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception. Unifié regroupe la chaîne, le programme et la réception dans une seule barre. D’autres styles sont dans Applications &gt; Boutique.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="56"/>
+        <source>On a dark square</source>
+        <translation>Sur fond sombre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="58"/>
+        <source>On a graphite card</source>
+        <translation>Sur une carte graphite</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="60"/>
+        <source>On a terracotta card</source>
+        <translation>Sur une carte terre cuite</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="813"/>
+        <source>Sand</source>
+        <translation>Sable</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="813"/>
+        <source>Midnight</source>
+        <translation>Minuit</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="817"/>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="839"/>
+        <source>Not set</source>
+        <translation>Non défini</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
+        <source>%1 (saved %2)</source>
+        <translation>%1 (enregistré : %2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="903"/>
+        <source>Only one skin is installed.</source>
+        <translation>Un seul thème est installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="967"/>
+        <source>Saved. It takes effect the next time the interface starts.</source>
+        <translation>Enregistré. Pris en compte au prochain démarrage de l’interface.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1052"/>
+        <source>This screen opens only with a box connected through the bridge.</source>
+        <translation>Cet écran s&apos;ouvre seulement avec un récepteur connecté par le pont.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1175"/>
+        <source>Saved. Fake data is on in config.local.json, so the box is used once it is off.</source>
+        <translation>Enregistré. Les données fictives sont activées dans config.local.json ; le récepteur sera utilisé une fois désactivées.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1176"/>
+        <source>Saved. Close the app and start it again to connect to %1.</source>
+        <translation>Enregistré. Fermez l’application et relancez-la pour vous connecter à %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1190"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1235"/>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1191"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1226"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1227"/>
+        <source>Settings</source>
+        <translation>Réglages</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1371"/>
+        <source>Inside</source>
+        <translation>Contenu</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/SettingsScreen.qml" line="1458"/>
+        <source>and %n more</source>
+        <translation>
+            <numerusform>et %n autre</numerusform>
+            <numerusform>et %n autres</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1737"/>
+        <source>Type the numbers with the digit keys. Left and Right move between parts, Up and Down count. OK saves, Back cancels.</source>
+        <translation>Tapez les nombres avec les touches chiffrées. Gauche et Droite changent de partie, Haut et Bas comptent. OK enregistre, Retour annule.</translation>
+    </message>
+    <message>
+        <source>Keep this picture?</source>
+        <translation type="vanished">Garder cette image ?</translation>
+    </message>
+    <message>
+        <source>Going back to the previous picture in %1 s.</source>
+        <translation type="vanished">Retour à l’image précédente dans %1 s.</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation type="vanished">Garder</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation type="vanished">Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1187"/>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1187"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1187"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1191"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1235"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1189"/>
+        <source>Change</source>
+        <translation>Modifier</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1235"/>
+        <source>Return</source>
+        <translation>Revenir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="813"/>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>OK  Save     Back  Cancel</source>
+        <translation type="vanished">OK  Enregistrer     Retour  Annuler</translation>
+    </message>
+    <message>
+        <source>OK / ‹ ›  Change     Back  Return</source>
+        <translation type="vanished">OK / ‹ ›  Modifier     Retour  Revenir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="299"/>
+        <source>Channel list layout</source>
+        <translation>Disposition de la liste des chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="29"/>
+        <source>Top</source>
+        <translation>En haut</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="29"/>
+        <source>Side column</source>
+        <translation>Colonne latérale</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="300"/>
+        <source>Show bouquets and groups across the top or in a side column.</source>
+        <translation>Afficher les bouquets et les groupes en haut ou dans une colonne latérale.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/Session.qml" line="151"/>
+        <source>Unified</source>
+        <translation>Unifié</translation>
+    </message>
+    <message>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card.</source>
+        <translation type="vanished">Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception. Unifié regroupe la chaîne, le programme et la réception dans une seule barre.</translation>
+    </message>
+    <message>
+        <source>Cinematic</source>
+        <translation type="vanished">Cinématique</translation>
+    </message>
+    <message>
+        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Cinematic adds top and bottom gradients with live receiver information.</source>
+        <translation type="vanished">Minimal conserve les informations compactes habituelles. Détaillé ajoute les informations d’image et de réception. Unifié regroupe la chaîne, le programme et la réception dans une seule barre. Cinématique ajoute des dégradés en haut et en bas avec les informations du récepteur en direct.</translation>
+    </message>
+    <message>
+        <source>Slate</source>
+        <translation type="vanished">Slate</translation>
+    </message>
+    <message>
+        <source>Slate recreates the native Terracotta infobar with four cards and a reception strip.</source>
+        <translation type="vanished">Slate reprend l’infobarre native Terracotta avec quatre cartes et une bande de réception.</translation>
+    </message>
+</context>
+<context>
+    <name>Setup</name>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="26"/>
+        <source>Language</source>
+        <translation>Langue</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="28"/>
+        <source>Password</source>
+        <translation>Mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="32"/>
+        <source>Dish</source>
+        <translation>Parabole</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="33"/>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="34"/>
+        <source>Scan</source>
+        <translation>Recherche</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="36"/>
+        <source>Channel lists</source>
+        <translation>Listes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="257"/>
+        <source>Connect your dish</source>
+        <translation>Connectez votre parabole</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="261"/>
+        <source>Choose your language</source>
+        <translation>Choisissez votre langue</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="252"/>
+        <source>Protect your box</source>
+        <translation>Protégez votre récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="27"/>
+        <location filename="../qml/screens/Setup.qml" line="251"/>
+        <source>Picture</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="29"/>
+        <location filename="../qml/screens/Setup.qml" line="253"/>
+        <source>Network</source>
+        <translation>Réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="30"/>
+        <location filename="../qml/screens/Setup.qml" line="254"/>
+        <source>Your profile</source>
+        <translation>Votre profil</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="31"/>
+        <source>How you watch</source>
+        <translation>Comment vous regardez</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="35"/>
+        <source>IPTV account</source>
+        <translation>Compte IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="141"/>
+        <source>Network: connected (%1)</source>
+        <translation>Réseau : connecté (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="141"/>
+        <source>Network: not connected</source>
+        <translation>Réseau : non connecté</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="142"/>
+        <source>Picture: %1</source>
+        <translation>Image : %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="255"/>
+        <source>How do you watch TV?</source>
+        <translation>Comment regardez-vous la télé ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="256"/>
+        <source>Your IPTV account</source>
+        <translation>Votre compte IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="258"/>
+        <source>Checking your satellites</source>
+        <translation>Vérification des satellites</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="259"/>
+        <source>Find your channels</source>
+        <translation>Trouvez vos chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="260"/>
+        <source>Your channel lists</source>
+        <translation>Vos listes de chaînes</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="277"/>
+        <source>The best size for your TV is tried at once. If you can read this, press Continue to keep it.</source>
+        <translation>La meilleure définition pour votre téléviseur est essayée tout de suite. Si vous pouvez lire ceci, appuyez sur Continuer pour la garder.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="279"/>
+        <source>The guide, IPTV and updates can now reach the internet.</source>
+        <translation>Le guide, l&apos;IPTV et les mises à jour peuvent maintenant joindre Internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="280"/>
+        <source>The box is not connected. Satellite TV works without it; the guide, IPTV and updates need it.</source>
+        <translation>Le récepteur n&apos;est pas connecté. La TV satellite fonctionne sans ; le guide, l&apos;IPTV et les mises à jour en ont besoin.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="282"/>
+        <source>A name and an icon for whoever watches on this box. They show on Home.</source>
+        <translation>Un nom et une icône pour qui regarde sur ce récepteur. Ils s’affichent sur l’accueil.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="284"/>
+        <source>The next steps follow your answer.</source>
+        <translation>Les étapes suivantes dépendent de votre réponse.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="286"/>
+        <source>Internet channels come from your own subscription. Add it now or later in the IPTV app.</source>
+        <translation>Les chaînes Internet viennent de votre propre abonnement. Ajoutez-le maintenant ou plus tard dans l&apos;app IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="288"/>
+        <source>This password is needed to reach the box from a PC or phone. Without it, anyone on your network could control it.</source>
+        <translation>Ce mot de passe est nécessaire pour accéder au récepteur depuis un PC ou un téléphone. Sans lui, n&apos;importe qui sur votre réseau pourrait le contrôler.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="290"/>
+        <source>The receiver needs to know which satellites your dish points at. For now this uses the receiver&apos;s own tuner settings.</source>
+        <translation>Le récepteur doit savoir vers quels satellites pointe votre parabole. Pour l&apos;instant, cela passe par les réglages de tuner du récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="292"/>
+        <source>Adjust the dish until the card turns green. The signal is measured on the channel playing now.</source>
+        <translation>Ajustez la parabole jusqu&apos;à ce que la carte soit verte. Le signal est mesuré sur la chaîne en cours.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="294"/>
+        <source>The receiver searches the satellites, cable or antenna you set up and saves the channels it finds.</source>
+        <translation>Le récepteur parcourt les satellites, le câble ou l&apos;antenne que vous avez configurés et enregistre les chaînes trouvées.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="296"/>
+        <source>Choose the list the channel list and guide open on, and hide the ones you do not watch. The lists on the box stay as they are.</source>
+        <translation>Choisissez la liste sur laquelle s&apos;ouvrent la liste des chaînes et le guide, et masquez celles que vous ne regardez pas. Les listes du récepteur restent telles quelles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="297"/>
+        <source>Menus and the guide follow this choice. You can change it later in Settings.</source>
+        <translation>Les menus et le guide suivent ce choix. Vous pourrez le changer plus tard dans les Réglages.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="553"/>
+        <source>You can change this later: Settings, Picture &amp; sound.</source>
+        <translation>Vous pourrez la changer plus tard : Réglages, Image et son.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="140"/>
+        <location filename="../qml/screens/Setup.qml" line="554"/>
+        <location filename="../qml/screens/Setup.qml" line="557"/>
+        <source>You can change these later: Settings, Run setup again.</source>
+        <translation>Modifiable plus tard : Réglages, Refaire la configuration.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="555"/>
+        <source>No cable now? Skip: satellite TV works without a network.</source>
+        <translation>Pas de câble maintenant ? Passez : la TV satellite fonctionne sans réseau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="556"/>
+        <source>You can change this later: Settings, Profile.</source>
+        <translation>Modifiable plus tard : Réglages, Profil.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="558"/>
+        <source>No account yet? Continue: you can add one later.</source>
+        <translation>Pas encore de compte ? Continuez : vous pourrez en ajouter un plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="559"/>
+        <source>No dish? Continue: internet channels need no tuner settings.</source>
+        <translation>Pas de parabole ? Continuez : les chaînes par Internet n&apos;ont pas besoin de réglages de tuner.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="560"/>
+        <source>LNB, Unicable and motor settings are in the tuner setup.</source>
+        <translation>Réglages LNB, Unicable et moteur dans la configuration des tuners.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="561"/>
+        <source>Internet channels only? Continue: they need no scan.</source>
+        <translation>Seulement des chaînes Internet ? Continuez : elles n&apos;ont pas besoin de recherche.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="563"/>
+        <source>More languages will come from community translators.</source>
+        <translation>D&apos;autres langues arriveront grâce aux traducteurs bénévoles.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="606"/>
+        <location filename="../qml/screens/Setup.qml" line="607"/>
+        <location filename="../qml/screens/Setup.qml" line="608"/>
+        <source>Skip</source>
+        <translation>Passer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="609"/>
+        <source>Continue</source>
+        <translation>Continuer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="609"/>
+        <source>Finish</source>
+        <translation>Terminer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Setup.qml" line="605"/>
+        <source>Saving…</source>
+        <translation>Enregistrement…</translation>
+    </message>
+</context>
+<context>
+    <name>SetupDish</name>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="34"/>
+        <source>Satellite</source>
+        <translation>Satellite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="35"/>
+        <source>Cable</source>
+        <translation>Câble</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="36"/>
+        <source>Antenna</source>
+        <translation>Antenne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="37"/>
+        <source>Other tuner</source>
+        <translation>Autre tuner</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="42"/>
+        <source>No dish settings needed</source>
+        <translation>Aucun réglage de parabole nécessaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="44"/>
+        <source>Not used</source>
+        <translation>Non utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="46"/>
+        <source>Satellite found automatically</source>
+        <translation>Satellite détecté automatiquement</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="48"/>
+        <source>Not set up yet</source>
+        <translation>Pas encore configuré</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="52"/>
+        <source>+%1 more</source>
+        <translation>+%1 autres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="97"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="150"/>
+        <source>Reading the tuners…</source>
+        <translation>Lecture des tuners…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="151"/>
+        <source>Tuner details need the connection to the box.</source>
+        <translation>Les détails des tuners nécessitent la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="182"/>
+        <source>Set up tuners</source>
+        <translation>Configurer les tuners</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="204"/>
+        <source>This screen could not open on the box. Try again, or continue.</source>
+        <translation>Cet écran n&apos;a pas pu s&apos;ouvrir sur le récepteur. Réessayez, ou continuez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupDish.qml" line="205"/>
+        <source>Opens the receiver&apos;s own tuner settings. Press Exit there to come back here.</source>
+        <translation>Ouvre les réglages de tuner du récepteur. Appuyez sur Exit pour revenir ici.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupIptv</name>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="59"/>
+        <source>Add the account from your own provider: an M3U link, an M3U file on a USB stick, or Xtream (server, user name, password). The login stays on the box.</source>
+        <translation>Ajoutez le compte de votre propre fournisseur : un lien M3U, un fichier M3U sur une clé USB, ou Xtream (serveur, nom d&apos;utilisateur, mot de passe). L&apos;identifiant reste sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="87"/>
+        <source>Add another account</source>
+        <translation>Ajouter un autre compte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="87"/>
+        <source>Add account</source>
+        <translation>Ajouter un compte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="114"/>
+        <source>IPTV needs the connection to the box. You can add accounts later in the IPTV app.</source>
+        <translation>L&apos;IPTV demande la connexion au récepteur. Vous pourrez ajouter des comptes plus tard dans l&apos;app IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="115"/>
+        <source>No account yet. You can also continue and add one later in the IPTV app.</source>
+        <translation>Aucun compte pour l&apos;instant. Vous pouvez aussi continuer et en ajouter un plus tard dans l&apos;app IPTV.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="116"/>
+        <source>Accounts on the box</source>
+        <translation>Comptes sur le récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="32"/>
+        <source>Xtream</source>
+        <translation>Xtream</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="32"/>
+        <source>M3U</source>
+        <translation>M3U</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SetupIptv.qml" line="33"/>
+        <source>%n channel(s)</source>
+        <translation>
+            <numerusform>%n chaîne</numerusform>
+            <numerusform>%n chaînes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupIptv.qml" line="168"/>
+        <source>+%1 more</source>
+        <translation>+%1 autres</translation>
+    </message>
+</context>
+<context>
+    <name>SetupLists</name>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="30"/>
+        <source>Tuner and internet</source>
+        <translation>Tuner et Internet</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="31"/>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="32"/>
+        <source>Tuner</source>
+        <translation>Tuner</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="35"/>
+        <source>Reading…</source>
+        <translation>Lecture…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="36"/>
+        <source>Empty</source>
+        <translation>Vide</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/SetupLists.qml" line="37"/>
+        <source>%n channel(s)</source>
+        <translation>
+            <numerusform>%n chaîne</numerusform>
+            <numerusform>%n chaînes</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="48"/>
+        <source>The start list cannot be hidden. Make another list the start list first.</source>
+        <translation>La liste de départ ne peut pas être masquée. Choisissez d&apos;abord une autre liste de départ.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="49"/>
+        <source>At least one list stays shown.</source>
+        <translation>Au moins une liste reste affichée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="146"/>
+        <source>Start list</source>
+        <translation>Liste de départ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="146"/>
+        <source>Hidden</source>
+        <translation>Masquée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="146"/>
+        <source>Shown</source>
+        <translation>Affichée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="178"/>
+        <source>The box has no channel lists yet. Scan first, or continue and add lists later.</source>
+        <translation>Le récepteur n&apos;a pas encore de listes. Lancez d&apos;abord une recherche, ou continuez et ajoutez des listes plus tard.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="179"/>
+        <source>Channel lists need the connection to the box.</source>
+        <translation>Les listes de chaînes nécessitent la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="197"/>
+        <source>Show or hide</source>
+        <translation>Afficher ou masquer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="198"/>
+        <source>Make start list</source>
+        <translation>Liste de départ</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="267"/>
+        <source>Edit lists in Enigma2</source>
+        <translation>Modifier les listes dans Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="277"/>
+        <source>This screen could not open on the box. Try again, or continue.</source>
+        <translation>Cet écran n&apos;a pas pu s&apos;ouvrir sur le récepteur. Réessayez, ou continuez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupLists.qml" line="278"/>
+        <source>Opens the receiver&apos;s own channel list; its Menu key has the bouquet editor. Press Exit there to come back here.</source>
+        <translation>Ouvre la liste des chaînes du récepteur ; sa touche Menu contient l&apos;éditeur de bouquets. Appuyez sur Exit pour revenir ici.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupNetwork</name>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="59"/>
+        <source>The box is connected</source>
+        <translation>Le récepteur est connecté</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="59"/>
+        <source>Plug in a network cable</source>
+        <translation>Branchez un câble réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="69"/>
+        <source>Press Continue.</source>
+        <translation>Appuyez sur Continuer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="70"/>
+        <source>Connect the box&apos;s network socket to your router with a cable, then press Try again. The box finds its address by itself.</source>
+        <translation>Reliez la prise réseau du récepteur à votre box Internet avec un câble, puis appuyez sur Réessayer. Le récepteur trouve son adresse tout seul.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="81"/>
+        <source>Wi-Fi comes later (USB Wi-Fi sticks need their own drivers).</source>
+        <translation>Le Wi-Fi viendra plus tard (les clés Wi-Fi USB ont besoin de leurs propres pilotes).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="109"/>
+        <location filename="../qml/components/SetupNetwork.qml" line="165"/>
+        <source>Checking…</source>
+        <translation>Vérification…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="109"/>
+        <source>Try again</source>
+        <translation>Réessayer</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="145"/>
+        <source>Cable</source>
+        <translation>Câble</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="163"/>
+        <source>Connected (%1)</source>
+        <translation>Connecté (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="164"/>
+        <source>Plugged in, waiting for an address</source>
+        <translation>Branché, en attente d&apos;une adresse</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupNetwork.qml" line="166"/>
+        <source>Not connected</source>
+        <translation>Non connecté</translation>
+    </message>
+</context>
+<context>
+    <name>SetupPassword</name>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="94"/>
+        <source>The password needs at least %1 characters.</source>
+        <translation>Le mot de passe doit contenir au moins %1 caractères.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="96"/>
+        <source>Choose a password to protect your box.</source>
+        <translation>Choisissez un mot de passe pour protéger votre récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="98"/>
+        <source>Use only letters, digits and symbols from the keyboard.</source>
+        <translation>Utilisez uniquement les lettres, chiffres et symboles du clavier.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="100"/>
+        <source>No connection to the box. Try again in a moment.</source>
+        <translation>Pas de connexion au récepteur. Réessayez dans un instant.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="103"/>
+        <source>Your password is saved.</source>
+        <translation>Votre mot de passe est enregistré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="105"/>
+        <source>The web interface login could not be changed.</source>
+        <translation>La connexion à l&apos;interface web n&apos;a pas pu être modifiée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="107"/>
+        <source>SSH did not start.</source>
+        <translation>SSH n&apos;a pas démarré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="107"/>
+        <source>SSH is still on.</source>
+        <translation>SSH est toujours actif.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="109"/>
+        <source>Telnet and FTP did not start.</source>
+        <translation>Telnet et FTP n&apos;ont pas démarré.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="109"/>
+        <source>Telnet and FTP are still on.</source>
+        <translation>Telnet et FTP sont toujours actifs.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="110"/>
+        <source>Restart the box after the setup and check again. Press Continue to go on.</source>
+        <translation>Redémarrez le récepteur après la configuration et revérifiez. Appuyez sur Continuer pour poursuivre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="113"/>
+        <source>The box could not save this. Try again.</source>
+        <translation>Le récepteur n&apos;a pas pu l&apos;enregistrer. Réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="142"/>
+        <location filename="../qml/components/SetupPassword.qml" line="304"/>
+        <source>The passwords do not match.</source>
+        <translation>Les mots de passe ne correspondent pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="198"/>
+        <source>Test mode: the box checks the password but does not change it.</source>
+        <translation>Mode test : le récepteur vérifie le mot de passe mais ne le change pas.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="209"/>
+        <source>Password</source>
+        <translation>Mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="210"/>
+        <source>Repeat password</source>
+        <translation>Confirmer le mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="254"/>
+        <source>Press OK to type, or leave empty to keep the current one</source>
+        <translation>Appuyez sur OK pour saisir, ou laissez vide pour garder l&apos;actuel</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="255"/>
+        <source>Press OK to type</source>
+        <translation>Appuyez sur OK pour saisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="278"/>
+        <source>Too short</source>
+        <translation>Trop court</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="278"/>
+        <source>Weak</source>
+        <translation>Faible</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="278"/>
+        <source>Fair</source>
+        <translation>Moyen</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="278"/>
+        <source>Strong</source>
+        <translation>Fort</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="302"/>
+        <source>Saving…</source>
+        <translation>Enregistrement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="305"/>
+        <source>The passwords match.</source>
+        <translation>Les mots de passe correspondent.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="328"/>
+        <source>Web interface login</source>
+        <translation>Connexion à l&apos;interface web</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="328"/>
+        <source>Ask for the password in a browser</source>
+        <translation>Demander le mot de passe dans le navigateur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="329"/>
+        <source>SSH access</source>
+        <translation>Accès SSH</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="329"/>
+        <source>For advanced users and developers</source>
+        <translation>Pour utilisateurs avancés et développeurs</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="330"/>
+        <source>Telnet and FTP</source>
+        <translation>Telnet et FTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="330"/>
+        <source>Unencrypted: the password travels readable on your network</source>
+        <translation>Non chiffré : le mot de passe circule en clair sur votre réseau</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="331"/>
+        <source>Access from outside home</source>
+        <translation>Accès depuis l&apos;extérieur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPassword.qml" line="331"/>
+        <source>Always off: %1 never opens your box to the internet</source>
+        <translation>Toujours désactivé : %1 n&apos;ouvre jamais votre récepteur à Internet</translation>
+    </message>
+</context>
+<context>
+    <name>SetupPicture</name>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="49"/>
+        <source>2160p (4K)</source>
+        <translation>2160p (4K)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="49"/>
+        <source>1080p (Full HD)</source>
+        <translation>1080p (Full HD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="49"/>
+        <source>576p (SD)</source>
+        <translation>576p (SD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="211"/>
+        <source>Your TV showed nothing with this size</source>
+        <translation>Votre téléviseur n&apos;a rien affiché avec cette définition</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="213"/>
+        <source>No answer, so the box went back. Pick it to try again.</source>
+        <translation>Pas de réponse : le récepteur est revenu en arrière. Choisissez-la pour réessayer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="215"/>
+        <source>Best for your TV. Press Continue to keep it; it goes back by itself in %1 s.</source>
+        <translation>La meilleure pour votre téléviseur. Appuyez sur Continuer pour la garder ; retour automatique dans %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="216"/>
+        <location filename="../qml/components/SetupPicture.qml" line="241"/>
+        <source>In use</source>
+        <translation>Utilisée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="217"/>
+        <source>Try it: comes back by itself after 15 seconds</source>
+        <translation>À essayer : retour automatique après 15 secondes</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="276"/>
+        <source>Reading what your TV can show…</source>
+        <translation>Lecture de ce que votre téléviseur peut afficher…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="277"/>
+        <source>Picture sizes need the connection to the box. Press Continue; you can choose later in Settings.</source>
+        <translation>Les définitions demandent la connexion au récepteur. Appuyez sur Continuer ; vous pourrez choisir plus tard dans les Réglages.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="306"/>
+        <source>Your TV&apos;s list</source>
+        <translation>La liste de votre téléviseur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="306"/>
+        <source>Screen without a list?</source>
+        <translation>Écran sans liste ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="316"/>
+        <source>Your TV told the box what it can show, so the best size is chosen for you.</source>
+        <translation>Votre téléviseur a indiqué au récepteur ce qu&apos;il peut afficher : la meilleure définition est choisie pour vous.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="317"/>
+        <source>Some screens and adapters do not say what they can show. Then 1080p is chosen: it works almost everywhere. Higher sizes can be tried for 15 seconds.</source>
+        <translation>Certains écrans et adaptateurs n&apos;indiquent pas ce qu&apos;ils peuvent afficher. Le 1080p est alors choisi : il fonctionne presque partout. Les définitions plus élevées peuvent être essayées 15 secondes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="343"/>
+        <source>Black screen later?</source>
+        <translation>Écran noir plus tard ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupPicture.qml" line="352"/>
+        <source>Press 0 five times quickly. The box switches to 720p, which every TV shows.</source>
+        <translation>Appuyez cinq fois rapidement sur 0. Le récepteur passe en 720p, que tous les téléviseurs affichent.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupProfile</name>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="91"/>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <translation type="obsolete">Accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="106"/>
+        <source>Home</source>
+        <comment>profile name when none is typed</comment>
+        <translation>Maison</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="118"/>
+        <source>Leave it empty to use “Home”. OK opens the keyboard.</source>
+        <translation>Laissez vide pour utiliser « Maison ». OK ouvre le clavier.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="128"/>
+        <source>Icon</source>
+        <translation>Icône</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="193"/>
+        <source>How it looks on Home</source>
+        <translation>Aperçu sur l’accueil</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="240"/>
+        <source>Nothing playing</source>
+        <translation>Rien en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupProfile.qml" line="263"/>
+        <source>More profiles for family members come later in Settings. This is not a lock: the box password stays separate.</source>
+        <translation>D’autres profils pour la famille arriveront plus tard dans les Réglages. Ce n’est pas un verrou : le mot de passe du récepteur reste à part.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupScan</name>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="19"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="21"/>
+        <source>Cable</source>
+        <translation>Câble</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="23"/>
+        <source>Antenna</source>
+        <translation>Antenne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="27"/>
+        <source>%1 satellites</source>
+        <translation>%1 satellites</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="98"/>
+        <source>Channels from your tuners</source>
+        <translation>Chaînes de vos tuners</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="118"/>
+        <source>Channel counts need the connection to the box.</source>
+        <translation>Le nombre de chaînes nécessite la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="119"/>
+        <source>None yet. Internet channels are not counted here.</source>
+        <translation>Aucune pour l&apos;instant. Les chaînes Internet ne sont pas comptées ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="120"/>
+        <source>TV channels · %1 radio</source>
+        <translation>chaînes TV · %1 radios</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="144"/>
+        <source>A scan searches</source>
+        <translation>Une recherche parcourt</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="178"/>
+        <source>+%1 more</source>
+        <translation>+%1 autres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="188"/>
+        <source>Tuner details need the connection to the box.</source>
+        <translation>Les détails des tuners nécessitent la connexion au récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="189"/>
+        <source>Nothing to search yet: no tuner has a satellite chosen. Choose one in the Dish step (Set up tuners), or continue without a scan.</source>
+        <translation>Rien à rechercher pour l&apos;instant : aucun tuner n&apos;a de satellite choisi. Choisissez-en un à l&apos;étape Parabole (Configurer les tuners), ou continuez sans recherche.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="213"/>
+        <source>Automatic scan</source>
+        <translation>Recherche automatique</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="214"/>
+        <source>Manual scan</source>
+        <translation>Recherche manuelle</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="248"/>
+        <source>Manual scan needs a satellite chosen in the tuner setup (Dish step).</source>
+        <translation>La recherche manuelle a besoin d&apos;un satellite choisi dans la configuration des tuners (étape Parabole).</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="250"/>
+        <source>This screen could not open on the box. Try again, or continue.</source>
+        <translation>Cet écran n&apos;a pas pu s&apos;ouvrir sur le récepteur. Réessayez, ou continuez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="251"/>
+        <source>Opens the receiver&apos;s own scan. Live TV stops while it scans. Press Exit there to come back here.</source>
+        <translation>Ouvre la recherche du récepteur. La TV en direct s&apos;arrête pendant la recherche. Appuyez sur Exit pour revenir ici.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupScan.qml" line="263"/>
+        <source>A scan replaces the channels of the satellites it searches and adds a channel list called “Last Scanned”.</source>
+        <translation>Une recherche remplace les chaînes des satellites parcourus et ajoute une liste appelée « Last Scanned ».</translation>
+    </message>
+</context>
+<context>
+    <name>SetupSignal</name>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="126"/>
+        <source>Satellite in use</source>
+        <translation>Satellite utilisé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="146"/>
+        <source>Tuner %1</source>
+        <translation>Tuner %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="156"/>
+        <source>Quality</source>
+        <translation>Qualité</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="158"/>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="216"/>
+        <source>Measured when a channel from this satellite plays</source>
+        <translation>Mesuré quand une chaîne de ce satellite est diffusée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="217"/>
+        <source>Locked, good signal</source>
+        <translation>Verrouillé, bon signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="218"/>
+        <source>Weak signal, fine-tune the dish</source>
+        <translation>Signal faible, ajustez la parabole</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="219"/>
+        <source>No signal: check the dish and the cable</source>
+        <translation>Pas de signal : vérifiez la parabole et le câble</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="263"/>
+        <source>Add another satellite</source>
+        <translation>Ajouter un satellite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="282"/>
+        <source>The signal finder needs a satellite chosen in the tuner setup. Use Add another satellite first.</source>
+        <translation>Le pointeur a besoin d&apos;un satellite choisi dans la configuration des tuners. Utilisez d&apos;abord Ajouter un satellite.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="284"/>
+        <source>This screen could not open on the box. Try again, or continue.</source>
+        <translation>Cet écran n&apos;a pas pu s&apos;ouvrir sur le récepteur. Réessayez, ou continuez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="286"/>
+        <source>The channel playing now comes from the internet, so there is no dish signal to show.</source>
+        <translation>La chaîne en cours vient d&apos;Internet : il n&apos;y a pas de signal de parabole à afficher.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="288"/>
+        <source>No satellite is set up yet: use Add another satellite, or continue without a dish.</source>
+        <translation>Aucun satellite configuré : utilisez Ajouter un satellite, ou continuez sans parabole.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="290"/>
+        <source>No tuner signal right now.</source>
+        <translation>Aucun signal de tuner pour le moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="323"/>
+        <source>Fine-tune with signal finder</source>
+        <translation>Affiner avec le pointeur</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupSignal.qml" line="333"/>
+        <source>Opens the receiver&apos;s signal finder. Live TV pauses while it is open. Press Exit to come back.</source>
+        <translation>Ouvre le pointeur satellite du récepteur. Le direct est interrompu pendant ce temps. Appuyez sur Exit pour revenir.</translation>
+    </message>
+</context>
+<context>
+    <name>SetupWatch</name>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="16"/>
+        <source>Satellite</source>
+        <translation>Satellite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="17"/>
+        <source>A dish is connected to the box. Next: dish, signal and channel search.</source>
+        <translation>Une parabole est reliée au récepteur. Ensuite : parabole, signal et recherche des chaînes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="18"/>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="19"/>
+        <source>With your own provider account (M3U or Xtream). Next: add your account. No dish steps.</source>
+        <translation>Avec le compte de votre propre fournisseur (M3U ou Xtream). Ensuite : ajoutez votre compte. Pas d&apos;étapes parabole.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="20"/>
+        <source>Both</source>
+        <translation>Les deux</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="21"/>
+        <source>Satellite steps first, then your own internet account.</source>
+        <translation>D&apos;abord les étapes satellite, puis votre propre compte Internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SetupWatch.qml" line="137"/>
+        <source>Not sure? Skip: everything stays reachable from Settings. The box never comes with channel lists or providers; you bring your own subscription.</source>
+        <translation>Pas sûr ? Passez : tout reste accessible depuis les Réglages. Le récepteur n&apos;est jamais livré avec des listes de chaînes ou des fournisseurs ; vous apportez votre propre abonnement.</translation>
+    </message>
+</context>
+<context>
+    <name>SharpnessKeep</name>
+    <message>
+        <location filename="../qml/components/SharpnessKeep.qml" line="70"/>
+        <source>Keep this sharpness?</source>
+        <translation>Garder cette netteté ?</translation>
+    </message>
+    <message>
+        <source>High (WQHD)</source>
+        <translation type="vanished">Élevée (WQHD)</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SharpnessKeep.qml" line="89"/>
+        <source>Going back to Full HD in %1 s.</source>
+        <translation>Retour au Full HD dans %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SharpnessKeep.qml" line="99"/>
+        <source>Keep</source>
+        <translation>Garder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SharpnessKeep.qml" line="99"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/SharpnessKeep.qml" line="99"/>
+        <source>Undo</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
+    <name>SlateInfobar</name>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="25"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="26"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="36"/>
+        <source>DOLBY</source>
+        <translation>DOLBY</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="37"/>
+        <source>SUB</source>
+        <translation>SUB</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="38"/>
+        <source>TXT</source>
+        <translation>TXT</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="39"/>
+        <source>CRYPT</source>
+        <translation>CRYPT</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="104"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="123"/>
+        <source>No channel</source>
+        <translation>Aucune chaîne</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="142"/>
+        <source>Now</source>
+        <translation>En cours</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="163"/>
+        <source>%1 min left</source>
+        <translation>Encore %1 min</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="173"/>
+        <source>Live television</source>
+        <translation>Télévision en direct</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="184"/>
+        <source>No programme guide for this channel</source>
+        <translation>Aucun guide des programmes pour cette chaîne</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="222"/>
+        <source>Next</source>
+        <translation>Ensuite</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="230"/>
+        <source>Not announced</source>
+        <translation>Non annoncé</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="238"/>
+        <source>No upcoming programme in the guide</source>
+        <translation>Aucun programme à venir dans le guide</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="245"/>
+        <source>Later</source>
+        <translation>Plus tard</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="23"/>
+        <source>Stopped</source>
+        <translation>Arrêté</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation type="vanished">En cours de lecture</translation>
+    </message>
+</context>
+<context>
+    <name>SlateTopStrip</name>
+    <message>
+        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="12"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="43"/>
+        <source>SNR %1%</source>
+        <translation>SNR %1 %</translation>
+    </message>
+    <message>
+        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="51"/>
+        <source>Signal %1%</source>
+        <translation>Signal %1 %</translation>
+    </message>
+</context>
+<context>
+    <name>SoftwareUpdate</name>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="381"/>
+        <source>Early updates are on: this box gets pre-release versions (Settings, System).</source>
+        <translation>Mises à jour en avance activées : ce récepteur reçoit des préversions (Réglages, Système).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="45"/>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="47"/>
+        <source>Bridge (inside Enigma2)</source>
+        <translation>Passerelle (dans Enigma2)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="49"/>
+        <source>Name and logo</source>
+        <translation>Nom et logo</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="51"/>
+        <source>Graphics connector</source>
+        <translation>Connecteur graphique</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="53"/>
+        <source>Enigma2 (TV software)</source>
+        <translation>Enigma2 (logiciel TV)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="55"/>
+        <source>Web remote (OpenWebif)</source>
+        <translation>Télécommande web (OpenWebif)</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="57"/>
+        <source>EPG Import</source>
+        <translation>EPG Import</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="58"/>
+        <source>Enigma2 part</source>
+        <translation>Élément d’Enigma2</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="74"/>
+        <source>%1  ·  built %2</source>
+        <translation>%1  ·  compilé le %2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="77"/>
+        <source>%n part(s)</source>
+        <translation>
+            <numerusform>%n élément</numerusform>
+            <numerusform>%n éléments</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="72"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="105"/>
+        <source>unknown</source>
+        <translation>inconnu</translation>
+    </message>
+    <message>
+        <source>Based on %1, built %2  ·  Enigma2 %3</source>
+        <translation type="vanished">Basé sur %1, compilé le %2  ·  Enigma2 %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="128"/>
+        <source>Updates need a box</source>
+        <translation>Un récepteur est nécessaire pour les mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="128"/>
+        <source>Connect to a box through the bridge to check for updates.</source>
+        <translation>Connectez un récepteur via la passerelle pour chercher des mises à jour.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
+        <source>Asking the box…</source>
+        <translation>Interrogation du récepteur…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
+        <source>Reading the versions installed on this box.</source>
+        <translation>Lecture des versions installées sur ce récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
+        <source>This box cannot update from here</source>
+        <translation>Ce récepteur ne peut pas se mettre à jour d&apos;ici</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
+        <source>This box cannot check updates</source>
+        <translation>Ce récepteur ne peut pas vérifier les mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
+        <source>No update source</source>
+        <translation>Aucune source de mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
+        <source>The box&apos;s clock is not set</source>
+        <translation>L&apos;horloge du récepteur n&apos;est pas réglée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
+        <source>Updates need the right date and time. The box sets its clock from the internet or from a TV channel: wait a moment, then check again.</source>
+        <translation>La date et l’heure doivent être correctes pour les mises à jour. Le récepteur règle son horloge via Internet ou une chaîne TV : patientez un peu, puis vérifiez à nouveau.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
+        <source>Cannot reach the update server</source>
+        <translation>Impossible de joindre le serveur de mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
+        <source>Check the box&apos;s network connection, then try again.</source>
+        <translation>Vérifiez la connexion réseau du récepteur, puis réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
+        <source>The update server&apos;s certificate has ended</source>
+        <translation>Le certificat du serveur de mises à jour a expiré</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
+        <source>Or the box&apos;s clock is ahead. Check the date and time, then try again.</source>
+        <translation>Ou l&apos;horloge du récepteur est en avance. Vérifiez la date et l&apos;heure, puis réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
+        <source>These updates are not genuine</source>
+        <translation>Ces mises à jour ne sont pas authentiques</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
+        <source>Another update is running</source>
+        <translation>Une autre mise à jour est en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
+        <source>Wait until it has finished, then try again.</source>
+        <translation>Attendez qu&apos;elle soit terminée, puis réessayez.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="140"/>
+        <source>Update stopped</source>
+        <translation>Mise à jour arrêtée</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
+        <source>It would also change other parts of the box, so nothing was installed.</source>
+        <translation>Cette mise à jour modifierait aussi d’autres composants du récepteur. Rien n’a été installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="140"/>
+        <source>A part it needs is missing from the update server. Nothing was installed.</source>
+        <translation>Un composant nécessaire manque sur le serveur de mises à jour. Rien n’a été installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
+        <source>Not enough space</source>
+        <translation>Pas assez de place</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
+        <source>The box&apos;s storage is full. Nothing was installed.</source>
+        <translation>L’espace de stockage du récepteur est plein. Rien n’a été installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
+        <source>A recording is running</source>
+        <translation>Un enregistrement est en cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
+        <source>Restart after the recording has ended.</source>
+        <translation>Redémarrez une fois l&apos;enregistrement terminé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
+        <source>An update was interrupted</source>
+        <translation>Une mise à jour a été interrompue</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
+        <source>It took too long and was stopped part-way. Restart the box, then check again. If it keeps happening, export the logs (Settings, Help).</source>
+        <translation>Elle a pris trop de temps et a été arrêtée en cours de route. Redémarrez le récepteur, puis vérifiez à nouveau. Si cela continue, exportez les journaux (Réglages, Aide).</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
+        <source>The box is restarting</source>
+        <translation>Le récepteur redémarre</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
+        <source>Its TV software restarts to use the new versions. This screen comes back by itself.</source>
+        <translation>Son logiciel TV redémarre pour utiliser les nouvelles versions. Cet écran revient tout seul.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
+        <source>Only from the box itself</source>
+        <translation>Seulement depuis le récepteur</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
+        <source>Updates can be started only from the interface running on the box.</source>
+        <translation>Les mises à jour ne peuvent être lancées que depuis l’interface qui tourne sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
+        <source>Something went wrong</source>
+        <translation>Un problème est survenu</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
+        <source>Try again. If it keeps happening, export the logs (Settings, Help) for a bug report.</source>
+        <translation>Réessayez. Si cela continue, exportez les journaux (Réglages, Aide) pour un rapport de bug.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="151"/>
+        <source>Connecting to the update server…</source>
+        <translation>Connexion au serveur de mises à jour…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="152"/>
+        <source>Reading what is new…</source>
+        <translation>Lecture des nouveautés…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="153"/>
+        <source>Checking that nothing else changes…</source>
+        <translation>Vérification que rien d’autre ne change…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="154"/>
+        <source>Installing. Keep the box switched on.</source>
+        <translation>Installation. Laissez le récepteur allumé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="155"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="163"/>
+        <source>Installing updates…</source>
+        <translation>Installation des mises à jour…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="163"/>
+        <source>Checking for updates…</source>
+        <translation>Recherche de mises à jour…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="167"/>
+        <source>Ready to check</source>
+        <translation>Prêt à vérifier</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="468"/>
+        <source>Enigma2 and system parts</source>
+        <translation>Éléments d’Enigma2 et du système</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="469"/>
+        <source>Image</source>
+        <translation>Image</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="522"/>
+        <source>Only %1 parts and the Enigma2 parts %1 tested on this box are updated, and only with updates signed by %1. Your channels, settings and recordings stay as they are.</source>
+        <translation>Seuls les éléments de %1 et les éléments d’Enigma2 que %1 a testés sur ce récepteur sont mis à jour, et uniquement avec des mises à jour signées par %1. Vos chaînes, réglages et enregistrements restent tels quels.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
+        <source>Its bridge is older than this screen. Install the newest %1 image.</source>
+        <translation>La passerelle du récepteur est trop ancienne pour cet écran. Installez l’image %1 la plus récente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
+        <source>Its software cannot make sure that updates are genuine. Install the newest %1 image first.</source>
+        <translation>Son logiciel ne peut pas s&apos;assurer que les mises à jour sont authentiques. Installez d&apos;abord l&apos;image %1 la plus récente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
+        <source>This box has no %1 update source set up. Install the newest %1 image.</source>
+        <translation>Ce récepteur n&apos;a pas de source de mises à jour %1. Installez l&apos;image %1 la plus récente.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
+        <source>This is not the %1 update server</source>
+        <translation>Ce n&apos;est pas le serveur de mises à jour %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
+        <source>Its certificate is not from %1, so nothing was downloaded.</source>
+        <translation>Son certificat ne vient pas de %1 : rien n&apos;a été téléchargé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
+        <source>They are not signed by %1, so nothing was installed.</source>
+        <translation>Elles ne sont pas signées par %1 : rien n&apos;a été installé.</translation>
+    </message>
+    <message>
+        <source>Checking that only %1 parts change…</source>
+        <translation type="vanished">Vérification que seuls les composants de %1 seront modifiés…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="167"/>
+        <source>Press OK to ask the %1 update server for newer versions. Nothing is installed until you choose Install.</source>
+        <translation>Appuyez sur OK pour demander au serveur de mises à jour %1 s&apos;il y a des versions plus récentes. Rien n&apos;est installé tant que vous ne choisissez pas Installer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="173"/>
+        <source>Test mode: nothing installed</source>
+        <translation>Mode test : rien n&apos;a été installé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="173"/>
+        <source>The check went through. Remove the test-mode file on the box to install for real.</source>
+        <translation>La vérification a réussi. Supprimez le fichier du mode test sur le récepteur pour effectuer l’installation réelle.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="175"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="185"/>
+        <source>Everything is up to date</source>
+        <translation>Tout est à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="175"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="185"/>
+        <source>Checked at %1.</source>
+        <translation>Vérifié à %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="177"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="179"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="181"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="182"/>
+        <source>Updates installed</source>
+        <translation>Mises à jour installées</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="177"/>
+        <source>The new version is in use.</source>
+        <translation>La nouvelle version est utilisée.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="179"/>
+        <source>They are used after the next restart.</source>
+        <translation>Elles seront utilisées après le prochain redémarrage.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="181"/>
+        <source>The box&apos;s TV software restarts to use them. Live TV stops for about half a minute.</source>
+        <translation>Le logiciel TV du récepteur redémarre pour les utiliser. La télévision s&apos;arrête environ une demi-minute.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="182"/>
+        <source>The interface restarts to use them.</source>
+        <translation>L&apos;interface redémarre pour les utiliser.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
+        <source>Updates available</source>
+        <translation>Mises à jour disponibles</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
+        <source>%n update(s) ready to install.</source>
+        <translation>
+            <numerusform>%n mise à jour prête à être installée.</numerusform>
+            <numerusform>%n mises à jour prêtes à être installées.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="192"/>
+        <source>Connect to the update server</source>
+        <translation>Connexion au serveur de mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="193"/>
+        <source>Read what is new</source>
+        <translation>Lecture des nouveautés</translation>
+    </message>
+    <message>
+        <source>Check that only %1 parts change</source>
+        <translation type="vanished">Vérification : seuls les composants de %1 changent</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="214"/>
+        <source>New</source>
+        <translation>Nouveau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="215"/>
+        <source>Installing</source>
+        <translation>Installation</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="216"/>
+        <source>Installed</source>
+        <translation>Installé</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="229"/>
+        <source>Restart now</source>
+        <translation>Redémarrer maintenant</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="229"/>
+        <source>Later</source>
+        <translation>Plus tard</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
+        <source>Check for updates</source>
+        <translation>Rechercher des mises à jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
+        <source>Check again</source>
+        <translation>Vérifier à nouveau</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="195"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="232"/>
+        <source>Install</source>
+        <translation>Installer</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="194"/>
+        <source>Check that nothing else changes</source>
+        <translation>Vérifier que rien d’autre ne change</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="261"/>
+        <source>Practice with fake data: nothing restarts.</source>
+        <translation>Essai avec des données fictives : rien ne redémarre.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="263"/>
+        <source>The new versions are used after the next restart.</source>
+        <translation>Les nouvelles versions seront utilisées après le prochain redémarrage.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="271"/>
+        <source>Software update</source>
+        <translation>Mise à jour du logiciel</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="391"/>
+        <source>Practice with fake data: nothing is downloaded or installed.</source>
+        <translation>Essai avec des données fictives : rien n&apos;est téléchargé ni installé.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="392"/>
+        <source>Test mode on the box: an install stops after its trial run.</source>
+        <translation>Mode test sur le récepteur : l’installation s’arrête après la simulation.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="444"/>
+        <source>%1 on this box</source>
+        <translation>%1 sur ce récepteur</translation>
+    </message>
+    <message>
+        <source>Only %1 parts are updated, and only with updates signed by %1. Your channels, settings and recordings stay as they are.</source>
+        <translation type="vanished">Seuls les composants de %1 sont mis à jour, uniquement avec des mises à jour signées par %1. Vos chaînes, réglages et enregistrements restent inchangés.</translation>
+    </message>
+    <message>
+        <source>Installed %1</source>
+        <translation type="vanished">Installée %1</translation>
+    </message>
+    <message>
+        <source>New %1</source>
+        <translation type="vanished">Nouvelle %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="217"/>
+        <source>Up to date</source>
+        <translation>À jour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="418"/>
+        <source>You can go back: it goes on in the box.</source>
+        <translation>Vous pouvez revenir en arrière : l’opération continue sur le récepteur.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <source>Return</source>
+        <translation>Revenir</translation>
+    </message>
+</context>
+<context>
+    <name>StoreDetails</name>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="31"/>
+        <source>%1 MB</source>
+        <translation>%1 Mo</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="32"/>
+        <source>%1 KB</source>
+        <translation>%1 Ko</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="35"/>
+        <source>English</source>
+        <translation>Anglais</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="35"/>
+        <source>French</source>
+        <translation>Français</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="35"/>
+        <source>Arabic</source>
+        <translation>Arabe</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="45"/>
+        <source>Apps › Infobars</source>
+        <translation>Applications › Barres d’infos</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="261"/>
+        <source>Loading the preview…</source>
+        <translation>Chargement de l’aperçu…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="262"/>
+        <source>The preview needs the internet.</source>
+        <translation>L’aperçu nécessite Internet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="262"/>
+        <source>No preview for this style.</source>
+        <translation>Pas d’aperçu pour ce style.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="281"/>
+        <source>What it shows</source>
+        <translation>Ce qu’elle affiche</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="338"/>
+        <source>by %1</source>
+        <translation>par %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="339"/>
+        <source>version %1</source>
+        <translation>version %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="365"/>
+        <source>Size</source>
+        <translation>Taille</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="366"/>
+        <source>Languages</source>
+        <translation>Langues</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="367"/>
+        <source>Licence</source>
+        <translation>Licence</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="417"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="417"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/StoreDetails.qml" line="417"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>TrackPanel</name>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="22"/>
+        <source>Original language</source>
+        <translation>Version originale</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="24"/>
+        <source>Audio description</source>
+        <translation>Audiodescription</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="26"/>
+        <source>Track %1</source>
+        <translation>Piste %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="30"/>
+        <source>Teletext</source>
+        <translation>Télétexte</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="32"/>
+        <location filename="../qml/components/TrackPanel.qml" line="48"/>
+        <source>Subtitles</source>
+        <translation>Sous-titres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="33"/>
+        <source>Subtitle file</source>
+        <translation>Fichier de sous-titres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="38"/>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="40"/>
+        <source>Loading…</source>
+        <translation>Chargement…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="42"/>
+        <source>Not available for this channel.</source>
+        <translation>Non disponible pour cette chaîne.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="44"/>
+        <source>No audio track information yet.</source>
+        <translation>Pas encore d’informations sur les pistes audio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="51"/>
+        <source>Off</source>
+        <translation>Désactivés</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="53"/>
+        <source>This channel sends no subtitles.</source>
+        <translation>Cette chaîne n’envoie pas de sous-titres.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="157"/>
+        <source>Audio &amp; subtitles</source>
+        <translation>Audio et sous-titres</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="301"/>
+        <source>Choose</source>
+        <translation>Choisir</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="301"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TrackPanel.qml" line="301"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>UnifiedInfobar</name>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="28"/>
+        <source>IPTV</source>
+        <translation>IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="39"/>
+        <source>Encrypted</source>
+        <translation>Chiffrée</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="40"/>
+        <source>Free to air</source>
+        <translation>En clair</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="103"/>
+        <source>No channel</source>
+        <translation>Aucune chaîne</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="135"/>
+        <source>Now</source>
+        <translation>En cours</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="150"/>
+        <source>No programme info</source>
+        <translation>Aucune information sur le programme</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="144"/>
+        <source>%1 min left</source>
+        <translation>Encore %1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="168"/>
+        <source>Next</source>
+        <translation>Ensuite</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="180"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="264"/>
+        <source>Playing</source>
+        <translation>En cours de lecture</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="265"/>
+        <source>Stopped</source>
+        <translation>Arrêté</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="266"/>
+        <source>Reconnecting…</source>
+        <translation>Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="266"/>
+        <source>Starting…</source>
+        <translation>Démarrage…</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="273"/>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="294"/>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UnifiedInfobar.qml" line="250"/>
+        <source>Errors %1</source>
+        <translation>Erreurs %1</translation>
+    </message>
+</context>
+<context>
+    <name>VideoModeKeep</name>
+    <message>
+        <location filename="../qml/components/VideoModeKeep.qml" line="98"/>
+        <source>Keep this picture?</source>
+        <translation>Garder cette image ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/VideoModeKeep.qml" line="117"/>
+        <source>Going back to the previous picture in %1 s.</source>
+        <translation>Retour à l’image précédente dans %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/VideoModeKeep.qml" line="126"/>
+        <source>Keep</source>
+        <translation>Garder</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/VideoModeKeep.qml" line="126"/>
+        <source>Back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/VideoModeKeep.qml" line="126"/>
+        <source>Undo</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
+    <name>VolumeBar</name>
+    <message>
+        <location filename="../qml/components/VolumeBar.qml" line="53"/>
+        <location filename="../qml/components/VolumeBar.qml" line="109"/>
+        <source>Muted</source>
+        <translation>Son coupé</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/VolumeBar.qml" line="53"/>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+</context>
+<context>
+    <name>Watch</name>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="59"/>
+        <source>This is the first channel of the list.</source>
+        <translation>C’est la première chaîne de la liste.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="61"/>
+        <source>Open the channel list to pick a list first.</source>
+        <translation>Ouvrez d’abord la liste des chaînes pour choisir une liste.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="119"/>
+        <source>The connection dropped. Reconnecting…</source>
+        <translation>La connexion a été coupée. Reconnexion…</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="132"/>
+        <source>Open the channel list to pick a bouquet first.</source>
+        <translation>Ouvrez d’abord la liste des chaînes pour choisir un bouquet.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="252"/>
+        <location filename="../qml/screens/Watch.qml" line="270"/>
+        <source>There is no channel %1.</source>
+        <translation>Il n’y a pas de chaîne %1.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="295"/>
+        <source>IPTV channels play on the box only. The PC shows no picture.</source>
+        <translation>Les chaînes IPTV ne s’affichent que sur le récepteur. Le PC n’affiche pas d’image.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Watch.qml" line="296"/>
+        <source>No live picture on the PC for this channel.</source>
+        <translation>Pas d’image en direct sur le PC pour cette chaîne.</translation>
+    </message>
+</context>
+</TS>

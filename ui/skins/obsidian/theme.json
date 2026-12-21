@@ -1,0 +1,51 @@
+{
+  "_readme": "Midnight (shown name since 13 Dec; id and folder stay obsidian so saved choices keep working): near-black neutral colours with an ice blue accent, glassier panels, small corners, a thin focus ring and backlit Home tiles. Only values that differ from the Default theme are listed (merged group by group over skins/default/theme.json (format 1, ui/skins/README.md)). Colours are #RRGGBB or #AARRGGBB (alpha first).",
+  "format": 1,
+  "id": "obsidian",
+  "name": "Midnight",
+  "author": "Galiton",
+  "version": "2.1.0",
+  "licence": "Part of Galiton (same licence)",
+  "values": {
+    "colors": {
+      "background": "#050607",
+      "surface": "#bd0a0c0f",
+      "surfaceSolid": "#111418",
+      "surface2": "#1b2026",
+      "textPrimary": "#f2f5f7",
+      "textSecondary": "#c3cad2",
+      "accent": "#3a86ad",
+      "accentHi": "#a9dcf2",
+      "focusGlow": "#4da9dcf2",
+      "line": "#33a9dcf2",
+      "focusRing": "#a9dcf2",
+      "logoColors": [
+        "#1b3a4f",
+        "#23525c",
+        "#2c3f66",
+        "#3b3766",
+        "#2f4a45",
+        "#44405a",
+        "#1f4a6b",
+        "#3a4650"
+      ]
+    },
+    "radius": {
+      "s": 4,
+      "m": 6,
+      "l": 8
+    },
+    "focus": {
+      "scale": 1.04,
+      "lift": 3,
+      "ringWidth": 3,
+      "glow": 36
+    },
+    "shade": {
+      "liveDim": 0.82
+    },
+    "cards": {
+      "homeLook": "backlit"
+    }
+  }
+}

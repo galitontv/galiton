@@ -1,0 +1,20 @@
+{
+  "_readme": "The only place for the product name and logo. Change these to rename the product.",
+  "name": "Galiton",
+  "_release": "Shown before the version in Settings -> About (e.g. \"Beta 1\"). Empty for no label.",
+  "release": "Beta 1",
+  "_imageInfo": "Enigma2's own image info (boot slot list, Enigma2 About) takes name and release from meta-nonameos/recipes-openpli/enigma-info/enigma-info.bbappend (GALITON_DISPLAYDISTRO, GALITON_IMGVERSION): change them there too when renaming or for a new release.",
+  "_logo": "main in white, accent in the light blue. mark \"picture\": the name from the owner's own pictures galiton-logo-main.png and galiton-logo-accent.png (owner, 13 Dec: name only, play-triangle above the i, \"on\" in blue); anything else: the name in text from main and accent. Set mark to \"\" when renaming.",
+  "logo": {
+    "main": "Galit",
+    "accent": "on",
+    "mark": "picture"
+  },
+  "_author": "Who makes it, shown in Settings -> About -> Made by (owner, 13 Dec). Empty hides the row.",
+  "author": "dali44G",
+  "website": "",
+  "supportUrl": "",
+  "sourceUrl": "https://github.com/galitontv/galiton",
+  "_testedBoxes": "OpenPLi machine names tested on a real box. Any other model that cannot start the interface is told it was never tested (bridge startfail.py). Add a box here once it passed its checks.",
+  "testedBoxes": ["vuzero4k", "gbtrio4k"]
+}

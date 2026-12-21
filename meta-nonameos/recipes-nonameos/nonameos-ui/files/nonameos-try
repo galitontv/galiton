@@ -1,0 +1,188 @@
+#!/bin/sh
+# Test start of the NoNameOS UI on the box. Picks how the UI draws (docs/DECISIONS.md "More box models"):
+#   broadcom  Broadcom family: the box's graphics chip, on its own layer above the video (Vu+ driver
+#             + our Qt connector).
+#   mali      Mali family (HiSilicon boxes): the graphics chip through the box's Mali library and Qt's
+#             own eglfs_mali connector, on the main screen layer (/dev/fb0) above the video.
+#             With either, Enigma2 keeps running and plays TV; the UI reads it through our bridge on
+#             127.0.0.1.
+#   software  the UI draws into the screen memory itself. That only shows with Enigma2 paused,
+#             so there is no live TV and the UI uses fake data. The safe fallback.
+# The family is found from the files on the box, never from its model name. "auto" (the default)
+# takes the family whose files are there, and falls back to software when it fails right at the start.
+# The remote: the brand in OpenPLi's /usr/lib/enigma.info picks its small key table
+# (<brand>.qmap, made by make-qmap.py); unknown brands use the shared one (remote.qmap).
+# Works installed (/usr/bin) or from a bundle folder (for example /media/hdd/nonameos/usr/bin).
+#   boot      used by nonameos-boot at power on (package nonameos-autostart): the graphics chip only,
+#             never the software fallback (it stops Enigma2 and shows fake data). Without a known
+#             graphics family it exits with 3 and Enigma2 stays as it is.
+# Exit 43 from the UI = "start me again" (a start setting changed): handled here, callers never see it.
+# Usage on the box: nonameos-try [auto|broadcom|mali|software|boot]     stop it with: nonameos-try stop
+LOG=/tmp/nonameos-ui-try.log
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+[ "$ROOT" = "/" ] && ROOT=""
+CONNECTORS=$ROOT/usr/lib/plugins/egldeviceintegrations
+CONNECTOR=$CONNECTORS/libqeglfs-broadcom-integration.so
+MALI_CONNECTOR=$CONNECTORS/libqeglfs-mali-integration.so
+QUICK_FAIL=10   # seconds: a graphics-chip start that ends sooner than this counts as failed
+
+if [ "$1" = "stop" ]; then
+	killall nonameos 2>/dev/null
+	exit 0
+fi
+
+log() {
+	echo "$(date '+%H:%M:%S') $*" >> $LOG
+}
+
+# A file from the image (/usr/lib) or from the bundle ($ROOT/usr/lib)
+have_lib() {
+	[ -e /usr/lib/$1 ] || [ -e $ROOT/usr/lib/$1 ]
+}
+
+choose() {
+	if [ -e $CONNECTOR ] && have_lib libvupl.so && have_lib libv3ddriver.so; then
+		log "broadcom: Vu+ graphics driver and connector found"
+		GRAPHICS=broadcom
+	elif [ -e $MALI_CONNECTOR ] && { have_lib libMali.so || have_lib libmali.so; }; then
+		log "mali: Mali graphics library and Qt's eglfs_mali connector found"
+		GRAPHICS=mali
+	else
+		if [ -e $CONNECTOR ]; then
+			log "software: Broadcom connector, but no Vu+ graphics driver (libvupl.so, libv3ddriver.so)"
+		elif [ -e $MALI_CONNECTOR ]; then
+			log "software: Qt's Mali connector, but no Mali library (libMali.so)"
+		else
+			log "software: no graphics connector in this UI"
+		fi
+		GRAPHICS=software
+	fi
+}
+
+# The box brand from OpenPLi's box information (brand='vuplus'), small letters and digits only.
+# "remote" (the shared key table) when the file, the brand or its key table is missing.
+remote_brand() {
+	BRAND=$(grep -m 1 '^brand=' /usr/lib/enigma.info 2>/dev/null | cut -d= -f2 | tr -d "'\" \r")
+	case "$BRAND" in
+		''|*[!a-z0-9]*) BRAND="" ;;
+	esac
+	if [ -z "$BRAND" ] || [ ! -e $ROOT/usr/share/nonameos/$BRAND.qmap ]; then
+		log "remote: brand '${BRAND:-unknown}' has no key table of its own, using the shared one"
+		BRAND=remote
+	fi
+	log "remote: key table $BRAND"
+}
+
+# A few lines about the screen and input, for a box nobody has seen yet (read over SSH when the
+# screen stays black). Reads only.
+log_hardware() {
+	for f in name virtual_size bits_per_pixel stride; do
+		[ -r /sys/class/graphics/fb0/$f ] && log "fb0 $f: $(cat /sys/class/graphics/fb0/$f 2>/dev/null)"
+	done
+	for d in /dev/mali /dev/mali0; do
+		[ -e $d ] && log "Mali device: $d"
+	done
+	grep '^N: Name=' /proc/bus/input/devices 2>/dev/null | while read -r line; do
+		log "input device: ${line#N: Name=}"
+	done
+}
+
+run_ui() {
+	export LD_LIBRARY_PATH=$ROOT/usr/lib:$ROOT/lib
+	export QT_PLUGIN_PATH=$ROOT/usr/lib/plugins
+	export QML_IMPORT_PATH=$ROOT/usr/lib/qml
+	export XKB_CONFIG_ROOT=$ROOT/usr/share/X11/xkb
+	export HOME=/home/root
+	# Log keys the UI does not know yet, to learn the remote's codes
+	export QT_LOGGING_RULES="nonameos.ui.debug=true"
+	# The remote: shared actions plus the brand's own (Remote.cpp), Linux codes -> Qt keys (.qmap)
+	export NONAMEOS_KEYMAP=$BRAND
+	QMAP=$ROOT/usr/share/nonameos/$BRAND.qmap
+	if [ "$GRAPHICS" != "software" ]; then
+		export QT_QPA_PLATFORM=eglfs
+		if [ "$GRAPHICS" = "broadcom" ]; then
+			export QT_QPA_EGLFS_INTEGRATION=eglfs_broadcom
+		else
+			export QT_QPA_EGLFS_INTEGRATION=eglfs_mali
+		fi
+		export QT_QPA_EGLFS_HIDECURSOR=1
+		# With the Vu+ graphics driver Qt's smooth-scaling ("distance field") font textures get
+		# corrupted after many new letters (grey blocks instead of text, seen after switching to
+		# Arabic; which weight broke changed from run to run). Plain glyph textures stay correct
+		# (tested at the TV 21 Nov: EN/FR/AR switches, keyboard). QML_USE_GLYPHCACHE_WORKAROUND
+		# and QSG_PREFER_FULLSIZE_GLYPHCACHE_TEXTURES did not help. Kept for every graphics chip:
+		# plain glyph textures are the tested way.
+		export QML_DISABLE_DISTANCEFIELD=1
+		# Qt packs small pictures (channel logos) into one shared texture sized from the window:
+		# 2048x2048 at 1920x1080 but 4096x2048 at 2560x1440 (interface sharpness WQHD), and with the
+		# Vu+ driver every logo in a 4096-wide one showed black (Zero 4K, 22 Nov). Keep it 2048.
+		export QSG_ATLAS_WIDTH=2048
+		export QSG_ATLAS_HEIGHT=2048
+		# The backend grabs the remote only AFTER the bridge releases Enigma2's grab: every input
+		# device with remote keys (BoxRemote). Disable Qt's automatic keyboard/mouse/touch handlers
+		# to avoid duplicate readers.
+		export QT_QPA_EGLFS_DISABLE_INPUT=1
+		export NONAMEOS_REMOTE_KEYMAP=$QMAP
+		unset NONAMEOS_REMOTE_DEVICE
+		unset QT_QPA_EVDEV_KEYBOARD_PARAMETERS
+		unset QT_QUICK_BACKEND QT_QPA_FB_NO_LIBINPUT
+		# Real data from the bridge on this box; Enigma2 shows the video, the UI opens no stream
+		export NONAMEOS_CONFIG=/tmp/nonameos-box.json
+		echo '{"box": {"host": "127.0.0.1", "onBox": true}, "bridge": {"enabled": true}, "dev": {"useFakeData": false}}' > $NONAMEOS_CONFIG
+	else
+		export QT_QPA_PLATFORM=linuxfb:fb=/dev/fb0
+		export QT_QUICK_BACKEND=software
+		export QT_QPA_FB_NO_LIBINPUT=1
+		# Qt's own evdev keyboard reads every keyboard-like device (the remote is one) with our table
+		export QT_QPA_EVDEV_KEYBOARD_PARAMETERS=keymap=$QMAP
+		unset QT_QPA_EGLFS_INTEGRATION NONAMEOS_CONFIG
+		unset QT_QPA_EGLFS_DISABLE_INPUT NONAMEOS_REMOTE_DEVICE NONAMEOS_REMOTE_KEYMAP
+		# The screen memory only shows with Enigma2 paused
+		init 4
+		sleep 2
+	fi
+	log "start, drawing: $GRAPHICS"
+	free >> $LOG
+	STARTED=$(date +%s)
+	$ROOT/usr/bin/nonameos >> $LOG 2>&1
+	CODE=$?
+	RAN=$(( $(date +%s) - STARTED ))
+	log "stopped after ${RAN}s, exit $CODE"
+}
+
+echo "NoNameOS UI test from ${ROOT:-/}, $(date)" > $LOG
+MODE=${1:-auto}
+case "$MODE" in
+	broadcom|mali|software) GRAPHICS=$1; log "$1: chosen by hand" ;;
+	boot)
+		choose
+		if [ "$GRAPHICS" = "software" ]; then
+			log "boot: cannot draw with the graphics chip here, Enigma2 stays"
+			exit 3
+		fi
+		;;
+	*) choose ;;
+esac
+remote_brand
+log_hardware
+
+run_ui
+# Exit 43: the UI asks to be started again so a start setting takes effect (interface sharpness).
+# Not a failure; the old UI has let go of the remote, give the bridge a moment to hand it over.
+while [ "$GRAPHICS" != "software" ] && [ $CODE -eq 43 ]; do
+	log "restart asked by the UI (new start setting)"
+	sleep 2
+	run_ui
+done
+# Only a graphics startup failure may use software. Once input was grabbed, a crash
+# must return control to Enigma2, even if it happened in the first ten seconds.
+# SIGKILL/SIGTERM are intentional stops too, not evidence of a broken graphics driver.
+if [ "$MODE" != "boot" ] && [ "$GRAPHICS" != "software" ] && [ $CODE -ne 0 ] && [ $CODE -ne 42 ] \
+	&& [ $CODE -ne 137 ] && [ $CODE -ne 143 ] && [ $RAN -lt $QUICK_FAIL ] \
+	&& ! grep -q 'Remote grabbed exclusively:' "$LOG"; then
+	log "software: $GRAPHICS drawing failed at the start, falling back"
+	GRAPHICS=software
+	run_ui
+fi
+[ "$GRAPHICS" = "software" ] && init 3
+exit "$CODE"

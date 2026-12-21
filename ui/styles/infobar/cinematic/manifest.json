@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "cinematic",
+  "slot": "infobar",
+  "contract": 1,
+  "minUi": 108,
+  "version": "1.0.2",
+  "name": {
+    "en": "Cinematic",
+    "fr": "Cinématique",
+    "ar": "سينمائي"
+  },
+  "description": {
+    "en": "Cinematic lays the information over a soft black fade at the bottom of the picture, with the tuner, picture badges and signal meters.",
+    "fr": "Cinématique pose les informations sur un dégradé noir doux en bas de l’image, avec le tuner, les badges d’image et les mesures du signal.",
+    "ar": "يعرض النمط السينمائي المعلومات فوق تدرّج أسود ناعم أسفل الصورة، مع الموالف وشارات الصورة ومقاييس الإشارة."
+  },
+  "author": "Galiton",
+  "licence": "Same as Galiton",
+  "entry": "CinematicInfobar.qml",
+  "needs": [
+    "video",
+    "tracks"
+  ],
+  "tile": {
+    "background": "#1d3550",
+    "accent": "#5aa7e6"
+  },
+  "banner": {
+    "layout": "fade",
+    "colours": {
+      "background": "#1d3550",
+      "accent": "#5aa7e6",
+      "frame": "#000000",
+      "hotFrom": "#2a4a6e",
+      "hotTo": "#1d3550",
+      "cold": "#16293a",
+      "soft": "#e8b54a",
+      "mark": "#e0523c"
+    },
+    "shows": {
+      "en": ["Channel", "Now and next", "Progress", "Tuner and satellite", "Badges", "Signal meters"],
+      "fr": ["Chaîne", "En cours et à suivre", "Progression", "Tuner et satellite", "Badges", "Mesures du signal"],
+      "ar": ["القناة", "الآن والتالي", "التقدّم", "الموالف والقمر الصناعي", "الشارات", "مقاييس الإشارة"]
+    }
+  }
+}

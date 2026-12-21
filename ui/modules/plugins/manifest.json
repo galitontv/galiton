@@ -1,0 +1,11 @@
+{
+  "id": "plugins",
+  "version": "1.0.0",
+  "name": { "en": "Enigma2 plugins", "fr": "Plugins Enigma2", "ar": "إضافات Enigma2" },
+  "description": { "en": "Opens the box's own plugin browser.", "fr": "Ouvre la liste des plugins du récepteur.", "ar": "يفتح قائمة الإضافات في جهاز الاستقبال." },
+  "type": "handover",
+  "handover": "plugins",
+  "enabledByDefault": true,
+  "pro": false,
+  "permissions": []
+}

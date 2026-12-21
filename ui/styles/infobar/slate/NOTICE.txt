@@ -1,0 +1,4 @@
+Slate Terracotta artwork and layout: drawn for Galiton by dali44G, after the author's own Obsidian FHD skin.
+Copyright (c) 2026 dali44G. GPL-2.0-or-later, like the rest of Galiton (see LICENSE.txt).
+Changes from the skin: background artwork redrawn without baked labels or diagnostics; live Qt text, RTL and existing Galiton data.
+Until package 1.0.0 (11 Dec 2026) the artwork was CC BY-NC-SA 4.0; the author relicensed it under the GPL.

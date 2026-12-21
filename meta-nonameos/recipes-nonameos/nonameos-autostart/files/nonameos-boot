@@ -1,0 +1,137 @@
+#!/bin/sh
+# NoNameOS UI at power on (package nonameos-autostart, image only; docs/DECISIONS.md "Image step").
+# Started in the background by /etc/init.d/nonameos-ui. Waits for Enigma2 and our bridge, then starts
+# the UI with the graphics chip only (nonameos-try boot). Restart rules:
+#   exit 0, 137, 143  the UI was stopped on purpose (Exit to Enigma2, nonameos-try stop): stays stopped
+#   exit 3            this box cannot draw the UI with its graphics chip: Enigma2 stays
+#   exit 42           the UI gave control back to Enigma2 (bridge gone, e.g. Enigma2's GUI restarted,
+#                     or the remote could not be taken): wait for the bridge, start again; NOT counted
+#                     when the UI had run RAN_OK seconds or more (the viewer restarted Enigma2 from
+#                     OpenWebif or an Enigma2 screen: no false "could not start" message)
+#   exit 44           the UI asked Enigma2 to restart for a software update: wait for the bridge,
+#                     start again, NOT counted as a restart (an interface-only update uses exit 43,
+#                     which nonameos-try handles itself, so it never arrives here)
+#   anything else     a crash: start again
+# More than MAX_RESTARTS restarts within WINDOW seconds: give up, plain Enigma2 stays usable.
+# Off switch: the file /etc/enigma2/nonameos/no-autostart. Log: /tmp/nonameos-boot.log (RAM).
+# When it gives up (exit 3 or too many restarts) it leaves a note in RAM, /tmp/nonameos-start-failed,
+# holding "nogpu" or "crashed": the bridge then tells the viewer in Enigma2's own screen and offers the
+# log (bridge startfail.py). Gone at the next power on; deleted when a start is tried again.
+# The NONAMEOS_BOOT_* variables exist only for the tests on the build server.
+LOG=${NONAMEOS_BOOT_LOG:-/tmp/nonameos-boot.log}
+OFF=${NONAMEOS_BOOT_OFF:-/etc/enigma2/nonameos/no-autostart}
+PIDFILE=${NONAMEOS_BOOT_PIDFILE:-/var/run/nonameos-boot.pid}
+TRY=${NONAMEOS_BOOT_TRY:-/usr/bin/nonameos-try}
+PORT_HEX=${NONAMEOS_BOOT_PORT_HEX:-223D}   # the bridge's port 8765
+WAIT=${NONAMEOS_BOOT_WAIT:-180}            # seconds to wait for Enigma2 and the bridge
+SETTLE=${NONAMEOS_BOOT_SETTLE:-5}          # seconds after the bridge listens, before the UI starts
+MAX_RESTARTS=${NONAMEOS_BOOT_MAX_RESTARTS:-3}
+WINDOW=${NONAMEOS_BOOT_WINDOW:-600}
+FAILED=${NONAMEOS_BOOT_FAILED:-/tmp/nonameos-start-failed}
+RAN_OK=${NONAMEOS_BOOT_RAN_OK:-60}         # exit 42 after this many seconds of running is not counted
+
+log() {
+	echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"
+}
+
+enigma2_up() {
+	[ -n "$NONAMEOS_BOOT_NO_ENIGMA2_CHECK" ] || pidof enigma2 > /dev/null
+}
+
+# The bridge listens on 127.0.0.1:8765 (state 0A = listening in /proc/net/tcp)
+bridge_up() {
+	awk -v port=":$PORT_HEX" 'substr($2, length($2) - 4) == port && $4 == "0A" { found = 1 } END { exit !found }' /proc/net/tcp 2> /dev/null
+}
+
+# 0 once Enigma2 runs and the bridge listens; 1 after WAIT seconds or when switched off
+wait_ready() {
+	i=0
+	while [ $i -lt "$WAIT" ]; do
+		[ -e "$OFF" ] && return 1
+		enigma2_up && bridge_up && return 0
+		sleep 1
+		i=$((i + 1))
+	done
+	return 1
+}
+
+# Seconds since power on (not the clock: it jumps from 1970 when the box gets the time from the internet)
+seconds_on() {
+	read -r up _ < /proc/uptime
+	echo "${up%%.*}"
+}
+
+# The note for the bridge: why the UI will not come (nogpu or crashed)
+failed() {
+	echo "$1" > "$FAILED"
+}
+
+echo $$ > "$PIDFILE"
+rm -f "$FAILED"
+log "NoNameOS start at boot"
+RESTARTS=""   # times (seconds) of recent restarts
+FIRST=1
+while :; do
+	if [ -e "$OFF" ]; then
+		log "switched off ($OFF): Enigma2 stays"
+		break
+	fi
+	if ! wait_ready; then
+		[ -e "$OFF" ] && continue
+		log "Enigma2 or the bridge not ready after ${WAIT}s: UI not started, Enigma2 stays"
+		break
+	fi
+	sleep "$SETTLE"
+	if [ -n "$UPDATE" ]; then
+		log "starting the UI again after the software update (not counted)"
+	elif [ -n "$CAME_BACK" ]; then
+		log "starting the UI again after Enigma2 came back (not counted)"
+	elif [ -z "$FIRST" ]; then
+		NOW=$(seconds_on)
+		KEPT=""
+		COUNT=0
+		for t in $RESTARTS; do
+			if [ $((NOW - t)) -lt "$WINDOW" ]; then
+				KEPT="$KEPT $t"
+				COUNT=$((COUNT + 1))
+			fi
+		done
+		if [ $COUNT -ge "$MAX_RESTARTS" ]; then
+			log "$COUNT restarts within ${WINDOW}s: giving up, Enigma2 stays"
+			failed crashed
+			break
+		fi
+		RESTARTS="$KEPT $NOW"
+		log "starting the UI again (restart $((COUNT + 1)) of $MAX_RESTARTS allowed in ${WINDOW}s)"
+	else
+		log "starting the UI"
+	fi
+	FIRST=""
+	UPDATE=""
+	CAME_BACK=""
+	STARTED=$(seconds_on)
+	"$TRY" boot
+	CODE=$?
+	RAN=$(( $(seconds_on) - STARTED ))
+	log "UI ended, exit $CODE, after ${RAN}s"
+	case $CODE in
+		44)
+			UPDATE=1
+			log "Enigma2 restarts for a software update: waiting for the bridge" ;;
+		0|137|143)
+			log "stopped on purpose: not started again"
+			break ;;
+		3)
+			log "this box cannot draw the UI with its graphics chip: Enigma2 stays"
+			failed nogpu
+			break ;;
+		42)
+			[ "$RAN" -ge "$RAN_OK" ] && CAME_BACK=1
+			log "the UI gave control back to Enigma2: waiting for the bridge" ;;
+		*)
+			log "the UI stopped unexpectedly" ;;
+	esac
+	sleep 2
+done
+rm -f "$PIDFILE"
+exit 0

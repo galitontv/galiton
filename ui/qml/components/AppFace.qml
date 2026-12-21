@@ -1,0 +1,281 @@
+import QtQuick
+import NoNameOS
+
+// The picture of an app tile (Apps screen, its Options sidebar, Home's Apps row; DECISIONS "Apps screens
+// redesign"): our app's line icon on its colour, the plugin's own icon (from the user's box, decoded once at
+// at most 176 x 88, the size AppIconImages already made), the plugin's name on a colour picked from the name when
+// it has no usable icon, or an icon for modules and skins. Nothing here animates.
+// Plugin cards (owner, 29 Nov: hide the stock logos' look): tinted glass in the logo's own colour (tint, from
+// AppIconImages), the logo a little smaller, then still light layers on top (gloss on the upper half, a soft
+// diagonal streak, a darker lower edge). No blur, no shader: a few gradient rectangles drawn once.
+// item: { kind: "app" | "plugin" | "module" | "skin" | "infobar", title, icon, tone ("teal" or accent), image, tint }
+// colorIndex: the name colour's index into Tokens.logoColors (the caller's AppsModel picks it)
+Rectangle {
+    id: face
+    property var item: ({})
+    property int iconSize: 56
+    property int colorIndex: 0
+    // Home-only finish; the Apps grid, details and Options keep their approved styling.
+    property bool homeFinish: false
+    // Home's "Flat launcher" app tiles (DECISIONS "Home channel tiles with the picon on the left", decision 5):
+    // the plate's look ("" = the skin's Home look) and a plugin logo a little larger than usual
+    property string plateLook: ""
+    property bool largeLogo: false
+    // Home (owner, 13 Dec): the Broadcast infobar's liquid glass card (FocusShine.GlassCard) instead of the backlit plate
+    property bool glassCard: false
+    // The box the plugin logo is sized in (0 x 0 = this tile). The Apps grid's narrower plugin tiles pass
+    // Home's tile size, so the logo is exactly as big as on Home's Apps row (owner, 8 Dec)
+    property size logoArea: Qt.size(0, 0)
+    readonly property real areaWidth: logoArea.width > 0 ? logoArea.width : width
+    readonly property real areaHeight: logoArea.height > 0 ? logoArea.height : height
+
+    // Our apps (IPTV, Box health) have their own artwork (AppArt), which draws its own background
+    readonly property bool artwork: item.kind === "app" && (item.icon === "iptv" || item.icon === "health")
+    // A plugin card: glass background and the light layers (with or without its own logo)
+    readonly property bool glass: item.kind === "plugin"
+    // An infobar style: drawn like an app tile in its own colours (manifest "tile"), else a colour from its name
+    readonly property bool infobar: item.kind === "infobar"
+    readonly property bool slateTile: infobar && item.key === "slate"
+    // The store's tile picture (catalog, made on our PC): it replaces the drawn tile; the badge stays on top
+    readonly property bool infobarPicture: infobar && !!item.image && tilePicture.status === Image.Ready
+    readonly property color infobarAccent: infobar && item.tile && item.tile.accent ? item.tile.accent : Tokens.accentHi
+    readonly property color plain: infobar ? (item.tile && item.tile.background ? item.tile.background
+                                                                                 : Tokens.logoColors[colorIndex % Tokens.logoColors.length])
+                                 : item.kind === "plugin" && !pic.visible ? Tokens.logoColors[colorIndex % Tokens.logoColors.length]
+                                 : item.tint ? item.tint : Tokens.surface2
+    // Home (style D "Backlit"): the colour the plate is lit with. A plugin's logo tint is a deep shade
+    // (AppIconImages::tintOf), so it is lifted to the brightness of the name colours.
+    readonly property color litColour: artwork ? (item.icon === "health" ? Qt.darker(Tokens.ok, 1.8) : Qt.darker(Tokens.accent, 1.25))
+                                     : item.kind === "plugin" && pic.visible && item.tint ? Qt.lighter(item.tint, 1.6)
+                                     : item.kind === "plugin" ? plain : Tokens.accent
+    // Backlit tiles (Midnight, owner 13 Dec): an app's light as strong as the channels' (their name colours'
+    // average lightness), only its hue its own,
+    // and as muted (their average saturation too; owner: app tiles looked brighter)
+    function channelAverage(part) {
+        const list = Tokens.logoColors
+        let sum = 0
+        for (let i = 0; i < list.length; ++i)
+            sum += Qt.color(list[i])[part]
+        return list.length ? sum / list.length : 0.3
+    }
+    readonly property real channelLightness: channelAverage("hslLightness")
+    readonly property real channelSaturation: channelAverage("hslSaturation")
+    readonly property bool backlitLook: plateLook === "" && Tokens.homeTileLook === "backlit"
+    readonly property color backlight: backlitLook ? Qt.hsla(litColour.hslHue, Math.min(litColour.hslSaturation, channelSaturation),
+                                                             channelLightness, 1) : litColour
+
+    radius: Tokens.radiusL
+    color: artwork || homeFinish ? "transparent"
+         : item.kind === "app" ? Tokens.accent
+         : plain
+    // Glass: lighter at the top, deeper at the bottom (a plain colour for modules and skins)
+    gradient: (glass || infobar) && !homeFinish ? glassGradient : null
+    Gradient {
+        id: glassGradient
+        GradientStop { position: 0; color: Qt.lighter(face.plain, 1.35) }
+        GradientStop { position: 1; color: Qt.darker(face.plain, 1.35) }
+    }
+    border.width: item.kind === "app" || homeFinish ? 0 : 1
+    border.color: Tokens.line
+    clip: true
+
+    Loader {
+        anchors.fill: parent
+        active: face.homeFinish && !face.glassCard
+        sourceComponent: BacklitPlate {
+            lit: !face.backlitLook   // Midnight: app tiles without the light from below (owner, 13 Dec)
+            tint: face.backlight
+            radius: face.radius
+            look: face.plateLook !== "" ? face.plateLook : Tokens.homeTileLook
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: face.homeFinish && face.glassCard
+        sourceComponent: FocusShine.GlassCard { radius: face.radius }
+    }
+
+    Image {
+        id: pic
+        anchors.centerIn: parent
+        // a little smaller than the tile allows: the glass around it carries the card
+        // largeLogo: a bigger share of the tile, but never blown up past 1.3x the decoded logo (it would blur)
+        width: face.largeLogo ? Math.min(sourceSize.width * 1.3, face.areaWidth * 0.66) : Math.min(sourceSize.width, face.areaWidth * 0.64)
+        height: face.largeLogo ? Math.min(sourceSize.height * 1.3, face.areaHeight * 0.5) : Math.min(sourceSize.height, face.areaHeight * 0.5)
+        visible: face.item.kind === "plugin" && !!face.item.image && status !== Image.Error
+        source: face.item.kind === "plugin" ? (face.item.image || "") : ""
+        sourceSize: Qt.size(176, 88)   // AppIconImages::kBoxWidth/kBoxHeight: never scaled here
+        fillMode: Image.PreserveAspectFit
+        // Already decoded in the box's memory (AppIconImages): shown with the tile, not a moment later
+        // (owner, 14 Dec: tiles did not appear at once on the Zero 4K)
+        asynchronous: false
+        cache: true
+    }
+    // ---- Infobar style (owner, 3 Dec): its colours, its name like an app's, an "Infobar" badge ----
+    Image {
+        id: tilePicture
+        anchors.fill: parent
+        anchors.margins: 1
+        visible: face.infobarPicture
+        source: face.infobar ? (face.item.image || "") : ""
+        sourceSize: Qt.size(480, 300)
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+    }
+    // the accent glows up from the bottom, with a thin line of it along the lower edge
+    Rectangle {
+        visible: face.infobar && !face.infobarPicture
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: parent.height * 0.6
+        radius: face.radius
+        gradient: Gradient {
+            GradientStop { position: 0; color: "transparent" }
+            GradientStop { position: 1; color: Tokens.withAlpha(face.infobarAccent, 0.42) }
+        }
+    }
+    Rectangle {
+        visible: face.infobar && !face.infobarPicture
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: face.radius
+        anchors.rightMargin: face.radius
+        height: Math.max(3, Math.round(face.height / 40))
+        color: face.infobarAccent
+    }
+    Text {
+        visible: face.infobar && !face.infobarPicture
+        anchors.fill: parent
+        anchors.margins: Tokens.spaceS
+        anchors.topMargin: face.width >= 160 ? Tokens.spaceL + Tokens.spaceS : Tokens.spaceS   // below the badge
+        text: face.item.title || ""
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.Wrap
+        maximumLineCount: 2
+        elide: Text.ElideRight
+        color: Tokens.textPrimary
+        font.family: Tokens.fontFamily
+        font.pixelSize: face.iconSize > 40 ? Tokens.textSubtitle : Tokens.textSmall
+        font.weight: Tokens.weightSemibold
+    }
+    Loader {
+        anchors.fill: parent
+        active: face.slateTile && !face.infobarPicture
+        sourceComponent: SlateTileArt {
+            base: face.plain
+            accent: face.infobarAccent
+            title: face.item.title || ""
+        }
+    }
+    Rectangle {
+        visible: face.infobar && face.width >= 160
+        // The store picture is a fixed logo composition, including its clear badge space.
+        LayoutMirroring.enabled: !face.slateTile && Language.rtl
+        anchors.left: parent.left
+        anchors.leftMargin: face.slateTile ? face.width - width - Tokens.spaceS : Tokens.spaceS
+        anchors.top: parent.top
+        anchors.topMargin: face.slateTile ? face.height / 3 : Tokens.spaceS
+        width: badge.implicitWidth + 2 * (face.slateTile ? Tokens.spaceXS : Tokens.spaceS)
+        height: badge.implicitHeight + 6
+        radius: height / 2
+        color: Qt.rgba(0, 0, 0, 0.35)
+        Text {
+            id: badge
+            anchors.centerIn: parent
+            text: qsTr("Infobar")
+            color: Tokens.textPrimary
+            font.family: Tokens.fontFamily
+            font.pixelSize: Tokens.textSmall
+            font.weight: Tokens.weightMedium
+        }
+    }
+    // No usable icon: the name, as the box gives it (not translated)
+    Text {
+        visible: face.item.kind === "plugin" && !pic.visible
+        anchors.fill: parent
+        anchors.margins: Tokens.spaceS
+        text: face.item.title || ""
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.Wrap
+        maximumLineCount: 2
+        elide: Text.ElideRight
+        color: Tokens.textPrimary
+        font.family: Tokens.fontFamily
+        font.pixelSize: face.iconSize > 40 ? Tokens.textLabel : Tokens.textSmall
+        font.weight: Tokens.weightSemibold
+    }
+    // ---- Light layers over a plugin card (still pictures) ----
+    // a soft diagonal streak, away from the rounded corners
+    Rectangle {
+        visible: face.glass && !face.homeFinish
+        x: face.width * 0.18
+        y: -face.height * 0.25
+        width: face.width * 0.22
+        height: face.height * 1.5
+        rotation: 24
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: "transparent" }
+            GradientStop { position: 0.5; color: Tokens.withAlpha(Tokens.sheen, 0.09) }
+            GradientStop { position: 1; color: "transparent" }
+        }
+    }
+    // gloss on the upper half, and a deeper lower edge
+    Rectangle {
+        visible: face.glass && !face.homeFinish
+        anchors.fill: parent
+        radius: face.radius
+        gradient: Gradient {
+            GradientStop { position: 0; color: Tokens.withAlpha(Tokens.sheen, 0.22) }
+            GradientStop { position: 0.46; color: Tokens.withAlpha(Tokens.sheen, 0.04) }
+            GradientStop { position: 0.5; color: "transparent" }
+            GradientStop { position: 0.82; color: "transparent" }
+            GradientStop { position: 1; color: Qt.rgba(0, 0, 0, 0.22) }
+        }
+    }
+    Loader {
+        anchors.fill: parent
+        active: face.artwork
+        sourceComponent: AppArt {
+            kind: face.item.icon
+            radius: face.radius
+            bare: face.homeFinish   // Home: only the symbol, on the backlit plate
+        }
+    }
+    Loader {
+        anchors.centerIn: parent
+        active: (face.item.kind === "app" && !face.artwork) || face.item.kind === "skin" || face.item.kind === "retry"
+        sourceComponent: AppIcon {
+            width: face.iconSize
+            height: face.iconSize
+            kind: face.item.kind === "skin" ? "skin" : face.item.kind === "retry" ? "retry" : (face.item.icon || "iptv")
+            tone: face.item.kind === "app" ? Tokens.textPrimary : Tokens.accentHi
+        }
+    }
+    // A thin light line along the top edge: the tile reads as a raised plate (static, no effect)
+    Rectangle {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: face.radius
+        anchors.rightMargin: face.radius
+        height: 1
+        visible: !face.artwork && !face.homeFinish   // the artwork and the backlit plate have their own edge
+        color: Tokens.withAlpha(Tokens.sheen, face.item.kind === "app" ? 0.22 : 0.10)
+    }
+    Loader {
+        anchors.centerIn: parent
+        active: face.item.kind === "module"
+        sourceComponent: SettingsIcon {
+            width: face.iconSize
+            height: face.iconSize
+            kind: "external"
+            tone: Tokens.accentHi
+        }
+    }
+}

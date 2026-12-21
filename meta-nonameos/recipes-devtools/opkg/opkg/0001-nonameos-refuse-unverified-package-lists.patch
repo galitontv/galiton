@@ -1,0 +1,96 @@
+From: NoNameOS <noreply@invalid>
+Subject: [PATCH] Refuse package lists that failed their signature check
+
+With check_signature on, opkg 0.6.3 had two ways to use a package list whose
+signature was never checked:
+
+1. pkg_src_update() returned on a missing signature (or a failed download)
+   but left the downloaded list in lists_dir.
+2. "opkg install --force-reinstall <name>" downloads the package and then
+   installs the file like a local one (no source), so opkg_install_pkg() no
+   longer runs pkg_src_verify() for its list.
+
+Now an update removes a list that failed (download or signature), and a forced
+reinstall checks the list first, as a normal install does. The package's own
+signature (check_pkg_signature) was always checked and still is.
+
+SECURITY-CRITICAL (update path): needs human review. docs/SECURITY.md "Signed feed".
+
+Upstream-Status: Pending
+
+--- a/libopkg/pkg_src.c
++++ b/libopkg/pkg_src.c
+@@ -199,18 +199,44 @@
+     return err;
+ }
+ 
++/* NoNameOS: remove a package list (and any old signature for it) that has not
++ * passed its signature check, so that no later command can use it. A wrong
++ * signature is already handled by pkg_src_verify(). */
++static void pkg_src_remove_unverified(pkg_src_t * src)
++{
++    static const char *const ext[] = { "", ".gz", ".sig", ".asc" };
++    unsigned int i;
++    char *path;
++
++    for (i = 0; i < sizeof(ext) / sizeof(ext[0]); i++) {
++        sprintf_alloc(&path, "%s/%s%s", opkg_config->lists_dir, src->name, ext[i]);
++        unlink(path);
++        free(path);
++    }
++    opkg_msg(ERROR, "Removed the package list for %s: its signature could not be checked.\n",
++             src->name);
++}
++
+ int pkg_src_update(pkg_src_t * src)
+ {
+     int err;
++    int must_verify = opkg_config->check_signature && !(src->options->signature_verified);
+ 
+     err = pkg_src_download(src);
+-    if (err)
++    if (err) {
++        /* NoNameOS: a list that failed half-way is never checked, so never kept. */
++        if (must_verify)
++            pkg_src_remove_unverified(src);
+         return err;
++    }
+ 
+-    if (opkg_config->check_signature && !(src->options->signature_verified)) {
++    if (must_verify) {
+         err = pkg_src_download_signature(src);
+-        if (err)
++        if (err) {
++            /* NoNameOS: no signature = no list (upstream kept the unchecked list). */
++            pkg_src_remove_unverified(src);
+             return err;
++        }
+ 
+         /* pkg_src_verify deletes the downloaded files if they were
+          * incorrect, so we don't have to do that here. */
+--- a/libopkg/opkg_download.c
++++ b/libopkg/opkg_download.c
+@@ -32,6 +32,7 @@
+ #include "opkg_verify.h"
+ #include "opkg_utils.h"
+ #include "pkg_depends.h"
++#include "pkg_src.h"
+ 
+ #include "md5.h"
+ #include "sprintf_alloc.h"
+@@ -534,6 +535,15 @@
+                     r = -1;
+                     continue;
+                 }
++                /* NoNameOS: the downloaded file is then installed like a local
++                 * file (no source), so opkg_install_pkg() can no longer check the
++                 * package list. Check it here, as a normal install does. */
++                if (opkg_config->check_signature && pkg->src
++                        && !(pkg->src->options->signature_verified)) {
++                    r = pkg_src_verify(pkg->src);
++                    if (r)
++                        continue;
++                }
+                 r = opkg_download_pkg(pkg);
+                 if (r)
+                     continue;

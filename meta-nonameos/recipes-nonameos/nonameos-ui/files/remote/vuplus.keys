@@ -1,0 +1,3 @@
+# Vu+ remotes: changes to the shared table in make-qmap.py (docs/DECISIONS.md "More box models").
+# The EPG button sends KEY_INFO; there is no separate i button.
+KEY_INFO Key_Guide

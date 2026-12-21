@@ -1,0 +1,123 @@
+{
+  "_readme": "Default theme (format 1, ui/skins/README.md), values from Design v2. Every value a theme can set is listed here; other themes list only what differs. Colors are #RRGGBB or #AARRGGBB (alpha first). Sizes are pixels on the 1920x1080 canvas. sheen and track are see-through colours (each screen picks the opacity): sheen = shine on tiles and artwork, track = empty tracks, off switches and choices not picked. radius.button: corners of buttons, tabs and chips (999 = round ends).",
+  "format": 1,
+  "id": "default",
+  "name": "Default",
+  "author": "Galiton",
+  "version": "1.0.0",
+  "licence": "Part of Galiton (same licence)",
+  "values": {
+    "colors": {
+      "background": "#07121a",
+      "surface": "#d6091620",
+      "surfaceSolid": "#0f1f2b",
+      "surface2": "#16293a",
+      "line": "#1affffff",
+      "textPrimary": "#f3f6f8",
+      "textSecondary": "#a3b3bf",
+      "accent": "#2f7fd6",
+      "accentHi": "#7db8f3",
+      "live": "#f2b13d",
+      "rec": "#ef5a5a",
+      "alert": "#d93a3a",
+      "alertText": "#ffffff",
+      "ok": "#43c98f",
+      "warn": "#f2b13d",
+      "focusRing": "#f3f6f8",
+      "focusGlow": "#4d7db8f3",
+      "sheen": "#ffffff",
+      "track": "#ffffff",
+      "standby": "#000000",
+      "logoPlate": "#e8eef3",
+      "logoDarkSquare": "#4d000000",
+      "logoCardTop": "#7a828f",
+      "logoCardMiddle": "#5d6470",
+      "logoCardBottom": "#434955",
+      "logoTerraTop": "#92362c",
+      "logoTerraMiddle": "#5c282a",
+      "logoTerraBottom": "#242b36",
+      "logoColors": [
+        "#1d4f7a",
+        "#2a6a5e",
+        "#6a3d6e",
+        "#7a4a26",
+        "#3d4f8a",
+        "#5e2f3f",
+        "#2f5f7f",
+        "#4f5f2a"
+      ]
+    },
+    "keys": {
+      "_readme": "The dots next to the remote's colour-key hints. Keep them close to the real key colours (red, green, yellow, blue) so viewers find the key.",
+      "red": "#ef5a5a",
+      "green": "#43c98f",
+      "yellow": "#f2b13d",
+      "blue": "#2f7fd6"
+    },
+    "font": {
+      "family": "Readex Pro",
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "text": {
+      "small": 22,
+      "body": 24,
+      "label": 28,
+      "subtitle": 32,
+      "logo": 34,
+      "title": 48,
+      "heading": 56,
+      "display": 76
+    },
+    "space": {
+      "xs": 8,
+      "s": 16,
+      "m": 24,
+      "l": 32,
+      "xl": 56
+    },
+    "radius": {
+      "s": 12,
+      "m": 16,
+      "l": 24,
+      "pill": 999,
+      "button": 999
+    },
+    "focus": {
+      "scale": 1.07,
+      "lift": 6,
+      "ringWidth": 5,
+      "glow": 90
+    },
+    "shade": {
+      "_readme": "liveDim: how dark the layer over live TV is on screens with the dimmed background (the Apps page), 0 to 1. strength: multiplies every shade over live TV (1 = as designed, more for light themes).",
+      "liveDim": 0.88,
+      "strength": 1.0
+    },
+    "motion": {
+      "fast": 150
+    },
+    "profile": {
+      "_readme": "Profile icon colours (one per drawn icon). The symbol on top is drawn in the background colour, so each colour must stay light enough to read it.",
+      "star": "#7db8f3",
+      "moon": "#b49cf0",
+      "sun": "#f2b13d",
+      "leaf": "#43c98f",
+      "waves": "#4fd1c5",
+      "mountain": "#d9c39a",
+      "music": "#f08a6c",
+      "heart": "#f29bb8"
+    },
+    "cards": {
+      "_readme": "Home's tiles. homeLook: \"colour\" (the whole tile in its colour) or \"backlit\" (a dark plate lit from below). homeColourLift: how much lighter than the channel colour; homeBacklight: light strength; homeBacklightLift: light colour lift; homeEdge: edge highlight.",
+      "homeLook": "colour",
+      "homeColourLift": 1.15,
+      "homeBacklight": 1.0,
+      "homeBacklightLift": 1.7,
+      "homeEdge": 0.09
+    }
+  }
+}

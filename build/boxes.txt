@@ -1,0 +1,20 @@
+# Boxes we build for. One OpenPLi machine name per line, then optional fields, then "#" and a note.
+# Read by build.sh (the machine name) and build/tools/boxes.py (the fields). Per box only this line
+# and, when needed, settings in meta-nonameos (docs/DECISIONS.md "More box models").
+#   arch=<folder>    the box's processor package folder in the feed (bitbake TUNE_PKGARCH)
+#   gpu=<family>     graphics family: broadcom or mali (meta-nonameos/conf/layer.conf NONAMEOS_GPU)
+#   feed=test        a box with its own feed folder <machine>/ (build/tools/r2_upload.py --box): the public feed with
+#                    --release, else the test bucket. "test" is only the old name; it does not choose the bucket
+#   forbid=<a>,<b>   packages its image must not have (build/tools/check_image.py)
+vusolo2     # Vu+ Solo2 (MIPS): build test machine only
+vuzero4k    arch=armv7ahf-neon gpu=broadcom feed=test forbid=enigma2-plugin-systemplugins-bluetoothsetup,enigma2-plugin-extensions-btdevicesmanager,enigma2-plugin-systemplugins-manualfancontrol  # Vu+ Zero 4K (ARM, BCM72604): first ARM target
+gbtrio4k    arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test  # GigaBlue UHD Trio 4K (ARM, HiSilicon Hi3798MV200, Mali GPU): test image, built blind
+sf8008      arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Octagon SF8008 (HiSilicon Hi3798MV200, the Trio's Mali file): blind beta zip, never tested (owner 15 Dec)
+sf8008m     arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Octagon SF8008 Mini (Hi3798MV200): blind beta zip, never tested (owner 15 Dec)
+ustym4kpro  arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Uclan Ustym 4K Pro (Hi3798MV200): blind beta zip, never tested (owner 15 Dec)
+vuuno4kse   arch=armv7ahf-neon gpu=broadcom feed=test forbid=enigma2-plugin-systemplugins-bluetoothsetup,enigma2-plugin-extensions-btdevicesmanager,enigma2-plugin-systemplugins-manualfancontrol  # Vu+ Uno 4K SE (BCM7252S, the Zero 4K's driver and kernel): blind beta zip, never tested (owner 15 Dec)
+h9se        arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Zgemma H9SE (Hi3798MV200, Zgemma's own Mali file): trial image for one volunteer, never tested, own feed folder (owner 20 Dec)
+vusolo4k    arch=armv7ahf-neon gpu=broadcom feed=test forbid=enigma2-plugin-systemplugins-bluetoothsetup,enigma2-plugin-extensions-btdevicesmanager,enigma2-plugin-systemplugins-manualfancontrol  # Vu+ Solo 4K (BCM7376, kernel 3.14.28): trial image for one volunteer, never tested, own feed folder (owner 20 Dec)
+vuduo4kse   arch=armv7ahf-neon gpu=broadcom feed=test forbid=enigma2-plugin-systemplugins-bluetoothsetup,enigma2-plugin-extensions-btdevicesmanager,enigma2-plugin-systemplugins-manualfancontrol  # Vu+ Duo 4K SE (BCM7444, kernel 4.1.45): trial image for one volunteer, never tested, own feed folder (owner 20 Dec)
+multiboxse  arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Novaler (Maxytec) Multibox 4K SE (Hi3798MV200, Maxytec's own Mali file): trial image, never tested, own feed folder (owner 20 Dec)
+multiboxpro arch=cortexa15hf-neon-vfpv4 gpu=mali feed=test forbid=enigma2-plugin-extensions-btdevicesmanager  # Novaler (Maxytec) Multibox 4K Pro (Hi3798MV200, 2 GB): trial image, never tested, own feed folder (owner 20 Dec)

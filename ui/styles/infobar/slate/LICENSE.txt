@@ -1,0 +1,11 @@
+Slate infobar style for Galiton
+Copyright (c) 2026 dali44G
+
+The Slate style (its QML files, artwork and preview) is part of Galiton and is free software under
+the GNU General Public License, version 2 or (at your option) any later version, like the rest of
+Galiton. See the LICENSE file at the top of the Galiton source, or
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+The artwork was drawn for Galiton by its author, after the author's own Obsidian FHD skin. It holds
+no part of another skin, and no font files: its text is drawn by Galiton with the Readex Pro font
+(SIL Open Font License 1.1).

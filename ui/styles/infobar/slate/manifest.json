@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "slate",
+  "slot": "infobar",
+  "contract": 1,
+  "minUi": 102,
+  "version": "1.0.3",
+  "name": {
+    "en": "Slate",
+    "fr": "Slate",
+    "ar": "سلايت"
+  },
+  "description": {
+    "en": "Slate recreates the native Terracotta infobar with four cards and a reception strip.",
+    "fr": "Slate reprend l’infobarre native Terracotta avec quatre cartes et une bande de réception.",
+    "ar": "يعيد سلايت تصميم شريط معلومات Terracotta الأصلي بأربع بطاقات وشريط للاستقبال."
+  },
+  "author": "Galiton",
+  "licence": "Same as Galiton",
+  "credit": {
+    "en": "Slate Terracotta artwork and layout drawn for Galiton by dali44G, after the Obsidian FHD skin. Same licence as Galiton: GPL-2.0 or later.",
+    "fr": "Illustrations et disposition Slate Terracotta dessinées pour Galiton par dali44G, d’après le skin Obsidian FHD. Même licence que Galiton : GPL-2.0 ou ultérieure.",
+    "ar": "رسومات وتخطيط Slate Terracotta رسمها dali44G لـ Galiton، مستوحاة من سمة Obsidian FHD. بنفس ترخيص Galiton: GPL-2.0 أو أحدث."
+  },
+  "entry": "SlateInfobar.qml",
+  "top": "SlateTopStrip.qml",
+  "frame": {
+    "x": 60,
+    "bottom": 60
+  },
+  "needs": [
+    "video",
+    "tracks"
+  ],
+  "preview": "preview.png",
+  "tile": {
+    "background": "#18232d",
+    "accent": "#e0523c"
+  },
+  "banner": {
+    "layout": "cards",
+    "colours": {
+      "background": "#18232d",
+      "accent": "#e0523c",
+      "frame": "#0e141a",
+      "hotFrom": "#7c2f2b",
+      "hotTo": "#2a2e37",
+      "cold": "#1a2530",
+      "soft": "#f2b49c",
+      "mark": "#e0523c"
+    },
+    "shows": {
+      "en": ["Channel and picon", "Now and next", "Programme progress", "Clock and date", "Picture badges", "Reception"],
+      "fr": ["Chaîne et picon", "En cours et à suivre", "Progression du programme", "Heure et date", "Badges d’image", "Réception"],
+      "ar": ["القناة والشعار", "الآن والتالي", "تقدّم البرنامج", "الساعة والتاريخ", "شارات الصورة", "الاستقبال"]
+    }
+  }
+}

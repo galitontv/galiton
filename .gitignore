@@ -1,0 +1,53 @@
+# Secrets and personal settings: never commit
+config.local.json
+*.local.json
+.env
+*.key
+*.pem
+secrets/
+
+# Qt / C++ build output
+build-*/
+ui/build/
+*.user
+*.user.*
+*.autosave
+*.o
+*.obj
+*.exe
+*.dll
+*.pdb
+CMakeLists.txt.user*
+
+# Python
+__pycache__/
+*.pyc
+
+# OpenEmbedded build output (huge)
+oe-build/
+sstate-cache/
+downloads/
+
+# Logs and reports
+*.log
+nonameos-report-*.zip
+
+# Editors and OS
+.vscode/settings.json
+.DS_Store
+Thumbs.db
+desktop.ini
+# Written only by build/ui-bundle.sh on the build server, never committed
+meta-nonameos/conf/nonameos-bundle-ui.inc
+
+# SSH host keys saved by the tools on first connect (per machine, never commit)
+known_hosts.local*
+box_identity.local
+
+# Written by build/build.sh for one TEST_IMAGE=1 build only
+meta-nonameos/conf/nonameos-test-image.inc
+
+# Store pictures and catalog (build/tools/store_art.py, store_catalog.py)
+build/store-art/
+build/store/
+.wrangler/

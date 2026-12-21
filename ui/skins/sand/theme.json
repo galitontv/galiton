@@ -1,0 +1,22 @@
+{
+  "_readme": "Sand: a warm colour variant. Only the colours that differ from the Default theme are listed; everything else (fonts, sizes, spacing, focus, motion and the other colours) comes from skins/default/theme.json (format 1, ui/skins/README.md). Colours are #RRGGBB or #AARRGGBB (alpha first).",
+  "format": 1,
+  "id": "sand",
+  "name": "Sand",
+  "author": "Galiton",
+  "version": "1.0.0",
+  "licence": "Part of Galiton (same licence)",
+  "values": {
+    "colors": {
+      "background": "#120e0a",
+      "surface": "#d6181410",
+      "surfaceSolid": "#1f1913",
+      "surface2": "#2b2118",
+      "textPrimary": "#f6f1ea",
+      "textSecondary": "#bcae9c",
+      "accent": "#c9964f",
+      "accentHi": "#e8cfa4",
+      "focusGlow": "#4de8cfa4"
+    }
+  }
+}

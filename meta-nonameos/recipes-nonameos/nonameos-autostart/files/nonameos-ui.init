@@ -1,0 +1,40 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          nonameos-ui
+# Required-Start:    $local_fs
+# Default-Start:     3
+# Default-Stop:      0 6
+# Short-Description: NoNameOS TV interface at power on
+### END INIT INFO
+# Package nonameos-autostart (image only). Enigma2 itself is started by /etc/inittab after the
+# runlevel-3 scripts, so nonameos-boot waits for it and for our bridge in the background.
+# Off switch: touch /etc/enigma2/nonameos/no-autostart
+PIDFILE=/var/run/nonameos-boot.pid
+
+case "$1" in
+start)
+	if [ -e /etc/enigma2/nonameos/no-autostart ]; then
+		echo "NoNameOS: start at boot is switched off"
+		exit 0
+	fi
+	if [ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2> /dev/null; then
+		exit 0
+	fi
+	/usr/bin/nonameos-boot < /dev/null > /dev/null 2>&1 &
+	;;
+stop)
+	[ -f $PIDFILE ] && kill "$(cat $PIDFILE)" 2> /dev/null
+	rm -f $PIDFILE
+	/usr/bin/nonameos-try stop
+	;;
+restart)
+	$0 stop
+	sleep 2
+	$0 start
+	;;
+*)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+	;;
+esac
+exit 0

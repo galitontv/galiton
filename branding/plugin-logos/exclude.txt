@@ -1,0 +1,7 @@
+# Plugin logos that get no sharp copy (build/tools/plugin_logos.py): a plugin folder
+# ("Extensions/Name") or one logo ("Extensions/Name/icon.png"), one per line, with the reason.
+# Brand logos (legal rule): another organisation's brand keeps its own picture.
+Extensions/BTDevicesManager   # Bluetooth symbol (brand)
+Extensions/E2EmbyClient       # Emby logo (brand of Emby LLC), owner's check 14 Dec
+Extensions/SundtekControlCenter   # Sundtek company logo (brand), owner's check 14 Dec
+Extensions/AutoBouquets       # peacock like the NBC logo (brand), owner's check 14 Dec

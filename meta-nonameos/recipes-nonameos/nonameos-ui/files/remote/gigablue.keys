@@ -1,0 +1,11 @@
+# GigaBlue remotes: changes to the shared table in make-qmap.py (docs/DECISIONS.md "More box models").
+# Taken from OpenPLi's GigaBlue key maps (enigma2 data/rc_models/gb7252.xml, the remote of the UHD Trio
+# 4K, Quad 4K and UE 4K, with the codes of lib/python/Tools/KeyBindings.py), not tried on a box yet.
+# INFO (KEY_INFO) and EPG (KEY_EPG) are separate buttons: the shared table already handles both.
+# PVR opens the recordings, like the Vu+ remote's KEY_VIDEO button.
+KEY_PVR Key_Video
+# One Play/Pause button, which can send KEY_PLAY, KEY_PAUSE or KEY_PLAYPAUSE.
+KEY_PAUSE Key_MediaTogglePlayPause
+# Not mapped yet (no UI action; the UI logs them as "Unmapped Linux remote key"):
+# HOME (KEY_HOME), LIST (KEY_FILE), HISTORY (KEY_ARCHIVE), SCREEN (KEY_SCREEN), TIMER (KEY_PROGRAM),
+# F1, F2, TV, RADIO, ARROWLEFT / ARROWRIGHT (KEY_PREVIOUS / KEY_NEXT).

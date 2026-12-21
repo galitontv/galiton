@@ -1,0 +1,48 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          nonameos-startlog
+# Required-Start:    $local_fs
+# Default-Start:     3
+# Default-Stop:      0 6
+# Short-Description: Galiton start-up log (first starts after an install)
+### END INIT INFO
+# Package nonameos-startlog (test images only; docs/DECISIONS.md "Start-up USB log for untested
+# receivers"). Starts the logger in the background at the lowest priority and returns at once, so the
+# start never waits for it. On shutdown or reboot it is asked to save what it has (a few seconds).
+# SECURITY-CRITICAL (human review): see /usr/bin/nonameos-startlog.
+PIDFILE=/var/run/nonameos-startlog.pid
+BIN=/usr/bin/nonameos-startlog
+
+case "$1" in
+start)
+	if [ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2> /dev/null; then
+		exit 0
+	fi
+	IONICE=""
+	# lowest best-effort disk priority; not "idle" (-c 3), which starved the save during a shutdown (6 Dec)
+	command -v ionice > /dev/null 2>&1 && IONICE="ionice -c 2 -n 7"
+	# its own output and any error: RAM only, gone at the next start (startlog_try.py, TESTING)
+	# shellcheck disable=SC2086
+	nice -n 19 $IONICE python3 $BIN < /dev/null > /tmp/nonameos-startlog.out 2>&1 &
+	echo $! > $PIDFILE
+	;;
+stop)
+	if [ -f $PIDFILE ]; then
+		PID=$(cat $PIDFILE)
+		if kill -TERM "$PID" 2> /dev/null; then
+			# Saving takes a few seconds; never hold the shutdown longer than 10 s
+			i=0
+			while [ $i -lt 10 ] && kill -0 "$PID" 2> /dev/null; do
+				sleep 1
+				i=$((i + 1))
+			done
+		fi
+		rm -f $PIDFILE
+	fi
+	;;
+*)
+	echo "Usage: $0 {start|stop}"
+	exit 1
+	;;
+esac
+exit 0

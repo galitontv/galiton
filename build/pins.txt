@@ -1,0 +1,5 @@
+# Exact versions our images are built and tested with. build.sh refuses to build if the server has others.
+# To update: pull the new version on the server, build, run the checks, then change the line here and commit.
+# name           folder on the server            commit
+openpli-oe-core  /build/openpli-oe-core          3256ee6f239a89e57d24153e06361643bd5d3441
+meta-qt6         /build/layers/meta-qt6          3d9da06dce7e00c5a419e870234a86bddf991bab

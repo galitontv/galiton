@@ -1,0 +1,24 @@
+{
+  "_readme": "Every box remote, loaded on top of the PC key map when NONAMEOS_KEYMAP is set (nonameos-try sets it to the box brand). The box's Linux remote codes become these Qt keys through the shared table in meta-nonameos/recipes-nonameos/nonameos-ui/files/make-qmap.py, plus the brand's small file in remote/ there. A brand needs keymaps/<brand>.json only for a quirk at this level (none so far). Names starting with Key_ are Qt's key names.",
+  "name": "Box remote",
+  "keys": {
+    "Key_Select": "ok",
+    "Key_Exit": "back",
+    "Key_Back": "back",
+    "Key_Menu": "menu",
+    "Key_Info": "info",
+    "Key_Guide": "guide",
+    "Key_Red": "red",
+    "Key_Green": "green",
+    "Key_Yellow": "yellow",
+    "Key_Blue": "blue",
+    "Key_ChannelUp": "channelUp",
+    "Key_ChannelDown": "channelDown",
+    "Key_PowerOff": "power",
+    "Key_AudioCycleTrack": "audio",
+    "Key_Subtitle": "subtitle",
+    "Key_VolumeUp": "volumeUp",
+    "Key_VolumeDown": "volumeDown",
+    "Key_VolumeMute": "mute"
+  }
+}

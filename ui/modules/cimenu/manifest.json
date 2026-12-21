@@ -1,0 +1,11 @@
+{
+  "id": "cimenu",
+  "version": "1.0.0",
+  "name": { "en": "Common Interface (CI) menu", "fr": "Menu Interface commune (CI)", "ar": "قائمة الواجهة المشتركة (CI)" },
+  "description": { "en": "Opens the box's own menu for your CI module and card.", "fr": "Ouvre le menu du récepteur pour votre module CI et votre carte.", "ar": "يفتح قائمة جهاز الاستقبال الخاصة بوحدة CI وبطاقتك." },
+  "type": "handover",
+  "handover": "cimenu",
+  "enabledByDefault": true,
+  "pro": false,
+  "permissions": []
+}

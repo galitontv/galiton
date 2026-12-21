@@ -1,0 +1,8 @@
+[submodule "upstream/openpli-oe-core"]
+	path = upstream/openpli-oe-core
+	url = https://github.com/OpenPLi/openpli-oe-core.git
+	branch = scarthgap
+[submodule "upstream/meta-qt6"]
+	path = upstream/meta-qt6
+	url = https://code.qt.io/yocto/meta-qt6.git
+	branch = 6.12

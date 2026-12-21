@@ -1,0 +1,11 @@
+{
+  "id": "teletext",
+  "version": "1.0.0",
+  "name": { "en": "Teletext", "fr": "Télétexte", "ar": "تلتكست" },
+  "description": { "en": "Opens the box's own teletext screen.", "fr": "Ouvre le télétexte du récepteur.", "ar": "يفتح شاشة التلتكست في جهاز الاستقبال." },
+  "type": "handover",
+  "handover": "teletext",
+  "enabledByDefault": true,
+  "pro": false,
+  "permissions": []
+}
