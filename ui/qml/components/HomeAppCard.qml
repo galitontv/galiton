@@ -17,6 +17,9 @@ Item {
     property bool flat: false
     // The Broadcast infobar's liquid glass card (FocusShine.GlassCard) behind the logo (owner, 13 Dec)
     property bool glassEdge: false
+    property bool darkTile: false   // with glowEdge: the "Dark" style
+    property bool glowEdge: false   // "Colour glass": no edge light
+    property bool fullArt: false   // "Full picture": the finished tile (AppFace)
     readonly property int tileWidth: big ? 400 : 240
     property int tileHeight: big ? 180 : 108
     readonly property int liftRoom: Tokens.spaceS
@@ -41,6 +44,10 @@ Item {
             anchors.fill: parent
             homeFinish: true
             glassCard: card.glassEdge
+            glowCard: card.glowEdge
+            darkCard: card.darkTile
+            fullArt: card.fullArt
+            lit: card.focused
             plateLook: card.flat ? "flat" : ""
             largeLogo: card.flat
             radius: card.flat ? Tokens.radiusS : Tokens.radiusM
@@ -48,13 +55,14 @@ Item {
             item: ({ kind: card.app.kind === "ours" ? "app" : "plugin", title: card.app.name || "",
                      icon: card.app.icon || "", tone: card.app.tone || "",
                      image: card.app.icon && card.app.kind === "plugin" ? card.app.icon : "",
-                     tint: card.app.tint || "" })
+                     tint: card.app.tint || "", tile: card.app.tile || "",
+                     logo: card.app.logo || "", glow: card.app.glow || "" })
             colorIndex: card.app.colorHash || 0
         }
         // Classic: the liquid glass edge light over the tile (owner, 13 Dec); calmer on the dark backlit tiles
         Loader {
             anchors.fill: parent
-            active: !card.glassEdge && !card.flat
+            active: !card.glassEdge && !card.glowEdge && !card.flat
             sourceComponent: Component {
                 FocusShine.GlassRim { radius: Tokens.radiusM; calm: Tokens.homeTileLook === "backlit" }
             }

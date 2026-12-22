@@ -1,30 +1,48 @@
 import QtQuick
 import NoNameOS
 
-// The artwork of our own apps' tiles (DECISIONS "Apps screens redesign", owner's pick 29 Nov: style C for
-// both, mockup board F): IPTV = a glossy TV on our blue, Box health = a processor chip with a green pulse on
-// graphite. Our own drawing (nothing bundled). Painted once at the tile's size (a still picture after that,
-// repainted only if the size changes), so moving the focus costs nothing. Drawn in a 300 x 180 design box,
-// scaled to the tile and centred; the rounded background fills the whole tile.
-// The colours are app artwork, like a logo: built on the skin's accent and ok colours where they fit, the
-// dark and light shades fixed. kind: "iptv" | "health". radius: the tile's corners.
-Canvas {
+// The artwork of our own apps' tiles (owner, 22 Dec): a shaded symbol and, beside it, the app's name in two weights,
+// like the Audio Sync tile. IPTV = a TV with a play sign, Box health = a processor chip with a green pulse. Our own
+// drawings (assets/apps, SVG sources in src/). Still pictures, so moving the focus costs nothing. Everything scales
+// with the tile; a small face (Options sidebar) shows the symbol alone. Mirrored in Arabic: the symbol on the right.
+// kind: "iptv" | "health". title: the app's name, translated. radius: the tile's corners.
+Item {
     id: art
     property string kind: "iptv"
+    property string title: ""
     property real radius: Tokens.radiusL
-    // bare: only the symbol (Home draws a backlit plate under it)
+    // bare: no background of its own (Home draws the tile's plate under it)
     property bool bare: false
     readonly property color accent: Tokens.accent
     readonly property color accentHi: Tokens.accentHi
     readonly property color pulse: Tokens.ok
-
-    renderStrategy: Canvas.Immediate
-    onWidthChanged: requestPaint()
-    onHeightChanged: requestPaint()
-    onKindChanged: requestPaint()
-    onAccentChanged: requestPaint()
-    onPulseChanged: requestPaint()
-    onBareChanged: requestPaint()
+    readonly property color sign: kind === "health" ? pulse : accentHi   // tints the second part of the name
+    readonly property bool lettered: title !== "" && width >= 160
+    // The unit: Home's small tile is 240 wide; a flat tile is held back by its height
+    readonly property real unit: Math.min(width / 240, height / 108)
+    // The name in two parts: its first word and the rest, "IPTV" as IP + TV
+    readonly property bool oneLine: title === "IPTV"
+    readonly property int cut: oneLine ? 2 : title.indexOf(" ")
+    readonly property string first: cut > 0 ? title.slice(0, cut) : title
+    readonly property string rest: cut > 0 ? title.slice(cut).trim() : ""
+    // A long name (French) is written smaller, both lines alike, so it is never cut
+    readonly property real letterSize: (oneLine ? 31 : 23) * unit
+    readonly property real room: width * 0.52
+    readonly property int fittedSize: Math.floor(letterSize * Math.min(1, room / Math.max(1, firstSize.advanceWidth, restSize.advanceWidth)))
+    TextMetrics {
+        id: firstSize
+        font.family: Tokens.fontFamily
+        font.pixelSize: Math.max(1, Math.round(art.letterSize))
+        font.weight: Tokens.weightBold
+        text: art.first
+    }
+    TextMetrics {
+        id: restSize
+        font.family: Tokens.fontFamily
+        font.pixelSize: Math.max(1, Math.round(art.letterSize))
+        font.weight: Tokens.weightLight
+        text: art.rest
+    }
 
     function roundRect(ctx, x, y, w, h, r) {
         ctx.beginPath()
@@ -43,119 +61,97 @@ Canvas {
         return Qt.rgba(c.r, c.g, c.b, a)
     }
 
-    onPaint: {
-        const ctx = getContext("2d")
-        const w = width, h = height
-        ctx.reset()
-        if (w <= 0 || h <= 0)
-            return
-        const r = Math.min(radius, h / 2)
+    Loader {
+        anchors.fill: parent
+        active: !art.bare
+        sourceComponent: Canvas {
+            readonly property string kind: art.kind
+            readonly property color accent: art.accent
+            readonly property color accentHi: art.accentHi
+            readonly property color pulse: art.pulse
+            renderStrategy: Canvas.Immediate
+            onWidthChanged: requestPaint()
+            onHeightChanged: requestPaint()
+            onKindChanged: requestPaint()
+            onAccentChanged: requestPaint()
+            onPulseChanged: requestPaint()
+            onPaint: {
+                const ctx = getContext("2d")
+                const w = width, h = height
+                ctx.reset()
+                if (w <= 0 || h <= 0)
+                    return
+                const r = Math.min(art.radius, h / 2)
+                // Background, clipped to the tile's rounded shape
+                ctx.save()
+                art.roundRect(ctx, 0, 0, w, h, r)
+                ctx.clip()
+                const bg = ctx.createLinearGradient(w * 0.35, 0, w * 0.65, h)
+                if (kind === "health") {
+                    bg.addColorStop(0, "#22313b")
+                    bg.addColorStop(1, "#121c23")
+                } else {
+                    bg.addColorStop(0, "#0d2c50")
+                    bg.addColorStop(0.7, "#1a5fb4")
+                    bg.addColorStop(1, accent)
+                }
+                ctx.fillStyle = bg
+                ctx.fillRect(0, 0, w, h)
+                // A soft light: from the top corner (IPTV), a green glow behind the chip (Box health)
+                const glow = kind === "health"
+                    ? ctx.createRadialGradient(w * 0.5, h * 0.55, 0, w * 0.5, h * 0.55, Math.max(w, h) * 0.45)
+                    : ctx.createRadialGradient(w * 0.8, 0, 0, w * 0.8, 0, Math.max(w, h) * 0.7)
+                glow.addColorStop(0, kind === "health" ? art.rgba(pulse, 0.35) : art.rgba(accentHi, 0.45))
+                glow.addColorStop(1, kind === "health" ? art.rgba(pulse, 0) : art.rgba(accentHi, 0))
+                ctx.fillStyle = glow
+                ctx.fillRect(0, 0, w, h)
+                ctx.restore()
 
-        // Background, clipped to the tile's rounded shape
-        if (!bare) {
-        ctx.save()
-        roundRect(ctx, 0, 0, w, h, r)
-        ctx.clip()
-        const bg = ctx.createLinearGradient(w * 0.35, 0, w * 0.65, h)
-        if (kind === "health") {
-            bg.addColorStop(0, "#22313b")
-            bg.addColorStop(1, "#121c23")
-        } else {
-            bg.addColorStop(0, "#0d2c50")
-            bg.addColorStop(0.7, "#1a5fb4")
-            bg.addColorStop(1, accent)
-        }
-        ctx.fillStyle = bg
-        ctx.fillRect(0, 0, w, h)
-        // A soft light: from the top corner (IPTV), a green glow behind the chip (Box health)
-        const glow = kind === "health"
-            ? ctx.createRadialGradient(w * 0.5, h * 0.55, 0, w * 0.5, h * 0.55, Math.max(w, h) * 0.45)
-            : ctx.createRadialGradient(w * 0.8, 0, 0, w * 0.8, 0, Math.max(w, h) * 0.7)
-        glow.addColorStop(0, kind === "health" ? rgba(pulse, 0.35) : rgba(accentHi, 0.45))
-        glow.addColorStop(1, kind === "health" ? rgba(pulse, 0) : rgba(accentHi, 0))
-        ctx.fillStyle = glow
-        ctx.fillRect(0, 0, w, h)
-        ctx.restore()
-
-        // A thin light edge all round
-        roundRect(ctx, 0.5, 0.5, w - 1, h - 1, r)
-        ctx.lineWidth = 1
-        ctx.strokeStyle = Tokens.withAlpha(Tokens.sheen, kind === "health" ? 0.12 : 0.16)
-        ctx.stroke()
-        }
-
-        // The symbol, in design units (300 x 180 box), centred
-        const s = Math.min(w / 300, h / 180)
-        ctx.save()
-        ctx.lineCap = "round"
-        ctx.lineJoin = "round"
-        if (kind === "health") {
-            ctx.translate(w / 2 - 64 * s, h / 2 - 64 * s)
-            ctx.scale(s, s)
-            // pins on all four sides
-            ctx.strokeStyle = "#7f909c"
-            ctx.lineWidth = 5
-            ctx.beginPath()
-            for (const p of [44, 64, 84]) {
-                ctx.moveTo(p, 14); ctx.lineTo(p, 26)
-                ctx.moveTo(p, 102); ctx.lineTo(p, 114)
-                ctx.moveTo(14, p); ctx.lineTo(26, p)
-                ctx.moveTo(102, p); ctx.lineTo(114, p)
+                // A thin light edge all round
+                art.roundRect(ctx, 0.5, 0.5, w - 1, h - 1, r)
+                ctx.lineWidth = 1
+                ctx.strokeStyle = Tokens.withAlpha(Tokens.sheen, kind === "health" ? 0.12 : 0.16)
+                ctx.stroke()
             }
-            ctx.stroke()
-            // the chip
-            roundRect(ctx, 26, 26, 76, 76, 14)
-            ctx.fillStyle = "#2b3c47"
-            ctx.fill()
-            ctx.lineWidth = 3
-            ctx.strokeStyle = "#9fb0bc"
-            ctx.stroke()
-            // the pulse line
-            ctx.beginPath()
-            ctx.moveTo(34, 66); ctx.lineTo(50, 66); ctx.lineTo(56, 52); ctx.lineTo(66, 80)
-            ctx.lineTo(74, 60); ctx.lineTo(80, 66); ctx.lineTo(94, 66)
-            ctx.lineWidth = 6
-            ctx.strokeStyle = Qt.lighter(pulse, 1.15)
-            ctx.stroke()
-        } else {
-            ctx.translate(w / 2 - 70 * s, h / 2 - 64 * s)
-            ctx.scale(s, s)
-            // the set
-            roundRect(ctx, 8, 10, 124, 82, 14)
-            ctx.fillStyle = "#e8f2fb"
-            ctx.fill()
-            // its screen
-            roundRect(ctx, 16, 18, 108, 66, 9)
-            const screen = ctx.createLinearGradient(0, 18, 0, 84)
-            screen.addColorStop(0, "#9fd0ff")
-            screen.addColorStop(1, "#3f86d9")
-            ctx.fillStyle = screen
-            ctx.fill()
-            // the gloss on the screen's top
-            ctx.beginPath()
-            ctx.moveTo(16, 46)
-            ctx.quadraticCurveTo(70, 30, 124, 40)
-            ctx.lineTo(124, 27)
-            ctx.quadraticCurveTo(124, 18, 115, 18)
-            ctx.lineTo(25, 18)
-            ctx.quadraticCurveTo(16, 18, 16, 27)
-            ctx.closePath()
-            ctx.fillStyle = Tokens.withAlpha(Tokens.sheen, 0.28)
-            ctx.fill()
-            // play
-            ctx.beginPath()
-            ctx.moveTo(62, 38); ctx.lineTo(84, 51); ctx.lineTo(62, 64)
-            ctx.closePath()
-            ctx.fillStyle = "#ffffff"
-            ctx.fill()
-            // the stand
-            ctx.strokeStyle = "#e8f2fb"
-            ctx.lineWidth = 8
-            ctx.beginPath()
-            ctx.moveTo(70, 92); ctx.lineTo(70, 106)
-            ctx.moveTo(52, 108); ctx.lineTo(88, 108)
-            ctx.stroke()
         }
-        ctx.restore()
+    }
+
+    Row {
+        anchors.centerIn: parent
+        spacing: 8 * art.unit   // the picture has a little air of its own for its shadow
+        LayoutMirroring.enabled: Language.rtl
+        // A picture (soft shading and shadow), decoded once at the size it is shown
+        Image {
+            anchors.verticalCenter: parent.verticalCenter
+            width: Math.round(66 * art.unit)
+            height: width
+            sourceSize: Qt.size(width, height)
+            source: "qrc:/assets/apps/" + (art.kind === "health" ? "health" : "iptv") + ".png"
+            asynchronous: false
+        }
+        Grid {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: art.lettered
+            columns: art.oneLine ? 2 : 1
+            // "IPTV" reads left to right in Arabic too
+            LayoutMirroring.enabled: Language.rtl && !art.oneLine
+            Text {
+                text: art.first
+                color: Tokens.textPrimary
+                font.family: Tokens.fontFamily
+                font.pixelSize: Math.max(1, art.fittedSize)
+                font.weight: Tokens.weightBold
+                lineHeight: art.oneLine ? 1 : 0.95
+            }
+            Text {
+                visible: text !== ""
+                text: art.rest
+                color: Qt.tint(Tokens.sheen, Tokens.withAlpha(art.sign, 0.4))
+                font.family: Tokens.fontFamily
+                font.pixelSize: Math.max(1, art.fittedSize)
+                font.weight: Tokens.weightLight
+                lineHeight: art.oneLine ? 1 : 0.95
+            }
+        }
     }
 }

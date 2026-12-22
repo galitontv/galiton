@@ -170,6 +170,8 @@ class Backend : public QObject
     Q_PROPERTY(QVariantMap iptvPlayer READ iptvPlayer NOTIFY iptvPlayerChanged)
 
 public:
+    // Test screens and the PC only: the tile pack is taken from this folder (main.cpp; "" on normal builds)
+    void setTileFolder(const QString &folder) { m_tileFolder = folder; }
     explicit Backend(QObject *parent = nullptr) : QObject(parent) {}
 
     // main.cpp picks the backend before QML starts; QML gets it through create().
@@ -585,6 +587,10 @@ protected:
     // The connection came back: forget everything and ask again
     void iptvReset();
     void notifyDataChanged() { ++m_revision; emit bouquetsChanged(); }
+    // { tile, logo ("image://appicon/...", "" = none), glow ("#rrggbb" or "") } of a plugin (DECISIONS "Plugin
+    // tile pictures: one pack"): the files the bridge named (boxFiles: { tile, logo, glow }), or on test builds
+    // and the PC the pack in setTileFolder() by the plugin's folder name
+    QVariantMap tileFor(const QString &id, const QString &folder, const QVariantMap &boxFiles) const;
     // My apps: the plugin list as screens get it (plugins())
     void setPlugins(const QVariantList &plugins, bool loaded)
     {
@@ -613,6 +619,7 @@ private:
     void iptvLoadNext();
     QVariantMap iptvRow(int account, const QVariantMap &row) const;   // ref, accountName, picon added
     QVariantList m_plugins;
+    QString m_tileFolder;
     bool m_pluginsLoaded = false;
     QVariantMap m_iptvPlaying;
     QVariantMap m_iptvPlayer;

@@ -18,6 +18,8 @@ IMAGE_INSTALL:remove:vuuno4kse = "enigma2-plugin-systemplugins-bluetoothsetup"
 IMAGE_INSTALL:remove:vusolo4k = "enigma2-plugin-systemplugins-bluetoothsetup"
 # Vu+ Duo 4K SE (trial for a volunteer, owner 20 Dec): the same choice.
 IMAGE_INSTALL:remove:vuduo4kse = "enigma2-plugin-systemplugins-bluetoothsetup"
+# Vu+ Ultimo 4K (trial for a volunteer, owner 22 Dec): the same choice.
+IMAGE_INSTALL:remove:vuultimo4k = "enigma2-plugin-systemplugins-bluetoothsetup"
 # Only while build/ui-bundle.sh works out which packages a UI bundle needs: it writes this file for one build,
 # then deletes it and rebuilds the normal image. Missing file = nothing happens.
 include conf/nonameos-bundle-ui.inc

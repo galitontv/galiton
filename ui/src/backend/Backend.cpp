@@ -1,5 +1,10 @@
 #include "backend/Backend.h"
+#include "backend/AppIconImages.h"
 
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include <QCryptographicHash>
 #include <QLocale>
 #include <QSet>
@@ -308,6 +313,26 @@ QVariantList Backend::channelsByKey(const QStringList &keys) const
             result.append(*it);
     }
     return result;
+}
+
+QVariantMap Backend::tileFor(const QString &id, const QString &folder, const QVariantMap &boxFiles) const
+{
+    static const QRegularExpression safeName(QStringLiteral("^[a-z0-9][a-z0-9_-]{0,59}$"));
+    static const QRegularExpression colour(QStringLiteral("^#[0-9a-f]{6}$"));
+    QString tile = boxFiles.value(QStringLiteral("tile")).toString();
+    QString logo = boxFiles.value(QStringLiteral("logo")).toString();
+    QString glow = boxFiles.value(QStringLiteral("glow")).toString();
+    const QString full = m_tileFolder + QStringLiteral("/full/") + folder + QStringLiteral(".jpg");
+    if (!m_tileFolder.isEmpty() && safeName.match(folder).hasMatch() && QFile::exists(full)) {
+        tile = full;
+        logo = m_tileFolder + QStringLiteral("/logo/") + folder + QStringLiteral(".png");
+        QFile colours(m_tileFolder + QStringLiteral("/glow.json"));
+        glow = colours.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(colours.readAll()).object().value(folder).toString() : QString();
+    }
+    AppIconImages *images = AppIconImages::instance();
+    return { { QStringLiteral("tile"), tile.isEmpty() ? QString() : images->addTileFile(id, tile) },
+             { QStringLiteral("logo"), logo.isEmpty() ? QString() : images->addLogoFile(id, logo) },
+             { QStringLiteral("glow"), colour.match(glow).hasMatch() ? glow : QString() } };
 }
 
 QString Backend::pluginName(const QString &id) const

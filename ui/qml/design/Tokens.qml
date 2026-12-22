@@ -75,6 +75,9 @@ QtObject {
     // sheen: light catching on tiles, app artwork and focus shine (white in dark themes);
     // track: empty tracks, switches that are off and choices not picked, on top of panels.
     readonly property color sheen: v("colors", "sheen", "#ffffff")
+    // Home's "Dark" tiles (owner's reference, 22 Dec): top left to bottom right
+    readonly property color tileDarkTop: v("colors", "tileDarkTop", "#313139")
+    readonly property color tileDarkBottom: v("colors", "tileDarkBottom", "#19191c")
     readonly property color track: v("colors", "track", "#ffffff")
     function withAlpha(color, alpha) { return Qt.rgba(color.r, color.g, color.b, alpha) }
     readonly property color debugGuide: "#40ff4fa3"   // developer overlay only, not themeable

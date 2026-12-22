@@ -1860,6 +1860,10 @@ void BridgeBackend::publishPlugins()
         plugin[QStringLiteral("icon")] = m_pluginIcons.value(id);
         plugin[QStringLiteral("tint")] = AppIconImages::instance()->tint(id);
         plugin.remove(QStringLiteral("hasIcon"));
+        if (!m_pluginTiles.contains(id))   // each picture read once
+            m_pluginTiles.insert(id, tileFor(id, plugin.value(QStringLiteral("folder")).toString(),
+                                             m_config.onBox ? plugin : QVariantMap()));   // the files are on the box
+        plugin.insert(m_pluginTiles.value(id));
         list.append(plugin);
     }
     setPlugins(list, true);

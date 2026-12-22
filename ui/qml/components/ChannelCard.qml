@@ -21,6 +21,9 @@ Item {
     // The Broadcast infobar's liquid glass card (FocusShine.GlassCard) instead of the coloured tile, the picon
     // straight on it: the "Liquid glass" channel tiles (owner, 13 Dec)
     property bool glassEdge: false
+    // "Colour glass" channel tiles (owner, 22 Dec): the glass with the channel's colour glowing, no edge light
+    property bool glowEdge: false
+    property bool darkTile: false   // with glowEdge: the "Dark" style
     property int tileWidth: big ? 400 : 240
     property int tileHeight: big ? 180 : 108
     // Room above the tile for the focus lift and growth
@@ -56,12 +59,12 @@ Item {
         // Only the style in use is built (rows hold many tiles)
         Loader {
             anchors.fill: parent
-            sourceComponent: card.glassEdge ? glassFace : card.piconLeft ? piconFace : logoFace
+            sourceComponent: card.glassEdge || card.glowEdge ? glassFace : card.piconLeft ? piconFace : logoFace
         }
         // Classic: the liquid glass edge light over the coloured tile (owner, 13 Dec); calmer on the dark backlit tiles
         Loader {
             anchors.fill: parent
-            active: !card.glassEdge && !card.piconLeft
+            active: !card.glassEdge && !card.glowEdge && !card.piconLeft
             sourceComponent: Component {
                 FocusShine.GlassRim { radius: Tokens.radiusM; calm: Tokens.homeTileLook === "backlit" }
             }
@@ -71,9 +74,17 @@ Item {
     Component {
         id: glassFace
         Item {
-            FocusShine.GlassCard {
+            Loader {
                 anchors.fill: parent
-                radius: Tokens.radiusM
+                sourceComponent: card.glowEdge ? glowBack : glassBack
+            }
+            Component {
+                id: glassBack
+                FocusShine.GlassCard { radius: Tokens.radiusM }
+            }
+            Component {
+                id: glowBack
+                FocusShine.GlowCard { radius: Tokens.radiusM; tone: glassLogo.nameColor(card.modelData.name || ""); dark: card.darkTile; lit: card.focused }
             }
             ChannelLogo {
                 id: glassLogo

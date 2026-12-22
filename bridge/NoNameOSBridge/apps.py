@@ -1,6 +1,7 @@
 # NoNameOS bridge: My apps (DECISIONS "My apps row over live TV, and the apps screen", bridge 0.33.0).
 # The box's own Enigma2 plugins for the UI's apps row:
-#   plugins      {}                     -> {plugins: [{id, name, description, hasIcon[, hideFirst]}]}
+#   plugins      {}                     -> {plugins: [{id, name, description, hasIcon[, hideFirst]
+#                                                       [, tile[, logo][, glow]]}]}
 #   pluginIcons  {ids: [...], data}     -> {icons: {id: file path | data URL}}
 #   pluginOpen   {plugin: id}           -> {ok} | {error}; UI holding the remote only (server.py OWNER_ONLY)
 # ("plugin", not "id": every message's "id" is its request number, server.py)
@@ -16,9 +17,15 @@
 #   refused), a regular PNG or JPEG file (by name and by its first bytes), at most MAX_ICON_BYTES, a PNG
 #   at most MAX_ICON_SIDE pixels wide and high. SVG is refused (a name tile is shown instead). A sharp copy
 #   "<icon>_hd.png" next to it (our nonameos-plugin-logos package) is used first, under the same rules.
+# - Tile pictures (DECISIONS "Plugin tile pictures: one pack"): only from our own folder TILES_ROOT, by the
+#   name of the plugin's folder (small letters, digits, - and _ only: never a path), under the same rules as
+#   icons; the glow colour from the pack's glow.json only when it is a plain "#rrggbb". Nothing a plugin or a
+#   client says can name another file.
 import base64
 import hashlib
+import json
 import os
+import re
 import struct
 
 from . import api, handover
@@ -27,6 +34,7 @@ from .log import get_logger
 log = get_logger("apps")
 
 PLUGINS_ROOT = "/usr/lib/enigma2/python/Plugins"
+TILES_ROOT = "/usr/share/nonameos/plugin-tiles"   # package nonameos-plugin-logos
 OWN_FOLDER = os.path.join("Extensions", "NoNameOSBridge")
 # Not on Home's Apps row until the viewer adds them ("hideFirst"; owner's review 6 Dec): a wrong choice in
 # RemoteControlCode can stop the remote working. By folder: the name can be translated.
@@ -36,6 +44,9 @@ MAX_DESCRIPTION = 200
 MAX_ICON_IDS = 50
 MAX_ICON_BYTES = 256 * 1024
 MAX_ICON_SIDE = 1024
+MAX_GLOW_BYTES = 64 * 1024
+TILE_NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,59}")
+COLOUR = re.compile(r"#[0-9a-f]{6}")
 PNG = b"\x89PNG\r\n\x1a\n"
 JPEG = b"\xff\xd8\xff"
 
@@ -144,6 +155,40 @@ def _icon_file(p, folder, name, quiet=False):
 	return ("image/jpeg", raw, real)
 
 
+def _glow_colours():
+	"""{plugin folder: colour} of the tile pack; {} without a usable file."""
+	root = os.path.realpath(TILES_ROOT)
+	real = os.path.realpath(os.path.join(root, "glow.json"))
+	if not _inside(real, root) or not os.path.isfile(real):
+		return {}
+	try:
+		with open(real, "rb") as f:
+			raw = f.read(MAX_GLOW_BYTES + 1)
+		colours = json.loads(raw.decode("utf-8")) if len(raw) <= MAX_GLOW_BYTES else {}
+	except (OSError, ValueError, RecursionError):
+		log.warning("plugin tile colours not read")
+		return {}
+	return colours if isinstance(colours, dict) else {}
+
+
+def _tile(p, folder, colours):
+	"""What the tile pack has for the plugin in this folder: {tile, logo, glow}, each only when usable;
+	{} when the pack does not know the plugin."""
+	name = os.path.basename(folder).lower()
+	if not TILE_NAME.fullmatch(name):
+		return {}
+	root = os.path.realpath(TILES_ROOT)
+	found = {}
+	for key, part in (("tile", os.path.join("full", name + ".jpg")), ("logo", os.path.join("logo", name + ".png"))):
+		picture = _icon_file(p, root, part, quiet=True)
+		if picture is not None:
+			found[key] = picture[2]
+	colour = colours.get(name)
+	if found and isinstance(colour, str) and COLOUR.fullmatch(colour):
+		found["glow"] = colour
+	return found
+
+
 def _hide_first(folder):
 	return folder is not None and os.path.relpath(folder, os.path.realpath(PLUGINS_ROOT)) in HIDE_FIRST
 
@@ -157,10 +202,14 @@ def plugins(msg):
 	result = [{"id": pid, "name": _text(getattr(p, "name", ""), MAX_NAME),
 		"description": _text(getattr(p, "description", ""), MAX_DESCRIPTION),
 		"hasIcon": _icon(p, folder) is not None} for pid, p, folder in listed]
-	for entry, (_, _, folder) in zip(result, listed):
+	colours = _glow_colours()
+	for entry, (_, p, folder) in zip(result, listed):
+		if folder is not None:
+			entry["folder"] = os.path.basename(folder).lower()   # test builds look a tile up by it
+			entry.update(_tile(p, folder, colours))
 		if _hide_first(folder):
 			entry["hideFirst"] = True
-	log.info("plugins: %d listed", len(result))
+	log.info("plugins: %d listed, %d with a tile picture", len(result), sum("tile" in e for e in result))
 	return {"plugins": result}
 
 

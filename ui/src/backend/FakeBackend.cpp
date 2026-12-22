@@ -1147,6 +1147,9 @@ QVariantList FakeBackend::fakePlugins() const
         { QStringLiteral("PicturePlayer"), QStringLiteral("Shows your photos"), fakeIcon(100, 40, QColor(0x7a, 0x4a, 0x26), QStringLiteral("JPG"), "JPEG") },
         { QStringLiteral("AudioSync"), QStringLiteral("Moves the sound to match the picture"), {} },
         { QStringLiteral("RemoteControlCode"), QStringLiteral("Changes the remote's code: not on Home at first"), {} },
+        // A full tile and no logo-only picture in the pack; then one with everything
+        { QStringLiteral("Dream Explorer"), QStringLiteral("Files on the box"), fakeIcon(100, 40, QColor(0x3a, 0x5a, 0x80), QStringLiteral("DE")) },
+        { QStringLiteral("OpenWebif"), QStringLiteral("Web interface"), {} },
     };
     if (m_pluginScenario == QLatin1String("many")) {
         for (int i = int(list.size()) + 1; i <= 40; ++i)
@@ -1157,10 +1160,13 @@ QVariantList FakeBackend::fakePlugins() const
     for (const Fake &fake : list) {
         const QString id = fakeId(fake.name);
         const QString icon = fake.icon.isEmpty() ? QString() : AppIconImages::instance()->addData(id, fake.icon);
-        plugins.append(QVariantMap{ { QStringLiteral("id"), id }, { QStringLiteral("name"), fake.name },
+        QVariantMap plugin{ { QStringLiteral("id"), id }, { QStringLiteral("name"), fake.name },
                                     { QStringLiteral("description"), fake.description }, { QStringLiteral("icon"), icon },
                                     { QStringLiteral("tint"), icon.isEmpty() ? QString() : AppIconImages::instance()->tint(id) },
-                                    { QStringLiteral("hideFirst"), fake.name == QLatin1String("RemoteControlCode") } });
+                                    { QStringLiteral("hideFirst"), fake.name == QLatin1String("RemoteControlCode") } };
+        // The folder a real box would name: known to the tile pack for some, unknown for the others
+        plugin.insert(tileFor(id, fake.name.toLower().remove(QLatin1Char(' ')), {}));
+        plugins.append(plugin);
     }
     return plugins;
 }

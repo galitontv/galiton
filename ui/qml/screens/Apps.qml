@@ -38,9 +38,7 @@ FocusScope {
     signal closeScreen()
 
     readonly property int columns: 5
-    readonly property int pluginColumns: 6   // My apps' Enigma2 plugins: Home's app tiles, narrower (owner, 8 Dec)
-    // Home's "Home app tiles" style (Classic / Flat launcher), so the plugin tiles look as on Home's Apps row
-    readonly property bool homeFlatApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "flat"
+    readonly property int pluginColumns: 5   // My apps tiles (owner, 22 Dec: 5 a line, was 6: bigger, longer names fit)
     function skinName(name) {
         return name === "default" ? qsTr("Default") : name === "sand" ? qsTr("Sand") : name === "obsidian" ? qsTr("Midnight") : Skin.displayName(name)
     }
@@ -90,7 +88,8 @@ FocusScope {
                      fallback: m.enabledByDefault, screen: m.type === "handover" ? (m.handover || "") : "" }))
     readonly property var pluginItems: Backend.plugins.map(p => ({ kind: "plugin", key: p.id, title: p.name,
                                                                    detail: p.description || "", image: p.icon || "",
-                                                                   tint: p.tint || "" }))
+                                                                   tint: p.tint || "", tile: p.tile || "",
+                                                                   logo: p.logo || "", glow: p.glow || "" }))
     readonly property var skinItems: Skin.available.map(name => ({ kind: "skin", key: name, title: skinName(name) }))
     // Infobar styles (DECISIONS "Styles shipped separately in the store", "Apps screen: My apps and one Store"):
     // built-in styles and downloaded packages (Styles) are in My apps > Infobars; the Store lists every catalog item
@@ -1036,12 +1035,14 @@ FocusScope {
                 keyNavigationEnabled: false
                 highlightMoveDuration: 0
                 reuseItems: true
+                // Lines just off screen stay built: rebuilding the first one stopped the focus for 0.2 s (Trio, 22 Dec)
+                cacheBuffer: 1500
                 model: page.lines
                 // Room around the tiles for the focused one's ring and growth (the list clips its content)
                 readonly property int pad: 24
                 readonly property real tileWidth: (width - 2 * pad - (page.columns - 1) * 36) / page.columns
                 readonly property real smallTileWidth: (width - 2 * pad - (page.pluginColumns - 1) * 36) / page.pluginColumns
-                readonly property int smallTileHeight: 108   // Home's small app tile (HomeRow): same height, narrower
+                readonly property int smallTileHeight: Math.round(smallTileWidth * 0.45)   // Home's small app tile (240 x 108): the same shape
 
                 delegate: Item {
                     id: lineItem
@@ -1549,8 +1550,10 @@ FocusScope {
                                 readonly property bool more: modelData.kind === "more"
                                 // A Store plugin: the same flat tile as Home's "Flat launcher" apps (owner, 8 Dec)
                                 readonly property bool flat: modelData.kind === "fplugin"
-                                // An installed Enigma2 plugin (My apps): Home's app tile, narrower, 6 a line (owner, 8 Dec)
+                                // An installed Enigma2 plugin (My apps): Home's app tile (owner, 8 Dec)
+                                // One look whatever Home's "Home app tiles" says (owner, 22 Dec); IPTV and Box health share its shape
                                 readonly property bool homeTile: modelData.kind === "plugin"
+                                                                 || (modelData.kind === "app" && ["iptv", "health"].indexOf(modelData.icon) >= 0)
                                 // My apps tiles (our apps, skins, modules too): the same size, each its own design (owner, 8 Dec)
                                 readonly property bool small: page.smallKind(modelData.kind)
                                 width: banner ? (grid.width - 2 * grid.pad - 48 - 36) / 2   // two per line, room for the focus growth
@@ -1563,8 +1566,8 @@ FocusScope {
                                     width: parent.width
                                     height: tile.banner ? 120 : tile.small ? grid.smallTileHeight : 150
                                     focused: tile.focused
-                                    radius: tile.flat || (tile.homeTile && page.homeFlatApps) ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
-                                    focusScale: tile.homeTile ? (page.homeFlatApps ? 1.10 : 1.06) : Tokens.focusScale
+                                    radius: tile.flat ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
+                                    focusScale: tile.homeTile ? 1.06 : Tokens.focusScale
                                     opacity: tile.dimmed && !tile.focused ? 0.55 : 1
                                     // A banner's soft shadow (the same smooth shadow as the focus glow, Focusable)
                                     Loader {
@@ -1600,12 +1603,13 @@ FocusScope {
                                         item: tile.banner || tile.more ? ({}) : tile.modelData.kind === "fplugin"
                                               ? ({ kind: "plugin", title: tile.modelData.title }) : tile.modelData
                                         colorIndex: plugins.colorIndex(tile.modelData.title || "", Tokens.logoColors.length)
-                                        homeFinish: tile.flat || tile.homeTile
-                                        plateLook: tile.flat || (tile.homeTile && page.homeFlatApps) ? "flat" : ""
-                                        largeLogo: tile.flat || (tile.homeTile && page.homeFlatApps)
+                                        fullArt: !tile.flat   // always Full picture, whatever Home's style says (owner, 22 Dec)
+                                        homeFinish: tile.flat || (tile.homeTile && tile.modelData.kind === "plugin")   // our apps draw their own background
+                                        plateLook: tile.flat ? "flat" : ""
+                                        largeLogo: tile.flat
                                         logoArea: tile.homeTile ? Qt.size(240, 108) : Qt.size(0, 0)   // Home's small tile (HomeAppCard)
-                                        iconSize: tile.homeTile ? (page.homeFlatApps ? 64 : 44) : 56
-                                        radius: tile.flat || (tile.homeTile && page.homeFlatApps) ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
+                                        iconSize: tile.homeTile ? 44 : 56
+                                        radius: tile.flat ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
                                     }
                                     Loader {
                                         anchors.fill: parent
@@ -1619,7 +1623,7 @@ FocusScope {
                                     // The shine of the focused tile: one, only while focused, never animated
                                     FocusShine {
                                         anchors.fill: parent
-                                        radius: tile.flat || (tile.homeTile && page.homeFlatApps) ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
+                                        radius: tile.flat ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
                                         active: tile.focused
                                     }
                                 }
@@ -1710,7 +1714,8 @@ FocusScope {
             anchors.leftMargin: Tokens.safeX
             anchors.verticalCenter: parent.verticalCenter
             width: 104
-            height: 64
+            height: full ? 47 : 64   // a full picture keeps its tile's shape
+            fullArt: !homeFinish
             radius: Tokens.radiusS
             iconSize: 34
             item: !details.hasItem ? ({}) : details.item.kind === "fplugin" ? ({ kind: "plugin", title: details.item.title }) : details.item
@@ -1804,7 +1809,8 @@ FocusScope {
             spacing: Tokens.spaceL
             AppFace {
                 width: 300
-                height: 180
+                height: full ? 135 : 180
+                fullArt: true
                 iconSize: 78
                 item: sidebar.item
                 colorIndex: plugins.colorIndex(sidebar.item.title || "", Tokens.logoColors.length)

@@ -12,9 +12,10 @@ inherit packagegroup
 
 # A box without a generated list builds nothing.
 NONAMEOS_PLUGINS ?= ""
+NONAMEOS_EXTRAS ?= ""
 include nonameos-plugins-${MACHINE}.inc
 
-RDEPENDS:${PN} = "${NONAMEOS_PLUGINS}"
+RDEPENDS:${PN} = "${NONAMEOS_PLUGINS} ${NONAMEOS_EXTRAS}"
 
 # Needs that bitbake cannot see before packaging (enigma2-plugins makes its plugin packages while it
 # packages, so their RDEPENDS are not followed). build/tools/plugin_stage.py reports any other one as

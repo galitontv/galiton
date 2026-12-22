@@ -107,12 +107,22 @@ FocusScope {
     }
     // Home's tile styles (DECISIONS "Home channel tiles with the picon on the left"), per profile
     // "glass" (owner, 13 Dec): the Broadcast infobar's liquid glass card (FocusShine.GlassCard)
-    readonly property var homeChannelTileChoices: ["classic", "picon", "glass"]
+    readonly property var homeChannelTileChoices: ["classic", "picon", "glass", "glow", "dark"]
     function homeChannelTilesName(style) {
+        if (style === "dark")
+            return qsTr("Dark")
+        if (style === "glow")
+            return qsTr("Colour glass")
         return style === "picon" ? qsTr("Picon on the left") : style === "glass" ? qsTr("Liquid glass") : qsTr("Classic")
     }
-    readonly property var homeAppTileChoices: ["classic", "flat", "glass"]
+    readonly property var homeAppTileChoices: ["classic", "art", "flat", "glass", "glow", "dark"]
     function homeAppTilesName(style) {
+        if (style === "art")
+            return qsTr("Full picture")
+        if (style === "dark")
+            return qsTr("Dark")
+        if (style === "glow")
+            return qsTr("Colour glass")
         return style === "flat" ? qsTr("Flat launcher") : style === "glass" ? qsTr("Liquid glass") : qsTr("Classic")
     }
     // The address the UI connects to now (Settings first, then config.local.json).
@@ -288,9 +298,9 @@ FocusScope {
         list.push({ cat: "interface", kind: "choice", key: "homeRows", label: qsTr("Home rows"),
                     help: qsTr("Which rows Home shows under the programme: two of Favourites, Recently watched and Apps, or one of them alone. Apps shows the apps you add to Home from Apps (Yellow).") })
         list.push({ cat: "interface", kind: "choice", key: "homeChannelTiles", label: qsTr("Home channel tiles"),
-                    help: qsTr("How channels look in Home's rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge.") })
+                    help: qsTr("How channels look in Home's rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the channel's colour. Dark is a quiet charcoal tile that shows its colour while selected.") })
         list.push({ cat: "interface", kind: "choice", key: "homeAppTiles", label: qsTr("Home app tiles"),
-                    help: qsTr("How apps look in Home's Apps row. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge.") })
+                    help: qsTr("How apps look in Home's Apps row. Full picture gives each app a finished picture, as on the Apps screen. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the app's colour. Dark is a quiet charcoal tile that shows its colour while selected.") })
         list.push({ cat: "interface", kind: "choice", key: "infobarStyle", label: qsTr("Infobar style"),
                     help: infobarStyleHelp(Settings.value("infobarStyle", "broadcast")) })
         if (Language.rtl)   // only Arabic mirrors the infobar

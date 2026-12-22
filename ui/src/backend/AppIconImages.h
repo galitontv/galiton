@@ -5,6 +5,7 @@
 #include <QImage>
 #include <QMutex>
 #include <QQuickImageProvider>
+#include <QThreadPool>
 
 // My apps: each Enigma2 plugin's own icon (from the user's box, never bundled), decoded once and kept at
 // the size the tiles show it, so moving along the row never decodes or scales a picture again.
@@ -16,7 +17,8 @@
 class AppIconImages : public QQuickImageProvider
 {
 public:
-    AppIconImages() : QQuickImageProvider(QQuickImageProvider::Image) {}
+    AppIconImages();
+    ~AppIconImages() override;
 
     static AppIconImages *instance();
 
@@ -33,6 +35,19 @@ public:
     QString addData(const QString &id, const QByteArray &bytes);
     // Reads a file on this box (the path the bridge gave), then as addData
     QString addFile(const QString &id, const QString &path);
+    // Plugin tile pictures (DECISIONS "Plugin tile pictures: one pack"), 16:9: the finished tile, and the logo
+    // alone on a see-through picture. JPEG or PNG, the same checks and size limits as an icon. The file is read
+    // here, once; decoding happens on a helper thread (or at the first request, when that comes sooner) and the
+    // picture stays in memory at kTileWidth x kTileHeight. They return "image://appicon/tile-<id>" and
+    // ".../logo-<id>", or "" when not usable. Screens add "/<w>x<h>/<corner>" (AppFace.shaped): the middle of
+    // the picture cut to the tile's shape with round corners (QML's clip is rectangular only); each shape is
+    // made once and kept. Two more pictures are drawn the same way:
+    //   "app-iptv", "app-health"   the backgrounds of our own apps' tiles (assets/apps, in the program)
+    //   "auto-<rrggbb>"            a background in the same style for a plugin the pack does not know
+    QString addTileFile(const QString &id, const QString &path) { return addPicture(QStringLiteral("tile-"), id, path); }
+    QString addLogoFile(const QString &id, const QString &path) { return addPicture(QStringLiteral("logo-"), id, path); }
+    static constexpr int kTileWidth = 400;
+    static constexpr int kTileHeight = 225;
     // A data URL from the bridge (PC tests): "data:image/png;base64,..."
     QString addDataUrl(const QString &id, const QString &url);
     // The glass colour of a plugin's tile (DECISIONS "Apps screens redesign", plugin cards): the icon's
@@ -44,7 +59,16 @@ public:
     QImage requestImage(const QString &id, QSize *size, const QSize &requestedSize) override;
 
 private:
+    QString addPicture(const QString &kind, const QString &id, const QString &path);
+    // The picture at kTileWidth x kTileHeight: decoded, read from the program or drawn when it is not there yet
+    QImage picture(const QString &key);
+    QImage shaped(const QString &id);
     QMutex m_mutex;   // pictures may load on another thread
     QHash<QString, QImage> m_images;
     QHash<QString, QString> m_tints;
+    QHash<QString, QByteArray> m_waiting;   // key -> the file's bytes, until decoded
+    QHash<QString, QImage> m_pictures;      // key ("tile-<id>", "logo-<id>", "app-...", "auto-...") -> picture
+    QHash<QString, QImage> m_shaped;        // the whole address -> the picture cut to that shape
+    static constexpr int kMaxShaped = 600;  // a net only: a box has a few shapes per plugin
+    QThreadPool m_decoder;
 };

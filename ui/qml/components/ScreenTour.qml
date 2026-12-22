@@ -1312,7 +1312,9 @@ Item {
                     p.openCategory("interface", p.rows.findIndex(r => r.key === "homeChannelTiles")); shot("37m-settings-home-channel-tiles-row") },
             () => { press([forward()]); tileCheck(Settings.value("homeChannelTiles") === "picon", "channel tiles change with the arrow")
                     shot("37n-settings-home-channel-tiles-picon") },
-            () => { press(["down", forward()]); tileCheck(Settings.value("homeAppTiles") === "flat", "app tiles change with the arrow")
+            () => { press(["down", forward()]); tileCheck(Settings.value("homeAppTiles") === "art", "Full picture after Classic")
+                    shot("37o0-settings-home-app-tiles-full-picture") },
+            () => { press([forward()]); tileCheck(Settings.value("homeAppTiles") === "flat", "app tiles change with the arrow")
                     shot("37o-settings-home-app-tiles-flat") },
             () => { press(["ok"]); tileCheck(Settings.value("homeAppTiles") === "glass", "app tiles change with OK (Liquid glass after Flat launcher)"); next() },
             () => { settingsAt("channels"); const p = screenLoader.item
@@ -1327,13 +1329,32 @@ Item {
             () => { homeWith({ homeRows: "favApps", homeAppTiles: "glass" }); press(["down", "down"]); shot("37t-home-tiles-glass-apps", 1500) },
             () => { Skin.load("obsidian"); open("Home"); press(["down"]); shot("37u-home-tiles-glass-midnight", 1500) },
             () => { homeWith({ homeChannelTiles: "classic", homeAppTiles: "classic" }); press(["down"]); shot("37v-home-tiles-classic-midnight", 1500) },
+            // The plugin tile pack (22 Dec): Full picture, then the logo alone on Colour glass and Dark; plugins the
+            // pack does not know (own logo, name only, long Arabic name) and one without a logo-only picture
+            () => { Skin.load("default"); homeWith({ homeRows: "favApps", homeAppTiles: "art" }); press(["down", "down"])
+                    shot("37v1-home-tiles-full-picture", 1500) },
+            () => { press(Array(7).fill(forward())); shot("37v2-home-tiles-full-picture-unknown", 1200) },
+            () => { press(Array(9).fill(forward())); shot("37v3-home-tiles-full-picture-end", 1200) },
+            () => { homeWith({ homeRows: "apps" }); press(["down"]); shot("37v4-home-tiles-full-picture-big", 1500) },
+            () => { press(Array(6).fill(forward())); shot("37v5-home-tiles-full-picture-big-unknown", 1200) },
+            () => { homeWith({ homeRows: "favApps", homeChannelTiles: "glow", homeAppTiles: "glow" }); press(["down", "down"])
+                    shot("37v6-home-tiles-colour-glass", 1500) },
+            () => { press(Array(16).fill(forward())); shot("37v7-home-tiles-colour-glass-end", 1200) },
+            () => { homeWith({ homeChannelTiles: "dark", homeAppTiles: "dark" }); press(["down", "down", forward(), forward()])
+                    shot("37v8-home-tiles-dark", 1500) },
+            () => { homeWith({ homeChannelTiles: "picon", homeAppTiles: "art" }); press(["down", "down"])
+                    shot("37v9-home-tiles-full-picture-picon-left", 1500) },
+            () => { homeWith({ homeAppTiles: "flat" }); press(["down", "down"].concat(Array(16).fill(forward())))
+                    shot("37v10-home-tiles-flat-end", 1500) },
+            () => { homeWith({ homeChannelTiles: "classic", homeAppTiles: "classic" }); press(["down", "down"].concat(Array(16).fill(forward())))
+                    shot("37v11-home-tiles-classic-end", 1500) },
             () => { Skin.load("default"); Settings.setValue("homeChannelTiles", "picon"); Settings.setValue("homeAppTiles", "flat")
                     settingsAt("interface"); const p = screenLoader.item
                     p.openCategory("interface", p.rows.findIndex(r => r.key === "homeChannelTiles")); press([forward()])
                     tileCheck(Settings.value("homeChannelTiles") === "glass", "Liquid glass after Picon on the left")
                     shot("37w-settings-home-channel-tiles-glass") },
             () => { press(["down", forward()]); tileCheck(Settings.value("homeAppTiles") === "glass", "app tiles Liquid glass after Flat launcher")
-                    press([forward()]); tileCheck(Settings.value("homeAppTiles") === "classic", "back to Classic after Liquid glass"); next() },
+                    press([forward(), forward(), forward()]); tileCheck(Settings.value("homeAppTiles") === "classic", "back to Classic after Dark"); next() },
             () => { open("SettingsScreen"); Settings.setValue("logoStyle", "plain"); Settings.setValue("homeChannelTiles", "classic")
                     Settings.setValue("homeAppTiles", "classic"); resetPins(); Settings.setValue("homeRows", "both")
                     Settings.setValue("recentChannels", savedRecent); zapFavourite(1); next() },

@@ -594,6 +594,12 @@ int main(int argc, char *argv[])
     if (testScreens)
         engine.addUrlInterceptor(testScreens);
     engine.rootContext()->setContextProperty(QStringLiteral("testScreens"), testScreens != nullptr);
+    if (testScreens)   // a tile pack can be tried the same way (DECISIONS "Plugin tile pictures: one pack")
+        backend->setTileFolder(testScreensFolder + QStringLiteral("/tiles"));
+#ifdef NONAMEOS_SOURCE_TILES
+    else if (!backend->onBox())   // PC: the pack in the repository
+        backend->setTileFolder(QStringLiteral(NONAMEOS_SOURCE_TILES));
+#endif
     engine.addImageProvider(QStringLiteral("picon"), PiconImages::instance());
     engine.addImageProvider(QStringLiteral("appicon"), AppIconImages::instance());
     engine.addImageProvider(QStringLiteral("storeart"), StoreImages::instance());

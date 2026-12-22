@@ -415,14 +415,17 @@ def _keep_base_line(line):
 
 
 def plugin_feed_text(text):
-	"""Our feed's source lines turned into its plugin folders: "src/gz nonameos-all <url>/<box>/all" gives
-	"src/gz galiton-plugins-all <url>/<box>/plugins/all". Only HTTPS lines of that exact shape; the normal
+	"""Our feed's source lines turned into the plugin folders, shared by every model as in OpenPLi's feed
+	(owner, 22 Dec): "src/gz nonameos-all <url>/<box>/all" gives "src/gz galiton-plugins-all <url>/plugins/all",
+	and the same for the processor type and the box's own small folder. Bridges up to 0.72.0 read
+	<url>/<box>/plugins/, which stays online for them. Only HTTPS lines of that exact shape; the normal
 	folder (never the early one: plugins have none). "" when there is none."""
 	out = []
 	for line in (text or "").splitlines():
 		m = re.match(r"^src/gz nonameos-([a-z0-9_-]+) (https://\S+)/([a-z0-9_-]+)$", line.strip())
 		if m and m.group(1) == m.group(3) and "/candidate/" not in m.group(2) + "/":
-			out.append("src/gz %s%s %s/plugins/%s" % (PLUGIN_LIST_PREFIX, m.group(1), m.group(2), m.group(1)))
+			root = re.sub(r"^(https://[^/]+(?:/[^/]+)*)/[^/]+$", r"\1", m.group(2))   # without the box's folder
+			out.append("src/gz %s%s %s/plugins/%s" % (PLUGIN_LIST_PREFIX, m.group(1), root, m.group(1)))
 	return "\n".join(out) + "\n" if out else ""
 
 
@@ -440,7 +443,7 @@ CLI_PREFIX = "galiton-"
 
 def cli_feed_text(text, cafile=""):
 	"""/etc/opkg/galiton-feed.conf from our feed file: "src/gz nonameos-all <url>/<box>/all" gives
-	"src/gz galiton-all <url>/<box>/all" and "src/gz galiton-plugins-all <url>/<box>/plugins/all". Only
+	"src/gz galiton-all <url>/<box>/all" and "src/gz galiton-plugins-all <url>/plugins/all". Only
 	HTTPS lines of that exact shape, never the early folder. "" when there is none."""
 	ours = []
 	for line in (text or "").splitlines():

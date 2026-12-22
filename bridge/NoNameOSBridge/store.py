@@ -176,7 +176,7 @@ def _refresh_list(kind):
 			plugins.save_galiton(updates._feed_lists())
 		except Exception:
 			log.exception("our feed's plugins not saved")
-		try:   # OpenPLi's plugins built by us (<our feed>/<box>/plugins/, signed the same way)
+		try:   # OpenPLi's plugins built by us (<our feed>/plugins/, signed the same way)
 			from . import plugins
 			plugins.refresh_openpli()
 		except Exception:

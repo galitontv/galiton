@@ -40,6 +40,13 @@ Item {
     // "Liquid glass" (owner, 13 Dec): the Broadcast infobar's glass card (FocusShine.GlassCard) behind logos and picons
     readonly property bool glassChannels: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "glass"
     readonly property bool glassApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "glass"
+    // "Colour glass" (owner, 22 Dec)
+    readonly property bool glowChannels: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "glow"
+    readonly property bool glowApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "glow"
+    readonly property bool darkChannels: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "dark"
+    readonly property bool darkApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "dark"
+    // "Full picture" (owner, 22 Dec): the finished tiles, as the Apps screen always shows them
+    readonly property bool fullApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "art"
     // Channel and app tiles always share one height (owner, 5 Dec): taller with the picon-on-the-left tiles,
     // which hold their text inside; those are also wider
     readonly property int tileHeight: piconLeft ? (big ? 210 : 136) : (big ? 180 : 108)
@@ -102,6 +109,8 @@ Item {
         id: channelCard
         ChannelCard {
             glassEdge: block.glassChannels
+            glowEdge: block.glowChannels || block.darkChannels
+            darkTile: block.darkChannels
             now: block.now
             big: block.big
             piconLeft: block.piconLeft
@@ -113,6 +122,9 @@ Item {
         id: appCard
         HomeAppCard {
             glassEdge: block.glassApps
+            glowEdge: block.glowApps || block.darkApps
+            darkTile: block.darkApps
+            fullArt: block.fullApps
             big: block.big
             flat: block.flatApps
             tileHeight: block.tileHeight

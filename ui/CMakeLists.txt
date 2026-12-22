@@ -202,6 +202,10 @@ qt_add_resources(nonameos "assets"
         modules/cimenu/manifest.json
         modules/plugins/manifest.json
         assets/fonts/ReadexPro-Variable.ttf
+        assets/apps/iptv.png
+        assets/apps/health.png
+        assets/apps/iptv-full.jpg
+        assets/apps/health-full.jpg
         assets/test/logo-wide.png
         assets/test/logo-tall.png
         ${LICENCE_LISTS}
@@ -237,6 +241,10 @@ endif()
 target_compile_definitions(nonameos PRIVATE PROJECT_VERSION_STRING="${NONAMEOS_VERSION_STRING}")
 # PC fake store (FakeBackend): our style packages in ui/styles act as the feed
 target_compile_definitions(nonameos PRIVATE NONAMEOS_SOURCE_STYLES="${CMAKE_CURRENT_SOURCE_DIR}/styles")
+# PC only: the plugin tile pack of the repository (on a box the bridge names the files)
+if(NOT CMAKE_CROSSCOMPILING)
+    target_compile_definitions(nonameos PRIVATE NONAMEOS_SOURCE_TILES="${CMAKE_CURRENT_SOURCE_DIR}/../branding/plugin-logos/tiles")
+endif()
 
 # Software update (bug 4): the forum beta image has no public feed yet, so its recipe turns this OFF
 # and Settings shows no Software update row. PC builds and the owner's test images keep it ON.

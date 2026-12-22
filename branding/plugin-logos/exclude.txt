@@ -4,4 +4,5 @@
 Extensions/BTDevicesManager   # Bluetooth symbol (brand)
 Extensions/E2EmbyClient       # Emby logo (brand of Emby LLC), owner's check 14 Dec
 Extensions/SundtekControlCenter   # Sundtek company logo (brand), owner's check 14 Dec
+Extensions/SetPicon           # made of TV channel logos (brands), owner's yes 22 Dec
 Extensions/AutoBouquets       # peacock like the NBC logo (brand), owner's check 14 Dec

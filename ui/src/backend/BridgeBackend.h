@@ -195,6 +195,7 @@ private:
     QTimer m_rescueWait;  // the rescue's answer (handoverEnded) did not come: take the screen back anyway
     // My apps: icons already decoded (id -> "image://appicon/<id>", "" = not usable); asked once per id
     QHash<QString, QString> m_pluginIcons;
+    QHash<QString, QVariantMap> m_pluginTiles;   // id -> { tile, logo, glow } (tileFor)
     void loadPluginIcons(QStringList ids);
     void publishPlugins();
     QVariantList m_pluginList;   // the box's last answer, without icons

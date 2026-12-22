@@ -5,7 +5,7 @@ from Components.ConfigList import ConfigListScreen
 from Plugins.Plugin import PluginDescriptor
 from Screens.Screen import Screen
 
-from . import api, apps, av, boxinfo, boxsettings, bootcover, control, debugpage, guide_settings, handover, health, iptv_api, owif, picons, plugins, power, resume, security, startfail, store, tracks, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, guide_settings, health, tracks, volume add commands)
+from . import api, apps, av, basics, boxinfo, boxsettings, bootcover, control, debugpage, guide_settings, handover, health, iptv_api, owif, picons, plugins, power, resume, security, startfail, store, tracks, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, guide_settings, health, tracks, volume add commands)
 from .auth import load_or_create_token
 from .branding import product_name
 from .log import get_logger
@@ -54,6 +54,7 @@ def sessionstart(reason, **kwargs):
 		updates.start(server.broadcast)
 		store.start(server.broadcast)
 		plugins.start(server.broadcast)
+		basics.start()   # python and wget for outside installers, once
 		iptv_api.start(server.broadcast)
 		resume.start()  # plays the last channel again once Enigma2 is up (bug 7)
 		av.sync_output_at_start(broadcast=server.broadcast)

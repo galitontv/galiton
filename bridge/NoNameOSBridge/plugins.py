@@ -40,7 +40,7 @@ FEEDS_FILE = os.path.join(DATA, "feeds.json")
 INDEX_FILE = os.path.join(DATA, "index.json")
 GALITON_FILE = os.path.join(DATA, "galiton.json")   # our feed's plugins, saved by store.py's list job
 # OpenPLi's plugins built by us (DECISIONS "OpenPLi's plugin feed, built by us"): the Store's source
-# OPENPLI (-1), read from <our feed>/<box>/plugins/ with our signing rules after store.py's list job.
+# OPENPLI (-1), read from <our feed>/plugins/ (shared by all models) with our signing rules after store.py's list job.
 # Translation packages (<plugin>-po) are not listed: they install with their plugin.
 OPENPLI_FILE = os.path.join(DATA, "openpli.json")
 OPENPLI = -1
@@ -390,7 +390,7 @@ def save_openpli(texts):
 
 def refresh_openpli():
 	"""From store.py's list job, right after our feed answered: OpenPLi's plugins built by us, from
-	<our feed>/<box>/plugins/ in their own private folder with our signing rules (opkg refuses an unsigned
+	<our feed>/plugins/ in their own private folder with our signing rules (opkg refuses an unsigned
 	or changed list). A box whose feed has no plugin folder, or a failed download, keeps what it had."""
 	conf = updates.PLUGINS_PRIVATE
 	try:
