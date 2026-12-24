@@ -134,6 +134,8 @@ public:
     // telnet switch / all three switches do not change; "" normal
     Q_INVOKABLE void setSetupScenario(const QString &scenario);
     bool applySecurity(const QString &password, bool webLogin, bool ssh, bool telnetFtp) override;
+    QVariantMap security() const override;
+    bool setTelnetFtp(bool on) override;
     // Infobar tour: terrestrial source, no signal readings, and the normal satellite case.
     Q_INVOKABLE void setInfobarScenario(const QString &scenario);
     Q_INVOKABLE int infobarPolls() const { return m_infobarPolls; }
@@ -212,6 +214,7 @@ private:
     // PC test of the safe-start offer (NONAMEOS_FAKE_SAFESTART=1): 2160p saved, started at 1080p
     bool m_safeStart = qEnvironmentVariableIntValue("NONAMEOS_FAKE_SAFESTART") == 1;
     QString m_previewMode, m_previewRate;
+    bool m_telnetFtp = false;
     QString m_setupScenario;   // setSetupScenario
     QString m_infobarScenario;
     int m_infobarPolls = 0;   // infobar tour: prove hidden/IPTV bars do not poll

@@ -903,7 +903,7 @@ FocusScope {
         anchors.fill: parent
         title: qsTr("Apps")
         background: "dimmed"
-        status: page.optionsOpen ? "" : qsTr("%1 apps · %2 on Home").arg(page.ourItems.length + page.pluginItems.length).arg(page.pinnedCount)
+        status: page.optionsOpen ? "" : qsTr("%n app(s) · %1 on Home", "", page.ourItems.length + page.pluginItems.length).arg(page.pinnedCount)
         hints: []
 
         Item {

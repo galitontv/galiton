@@ -18,6 +18,28 @@ QtObject {
     // Moves on every half minute, so "5 min ago" stays right while the panel shows
     property real now: Date.now() / 1000
 
+    // The sliding notice over live TV (UpdateNotice): three times for one set of versions, on three
+    // different days, then only the bell. Kept for the box ("updateNotice"), so a restart does not repeat it.
+    readonly property int noticeTimes: 3
+    property int noticeLeft: 0
+    property string noticeDay: ""   // the day it last showed, "2026-12-23"
+    readonly property string today: Qt.formatDate(new Date(now * 1000), "yyyy-MM-dd")
+    readonly property bool noticeDue: noticeLeft > 0 && today > noticeDay && Settings.revision >= 0 && Settings.value("updateNotice", true)
+    function setNotice(left, day) {
+        noticeLeft = left
+        noticeDay = day
+        Settings.setDeviceValue("updateNotice", { left: left, day: day })
+    }
+    function noticeShown() {
+        now = Date.now() / 1000
+        setNotice(noticeLeft - 1, today)
+    }
+    // Installed, gone from the feed, or the viewer opened Software update: no more reminders
+    function noticeDone() {
+        if (noticeLeft > 0)
+            setNotice(0, "")
+    }
+
     // Line drawings on a 24 x 24 grid (LineGlyph)
     readonly property var glyphs: ({
         bell: ["M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z", "M10 20.5a2 2 0 0 0 4 0"],
@@ -146,13 +168,18 @@ QtObject {
             return
         started = true
         load()
+        const notice = Settings.deviceValue("updateNotice", null) || {}
+        noticeLeft = Math.max(0, Math.min(noticeTimes, Number(notice.left) || 0))
+        noticeDay = String(notice.day || "")
         storeWasRunning = !!(Backend.store && Backend.store.job)
         iptvWasRunning = refreshRunning(Backend.iptvRefresh)
         // After a software update: the interface version changed since the last start
         const version = Qt.application.version
         const seen = Settings.deviceValue("notifyVersion", "")
-        if (seen !== "" && seen !== version)
+        if (seen !== "" && seen !== version) {
             post("updated", "", { version: version })
+            noticeDone()
+        }
         if (seen !== version)
             Settings.setDeviceValue("notifyVersion", version)
         updateFound(Backend.softwareUpdate)
@@ -166,6 +193,7 @@ QtObject {
             return
         if (result.kind === "install") {
             dropType("updateReady")
+            noticeDone()
             return
         }
         if (result.kind !== "check")
@@ -173,6 +201,7 @@ QtObject {
         const found = result.updates || []
         if (found.length === 0) {
             dropType("updateReady")
+            noticeDone()
             return
         }
         const key = found.map(u => u.name + " " + u.available).sort().join(",")
@@ -181,6 +210,7 @@ QtObject {
         Settings.setDeviceValue("notifyUpdate", key)
         dropType("updateReady")
         post("updateReady", "", { count: found.length })
+        setNotice(noticeTimes, "")
     }
     function refreshRunning(refresh) {
         return !!refresh && refresh.job !== null && refresh.job !== undefined

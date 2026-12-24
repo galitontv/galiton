@@ -345,6 +345,10 @@ bool FakeBackend::handover(const QString &screen)
         qCWarning(lcBackend) << "Handover refused," << m_handover << "is already open";
         return false;
     }
+    if (screen == QLatin1String("multiboot") && m_update.value(QStringLiteral("job")).toString() == QLatin1String("install")) {
+        QTimer::singleShot(0, this, [this, screen] { emit handoverFailed(screen, QStringLiteral("installing")); });
+        return true;
+    }
     m_handover = screen;
     qCInfo(lcBackend) << "Handover to Enigma2 screen" << screen;
     emit handoverChanged();
@@ -627,6 +631,7 @@ QVariantMap FakeBackend::boxInfo() const
         { QStringLiteral("network"), QVariantList { net("eth0", false, noCable ? "" : "192.0.2.10", "00:00:5e:00:53:01", !noCable), net("wlan0", true, "", "00:00:5e:00:53:02", false) } },
         { QStringLiteral("tuners"), QVariantList {} },
         { QStringLiteral("uptime"), 190481 },
+        { QStringLiteral("multiboot"), true },
     };
 }
 
@@ -1043,6 +1048,29 @@ bool FakeBackend::applySecurity(const QString &password, bool webLogin, bool ssh
         return Backend::applySecurity(password, webLogin, ssh, telnetFtp);
     QTimer::singleShot(300, this, [this, all] {
         emit securityApplied(false, false, all ? QStringLiteral("not switched: webLogin ssh telnetFtp") : QStringLiteral("not switched: telnetFtp"));
+    });
+    return true;
+}
+
+QVariantMap FakeBackend::security() const
+{
+    QVariantMap status = Backend::security();
+    status.insert(QStringLiteral("telnetFtp"), m_telnetFtp);
+    return status;
+}
+
+// Settings -> Network -> Telnet and FTP: "telnetStaysOn" (setup scenario) fails like a server that did not follow
+bool FakeBackend::setTelnetFtp(bool on)
+{
+    const bool stuck = m_setupScenario == QLatin1String("telnetStaysOn");
+    const bool noPassword = m_setupScenario == QLatin1String("noPassword");
+    qCInfo(lcBackend) << "Telnet and FTP (fake):" << (on ? "on" : "off");
+    QTimer::singleShot(300, this, [this, on, stuck, noPassword] {
+        if (!stuck && !noPassword)
+            m_telnetFtp = on;
+        emit securityApplied(!stuck && !noPassword, false,
+                             stuck ? QStringLiteral("not switched: telnetFtp") : noPassword ? QStringLiteral("password needed") : QString());
+        emit securityChanged();
     });
     return true;
 }

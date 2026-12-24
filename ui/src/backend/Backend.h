@@ -306,6 +306,8 @@ public:
     Q_INVOKABLE virtual void loadSecurity() {}
     // telnetFtp: telnet and FTP (unencrypted) on or off; the box ships with both off
     Q_INVOKABLE virtual bool applySecurity(const QString &password, bool webLogin, bool ssh, bool telnetFtp);
+    // Settings -> Network: only telnet and FTP, everything else stays as it is. Answer: securityApplied
+    Q_INVOKABLE virtual bool setTelnetFtp(bool on) { Q_UNUSED(on) return false; }
 
     virtual QVariantMap tunerSetup() const { return {}; }
     Q_INVOKABLE virtual void loadTunerSetup() {}

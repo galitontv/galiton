@@ -15,7 +15,8 @@
 #
 # Safety: the cover never traps the viewer. It closes itself after WATCHDOG_S even if the UI never
 # arrives (crash, autostart gave up, this box cannot draw the UI), leaving plain Enigma2 usable; it is
-# not shown when autostart is off or the first-start wizard has not run; it closes if the box goes to
+# not shown when autostart is off, when the start-up script no longer runs (startfail.ui_coming) or the
+# first-start wizard has not run; it closes if the box goes to
 # standby. It holds the remote only until the UI acquires it (before_acquire releases it in time).
 #
 # The Progress class below has no enigma import, so the ordering and the text are unit-tested on the PC.
@@ -153,6 +154,10 @@ def start(broadcast=None):
 	except Exception:
 		log.exception("start-up cover could not open; Enigma2 stays visible")
 		_cover = None
+
+
+def showing():
+	return _cover is not None
 
 
 def note(stage):

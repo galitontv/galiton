@@ -34,6 +34,9 @@ FocusScope {
     // ask for when the run stops
     property string satTarget: ""
     property string satPending: ""
+    // Nothing but the picture shows (Main's update notice may slide in)
+    readonly property bool pictureOnly: !infobar.shown && !trackPanel.shown && !playerPanel.shown && typed === ""
+                                        && !retryTimer.running && !noticeTimer.running
     IptvText { id: words }
 
     function say(text) {

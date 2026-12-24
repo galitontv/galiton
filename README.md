@@ -4,7 +4,7 @@ Galiton is a modern TV interface (Qt 6 / QML) on top of OpenPLi Enigma2, distrib
 
 Website and downloads: https://www.galiton.tv
 
-Boxes for beta 1, tested by us: Vu+ Zero 4K (`vuzero4k`), GigaBlue UHD Trio 4K (`gbtrio4k`). Tested by the community: Novaler Multibox 4K Pro (`multiboxpro`). Built the same way but never tested on a real box: GigaBlue UHD Trio 4K Pro (made by the `gbtrio4k` build), Octagon SF8008 (`sf8008`), Octagon SF8008 Mini (`sf8008m`), Uclan Ustym 4K Pro (`ustym4kpro`), Vu+ Uno 4K SE (`vuuno4kse`).
+Boxes for beta 1, tested by us: Vu+ Zero 4K (`vuzero4k`), GigaBlue UHD Trio 4K (`gbtrio4k`). Tested by the community: Novaler Multibox 4K Pro (`multiboxpro`), Novaler Multibox 4K SE (`multiboxse`), Vu+ Solo 4K (`vusolo4k`), Vu+ Duo 4K SE (`vuduo4kse`), Vu+ Ultimo 4K (`vuultimo4k`), Octagon SF8008 (`sf8008`). Built the same way but never tested on a real box: GigaBlue UHD Trio 4K Pro (made by the `gbtrio4k` build), Octagon SF8008 Mini (`sf8008m`), Uclan Ustym 4K Pro (`ustym4kpro`), Vu+ Uno 4K SE (`vuuno4kse`).
 
 ## What is in this repository
 

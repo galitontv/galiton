@@ -207,7 +207,7 @@
   },
   {
    "name": "enigma2-plugin-extensions-nonameosbridge",
-   "version": "0.64.0",
+   "version": "0.75.0",
    "licence": "GPL-2.0-or-later",
    "packages": 1,
    "kind": "ours"
@@ -1075,7 +1075,7 @@
   },
   {
    "name": "nonameos-plugin-logos",
-   "version": "1.0.2",
+   "version": "1.2.0",
    "licence": "GPL-2.0-only & GPL-2.0-or-later & GPL-3.0-only & PD",
    "packages": 1,
    "kind": "ours"

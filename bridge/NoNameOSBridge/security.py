@@ -3,6 +3,7 @@
 # telnet/FTP (inetd).
 #   securityStatus  read-only, any signed-in client: { testMode, passwordSet, webLogin, ssh, telnetFtp }
 #   securitySet     UI owner only (server.py): { password (optional), webLogin, ssh, telnetFtp (optional) }
+#                   or { telnetFtp } alone (Settings -> Network): nothing else is touched
 # A switch counts as done only when the box's open ports show it (audit F06): the init scripts answer 0
 # even when they did nothing. Otherwise securitySet answers { error: "not switched: ssh telnetFtp" } with
 # the switches that failed; the password and the other switches are saved all the same.
@@ -288,7 +289,8 @@ def set_security(msg):
 	password = msg.get("password")
 	web, ssh = msg.get("webLogin"), msg.get("ssh")
 	telnet_ftp = msg.get("telnetFtp")   # None: an older UI without the switch, left as it is
-	if web not in (True, False) or ssh not in (True, False):
+	telnet_only = set(msg) & {"password", "webLogin", "ssh", "telnetFtp"} == {"telnetFtp"} and telnet_ftp is not None
+	if not telnet_only and (web not in (True, False) or ssh not in (True, False)):
 		return {"error": "webLogin and ssh must be true or false"}
 	if telnet_ftp not in (None, True, False):
 		return {"error": "telnetFtp must be true or false"}
@@ -303,8 +305,7 @@ def set_security(msg):
 			return {"error": reason}
 	test = _test_mode()
 	log.info("%s: password %s, web login %s, SSH %s, telnet/FTP %s", "TEST MODE, nothing changed" if test else "applying",
-		"new" if password else "kept", "on" if web else "off", "on" if ssh else "off",
-		"unchanged" if telnet_ftp is None else "on" if telnet_ftp else "off")
+		"new" if password else "kept", *("unchanged" if on is None else "on" if on else "off" for on in (web, ssh, telnet_ftp)))
 	if test:
 		return {"applied": False, "testMode": True}
 	# Password first: the switches only matter once the box has one

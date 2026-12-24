@@ -12,6 +12,7 @@ Window {
     title: Branding.name
 
     property bool showGuides: false
+    property alias updateNotice: updateNotice   // the screen tour checks it
     // Screen shown now: a file name from qml/screens without ".qml".
     property string screenName: startScreen()
     // Apps and Settings are prepared once in the background a few seconds after the start, so opening them the
@@ -285,6 +286,14 @@ Window {
             }
         }
 
+        // A new version is ready: a small pill for a few seconds, only over the bare live picture
+        UpdateNotice {
+            id: updateNotice
+            quiet: window.screenName === "Watch" && !!screen.item && screen.item.pictureOnly === true && !Backend.unreachable
+                   && !handover.active && !handoverStuck.active && !sharpnessKeep.active && !pictureSafety.active && !standbyLayer.active
+            opacity: shell.opacity
+        }
+
         VolumeBar {
             opacity: shell.opacity
         }
@@ -364,6 +373,7 @@ Window {
 
         // Safe resolution: "Switch to 2160p?" after a safe start, and the rescue key's note
         PictureSafety {
+            id: pictureSafety
             anchors.fill: parent
             onActiveChanged: active ? forceActiveFocus() : shell.forceActiveFocus()
         }

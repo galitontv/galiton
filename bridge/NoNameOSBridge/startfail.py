@@ -6,6 +6,10 @@
 #   (the debug page on a phone when OpenWebif's login is on, or a USB stick).
 # Choices: Save the log to a USB stick, Try again, Close, Don't show this again.
 #
+# Enigma2 starts again after that (a plugin's installer restarts it; found 23 Dec: the start-up cover then held
+# the remote for 90 s with no UI coming): ui_coming() says whether the start-up script still runs, so the cover
+# is only shown when our UI really comes; after "crashed" the script is started again, once per power on.
+#
 # Light: one file check every CHECK_S seconds while Enigma2 runs (the start-up script can give up at any
 # time, also hours later); it stops once the message was shown. The check only looks for the note. The log zip is the debug page's (every file masked);
 # it is built in a worker thread and written only to a drive of the box (never a network share).
@@ -27,6 +31,8 @@ SHOWN_FILE = "/tmp/nonameos-start-failed.shown"   # shown once per power on (an 
 NEVER_FILE = "/etc/enigma2/nonameos/no-start-failed-message"   # "Don't show this again"
 INFO_FILE = "/usr/lib/enigma.info"
 UI_INIT = "/etc/init.d/nonameos-ui"
+HELPER_PID = "/var/run/nonameos-boot.pid"         # written by nonameos-boot while it runs
+RETRIED_FILE = "/tmp/nonameos-start-retried"      # started again by itself once per power on, never in a loop
 REASONS = ("nogpu", "crashed")
 CHECK_S = 5
 TITLE_SIZE = {"fr": 64}   # French is longer: 72 px does not fit the 940 px title space
@@ -147,6 +153,17 @@ def read_note(path=NOTE_FILE):
 	except OSError:
 		return None
 	return reason if reason in REASONS else None
+
+
+def helper_running(pidfile=HELPER_PID, proc="/proc"):
+	"""Whether the start-up script (nonameos-boot) runs: only then does our UI come."""
+	try:
+		with open(pidfile) as f:
+			pid = int(f.read())
+		with open("%s/%d/cmdline" % (proc, pid), "rb") as f:   # a stale number may belong to another program
+			return b"nonameos-boot" in f.read()
+	except (OSError, ValueError):
+		return False
 
 
 def machine(path=INFO_FILE):
@@ -300,11 +317,26 @@ def skin_xml(rtl, web, chip, regular="GalitonRegular", semibold="GalitonSemiBold
 _watch = {"timer": None, "open": False}
 
 
+def ui_coming():
+	"""Called from sessionstart, before the start-up cover: whether our UI will come. When the start-up script
+	had given up after quick restarts, it is started again here, once per power on."""
+	try:
+		if helper_running():
+			return True
+		if read_note(NOTE_FILE) == "crashed" and not os.path.exists(RETRIED_FILE):
+			open(RETRIED_FILE, "w").close()   # first: without it no try, so never a loop
+			log.info("the start-up script had given up; Enigma2 started again: trying the UI once more")
+			_start_ui()
+			return True
+		log.info("the start-up script does not run: no UI will come, Enigma2 stays")
+		return False
+	except Exception:
+		log.exception("could not tell whether the UI will come")
+		return False
+
+
 def start():
 	"""Called from sessionstart (and after Try again): watch for the note until the message is shown."""
-	if os.path.exists(NEVER_FILE):
-		log.info("start failure message switched off by the viewer")
-		return
 	try:
 		from enigma import eTimer
 		timer = eTimer()
@@ -343,11 +375,19 @@ def _check():
 def _check_once():
 	if _watch["open"] or _in_standby():
 		return
-	reason = read_note()
+	reason = read_note(NOTE_FILE)
 	if reason is None:
-		return   # our UI runs (or is still starting): look again in CHECK_S seconds
+		# Our UI runs, or is still starting: look again in CHECK_S seconds. Only while the start-up cover holds
+		# the remote: is the start-up script still there? It can end without a note, or a new try can fail.
+		from . import bootcover
+		if bootcover.showing() and not helper_running():
+			log.warning("the start-up script ended without a note: the start-up cover is closed, Enigma2 stays")
+			bootcover.close("start-up script gone")
+		return
 	if os.path.exists(SHOWN_FILE) or os.path.exists(NEVER_FILE):
 		_stop()
+		from . import bootcover
+		bootcover.close("start failed")   # no message this time, but no UI will come either
 		return
 	_stop()
 	_show(reason)
@@ -542,17 +582,21 @@ def _save(lang, reason):
 	save_log(finished)
 
 
-def _retry():
-	"""Start our UI once more through its normal start-up script (which removes the note); if it gives
-	up again, the message comes back."""
+def _start_ui():
+	"""Our UI's normal start-up script once more, without the old note; if it gives up again, the
+	message comes back."""
 	from . import debugpage
 	for path in (NOTE_FILE, SHOWN_FILE):
 		try:
 			os.remove(path)
 		except OSError:
 			pass
-	log.info("start failure message: trying the UI again")
 	debugpage._run("%s start" % UI_INIT, 10)
+
+
+def _retry():
+	log.info("start failure message: trying the UI again")
+	_start_ui()
 	start()
 
 

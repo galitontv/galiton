@@ -7,7 +7,8 @@
 #   updateRestart  UI owner only: restart Enigma2's TV software after the bridge itself was updated
 #   updateEarly    UI owner only: "Get early updates" on or off (DECISIONS "Early updates and the daily
 #                  update check"): the same server's candidate folder, never an address from a client
-#   (no request)   the bridge itself runs the same check once a night at 04:30 (nightly); never installs
+#   (no request)   the bridge itself runs the same check once a night at 04:30 (nightly), and when its
+#                  hourly look at one tiny file says the feed changed (look); never installs
 # Only installed packages, never a name from a client: ours (NAMES, store styles) and the OpenPLi
 # base packages we rebuilt at our pinned commits and put in our signed feed (base_allowed; DECISIONS
 # "Base (OpenPLi) updates reach users through our feed"). Kernel, drivers, bootloader and opkg itself
@@ -15,8 +16,10 @@
 # a private config folder (OPKG_CONF_DIR) that holds the box's own opkg settings, the signing rules
 # and our feed only, so no other feed is used. Checks and installs run in a worker thread: Enigma2's
 # main loop (and the TV picture) never waits for the network or opkg. Progress goes out as events.
+import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -92,6 +95,14 @@ POLL_MS = 300
 NIGHTLY = "04:30"
 NIGHTLY_FILE = "/etc/enigma2/nonameos/update-nightly.json"   # {"slot": <the 04:30 last checked for>}
 NIGHTLY_EVERY_MS = 10 * 60 * 1000
+# Hourly look (DECISIONS "Sliding update notice"): reads one signature file of our feed (119 bytes, made
+# new by every upload). Only when it differs from the one of the last good check, the normal check runs.
+LOOK_FILE = "/etc/enigma2/nonameos/update-look.json"   # {"mark": <that signature's mark>}
+LOOK_FIRST_MS = 3 * 60 * 1000      # after Enigma2's start, plus up to 2 min so boxes do not all ask at once
+LOOK_EVERY_MS = 60 * 60 * 1000
+LOOK_AGAIN_MS = 10 * 60 * 1000     # something was in the way (a recording, a job, no network time yet)
+LOOK_WAIT_MS = 30 * 1000           # the file is being read in a worker thread
+LOOK_MAX_BYTES = 4096
 
 _lock = threading.Lock()
 # job: "", "check", "install". blocked: "" or why no new job may start until Enigma2 restarts
@@ -103,6 +114,9 @@ _timer = None
 _sent_seq = 0
 _restart_timer = None
 _night_timer = None
+_look_timer = None
+# step: "" (nothing asked), "reading" (the worker thread runs), "read" (changed says what it found)
+_look = {"step": "", "changed": False}
 session = None   # set by plugin.py (recordings check)
 
 
@@ -778,7 +792,10 @@ def _upgrade(updates, names, base, before):
 
 def _work(kind):
 	try:
+		mark = feed_mark() if kind == "check" else ""   # read first: an upload during the check is seen next hour
 		result = run_check() if kind == "check" else run_install()
+		if mark and result.get("ok"):
+			_write_mark(mark)
 	except Exception:
 		log.exception("%s failed", kind)
 		result = {"kind": kind, "ok": False, "error": "failed", "time": int(time.time())}
@@ -966,18 +983,23 @@ def _write_done(slot):
 	os.replace(NIGHTLY_FILE + ".new", NIGHTLY_FILE)
 
 
+def _in_the_way(now):
+	"""True while the box must not check by itself: Software update cannot check (off, not signed, no network
+	time), a recording runs, a job is busy or an install waits for its restart."""
+	if readiness(now)[0] or _recording():
+		return True
+	with _lock:
+		return bool(_state["job"] or _state["blocked"] or waits_for_restart(_state["result"]))
+
+
 def nightly():
 	"""Every 10 min: when a nightly check is due, start the normal check (the UI hears the result as
-	usual). Waits, and looks again 10 min later, while Software update cannot check (off, not signed,
-	no network time), a recording runs, a job is busy or an install waits for its restart."""
+	usual). Waits, and looks again 10 min later, while something is in the way."""
 	try:
 		now = time.time()
 		slot = nightly_slot(now, _read_done())
-		if not slot or readiness(now)[0] or _recording():
+		if not slot or _in_the_way(now):
 			return
-		with _lock:
-			if _state["job"] or _state["blocked"] or waits_for_restart(_state["result"]):
-				return
 		_write_done(slot)
 		log.info("nightly check")
 		_start("check")
@@ -986,6 +1008,76 @@ def nightly():
 	finally:
 		if _night_timer is not None:
 			_night_timer.start(NIGHTLY_EVERY_MS, True)
+
+
+# --- hourly look: did the feed change? ------------------------------------------------------------
+
+def feed_mark():
+	"""A short mark of our feed as it is now (its address and the first list's signature), or "" when it
+	cannot be read. Only a hint to run the normal check, which proves everything itself. Worker threads only."""
+	try:
+		if readiness()[0]:
+			return ""
+		from .store_catalog import fetch   # HTTPS with opkg's certificate file only, no redirects
+		url = feed_urls(feed_text())[0].rstrip("/") + "/Packages.sig"
+		data, _ = fetch(url, feed_ca(), LOOK_MAX_BYTES, timeout=PROBE_TIMEOUT)
+		return hashlib.sha256(url.encode() + b"\n" + data).hexdigest() if data else ""
+	except Exception:
+		log.exception("feed mark")
+		return ""
+
+
+def _read_mark():
+	try:
+		with open(LOOK_FILE, encoding="utf-8") as f:
+			return str(json.load(f).get("mark", ""))
+	except (OSError, ValueError, AttributeError):
+		return ""
+
+
+def _write_mark(mark):
+	"""After a good check only, so a failed one is tried again an hour later. Written only when it changed."""
+	try:
+		if mark == _read_mark():
+			return
+		os.makedirs(os.path.dirname(LOOK_FILE), exist_ok=True)
+		with open(LOOK_FILE + ".new", "w", encoding="utf-8") as f:
+			json.dump({"mark": mark}, f)
+		os.replace(LOOK_FILE + ".new", LOOK_FILE)
+	except OSError:
+		log.exception("feed mark not kept")
+
+
+def _look_work():
+	mark = feed_mark()   # never raises
+	_look["changed"] = bool(mark) and mark != _read_mark()
+	_look["step"] = "read"
+
+
+def look():
+	"""Every hour: read the feed's mark in a worker thread, and half a minute later start the normal check
+	when it changed (the UI hears the result as usual). Never installs. No network: quiet, next hour."""
+	wait = LOOK_EVERY_MS
+	try:
+		if _look["step"] == "reading":
+			wait = LOOK_WAIT_MS
+		elif _in_the_way(time.time()):
+			wait = LOOK_AGAIN_MS
+		elif _look["step"] == "":
+			_look["step"] = "reading"
+			threading.Thread(target=_look_work, name="nonameos-look", daemon=True).start()
+			wait = LOOK_WAIT_MS
+		else:
+			_look["step"] = ""
+			if _look["changed"]:
+				log.info("the feed changed")
+				_start("check")
+	except Exception:
+		_look["step"] = ""
+		log.exception("hourly look")
+	finally:
+		if _look_timer is not None:
+			_look_timer.start(wait, True)
 
 
 # --- events ---------------------------------------------------------------------------------------
@@ -1004,7 +1096,7 @@ def _poll():
 
 
 def start(broadcast):
-	global _broadcast, _timer, _night_timer
+	global _broadcast, _timer, _night_timer, _look_timer
 	from enigma import eTimer
 	_broadcast = broadcast
 	_timer = eTimer()
@@ -1012,6 +1104,9 @@ def start(broadcast):
 	_night_timer = eTimer()
 	_night_timer.callback.append(nightly)
 	_night_timer.start(NIGHTLY_EVERY_MS, True)
+	_look_timer = eTimer()
+	_look_timer.callback.append(look)
+	_look_timer.start(LOOK_FIRST_MS + random.randrange(2 * 60 * 1000), True)
 	try:
 		rehold_pending()   # only after a job stopped part-way (the file is normally absent: no opkg run)
 	except Exception:

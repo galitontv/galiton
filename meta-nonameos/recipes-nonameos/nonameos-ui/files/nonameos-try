@@ -17,6 +17,10 @@
 #             never the software fallback (it stops Enigma2 and shows fake data). Without a known
 #             graphics family it exits with 3 and Enigma2 stays as it is.
 # Exit 43 from the UI = "start me again" (a start setting changed): handled here, callers never see it.
+# Exit 42 from the UI (Enigma2 went away) after RAN_OK seconds or more: "boot" answers 44, which nonameos-boot
+# does not count as a failed start. Plugin installers restart Enigma2; several in a row made nonameos-boot give
+# up (23 Dec; its own limit is 60 s). Done here because this file reaches every box by Software update and
+# nonameos-boot does not: updating its package would stop the UI in the middle of the update.
 # Usage on the box: nonameos-try [auto|broadcom|mali|software|boot]     stop it with: nonameos-try stop
 LOG=/tmp/nonameos-ui-try.log
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -24,6 +28,7 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 CONNECTORS=$ROOT/usr/lib/plugins/egldeviceintegrations
 CONNECTOR=$CONNECTORS/libqeglfs-broadcom-integration.so
 MALI_CONNECTOR=$CONNECTORS/libqeglfs-mali-integration.so
+RAN_OK=${NONAMEOS_TRY_RAN_OK:-20}   # seconds; the variable is only for the tests
 QUICK_FAIL=10   # seconds: a graphics-chip start that ends sooner than this counts as failed
 
 if [ "$1" = "stop" ]; then
@@ -33,6 +38,12 @@ fi
 
 log() {
 	echo "$(date '+%H:%M:%S') $*" >> $LOG
+}
+
+# Seconds since power on (not the clock: it jumps from 1970 when the box gets the time from the internet)
+seconds_on() {
+	read -r up _ < /proc/uptime
+	echo "${up%%.*}"
 }
 
 # A file from the image (/usr/lib) or from the bundle ($ROOT/usr/lib)
@@ -144,9 +155,11 @@ run_ui() {
 	log "start, drawing: $GRAPHICS"
 	free >> $LOG
 	STARTED=$(date +%s)
+	STARTED_UP=$(seconds_on)
 	$ROOT/usr/bin/nonameos >> $LOG 2>&1
 	CODE=$?
 	RAN=$(( $(date +%s) - STARTED ))
+	RAN_UP=$(( $(seconds_on) - STARTED_UP ))
 	log "stopped after ${RAN}s, exit $CODE"
 }
 
@@ -185,4 +198,8 @@ if [ "$MODE" != "boot" ] && [ "$GRAPHICS" != "software" ] && [ $CODE -ne 0 ] && 
 	run_ui
 fi
 [ "$GRAPHICS" = "software" ] && init 3
+if [ "$MODE" = "boot" ] && [ $CODE -eq 42 ] && [ $RAN_UP -ge $RAN_OK ]; then
+	log "Enigma2 went away after ${RAN_UP}s: not a failed start (exit 44)"
+	CODE=44
+fi
 exit "$CODE"

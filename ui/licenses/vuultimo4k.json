@@ -228,7 +228,7 @@
   },
   {
    "name": "enigma2-plugin-extensions-nonameosbridge",
-   "version": "0.74.1",
+   "version": "0.75.0",
    "licence": "GPL-2.0-or-later",
    "packages": 1,
    "kind": "ours"

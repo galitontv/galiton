@@ -25,7 +25,7 @@ POLL_MS = 500
 # factory reset and the plugin browser), as the remote's Menu key opens it; added for Settings ->
 # System -> "Enigma2 menu (advanced)" (owner, 25 Nov; approved for the test box, review before beta).
 SCREENS = ("teletext", "cimenu", "plugins", "tuners", "satfinder", "scan", "manualscan", "channels",
-	"menu", "network", "recordings", "timers", "mediaplayer", "epgsources")
+	"menu", "network", "recordings", "timers", "mediaplayer", "epgsources", "multiboot")
 
 # Screens opened through Enigma2's own infobar, exactly as the remote's keys open them (Menu, PVR).
 # Like teletext and the channel list they have ended when Enigma2 is back at the screen it started
@@ -147,6 +147,11 @@ def _screen(name):
 		# channel while a file plays and plays the channel again when it closes.
 		from Plugins.Extensions.MediaPlayer.plugin import MediaPlayer
 		return MediaPlayer
+	if name == "multiboot":
+		# Settings -> System -> Power -> Start another image: OpenPLi's own list of the images on a box
+		# with multiboot. Enigma2 writes the start file and restarts the box; the bridge only opens it.
+		from Screens.FlashImage import MultibootSelection
+		return MultibootSelection
 	return None
 
 
@@ -237,6 +242,12 @@ def handover(msg):
 		if not ready:
 			log.info("%s not opened: no tuner with a satellite set up", name)
 			return {"error": "no tuner set up"}
+	if name == "multiboot":
+		# It restarts the box: not in the middle of an install (the rule of the restart rows, power.py)
+		from . import updates
+		if updates.installing():
+			log.info("multiboot not opened: installing")
+			return {"error": "installing"}
 	base = api.session.current_dialog
 	if name in WATCHED:
 		try:

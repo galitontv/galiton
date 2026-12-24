@@ -40,8 +40,10 @@ def sessionstart(reason, **kwargs):
 	updates.session = api.session
 	log.info("bridge %s starting", VERSION)
 	# Cover Enigma2's own screen from the first moment, before anything slow (it closes when the UI
-	# takes the remote, or by itself if the UI never arrives).
-	bootcover.start()
+	# takes the remote, or by itself if the UI never arrives). Not when the start-up script no longer runs:
+	# the cover would hold the remote with no UI coming.
+	if startfail.ui_coming():
+		bootcover.start()
 	startfail.start()   # tells the viewer if the start-up script gives up on our UI (never raises)
 	owif.install()   # OpenWebif's screenshot and web remote work with our UI (never raises)
 	try:

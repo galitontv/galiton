@@ -57,6 +57,7 @@ qt_add_qml_module(nonameos
         qml/components/Notifications.qml
         qml/components/IconCache.qml
         qml/components/NotificationBell.qml
+        qml/components/UpdateNotice.qml
         qml/components/NotificationsPanel.qml
         qml/components/LineGlyph.qml
         qml/components/Infobar.qml

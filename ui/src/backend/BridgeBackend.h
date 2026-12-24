@@ -81,6 +81,7 @@ public:
     void loadTunerSignal() override;
     void loadSecurity() override;
     bool applySecurity(const QString &password, bool webLogin, bool ssh, bool telnetFtp) override;
+    bool setTelnetFtp(bool on) override;
     QVariantMap softwareUpdate() const override;
     void loadSoftwareUpdate() override;
     QVariantMap store() const override { return m_store; }
@@ -219,6 +220,7 @@ private:
     bool m_boxHealthAsked = false; // a "boxHealth" request is on its way: never send a second one
     QVariantMap m_av;        // last "avSettings" answer
     QVariantMap m_volume;    // { level, muted } from the last volume answer
+    void sendSecurity(const QVariantMap &params);
     QVariantMap m_security;  // last "securityStatus" answer
     QVariantMap m_store;          // last "storeStatus" answer or "store" event
     void storeRequest(const QString &type, const QVariantMap &params);

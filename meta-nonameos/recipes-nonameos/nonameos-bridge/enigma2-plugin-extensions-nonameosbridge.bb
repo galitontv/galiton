@@ -2,7 +2,7 @@ SUMMARY = "Galiton Bridge: Enigma2 plugin the Galiton UI talks to"
 DESCRIPTION = "WebSocket server on 127.0.0.1 with a token; developer mode off by default."
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/GPL-2.0-or-later;md5=fed54355545ffd980b814dab4a3b312c"
-PV = "0.74.1"
+PV = "0.75.0"
 
 require conf/nonameos-src.inc
 inherit externalsrc allarch

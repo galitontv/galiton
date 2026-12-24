@@ -164,6 +164,10 @@ FocusScope {
     // flags so the row list is not rebuilt each time the guide status changes
     readonly property bool guideOffered: !!Backend.guideSettings.time
     readonly property bool epgImportOffered: !!Backend.guideSettings.epgimport
+    // Telnet and FTP: once the box told how the switch stands (never with OpenWebif on the PC)
+    readonly property bool telnetOffered: (Backend.kind === "bridge" || Backend.kind === "fake") && Backend.security.telnetFtp !== undefined
+    property bool telnetAsked: false   // sent, no answer yet
+    property bool telnetWanted: false
     // IPTV playback rows: a bridge that answers iptvPlayer (0.66) and has exteplayer3 to switch to
     readonly property bool playerOffered: !!Backend.iptvPlayer.mode && !!Backend.iptvPlayer.exteplayer3
     readonly property var playerModes: ["auto", "gst", "exte"]
@@ -340,6 +344,10 @@ FocusScope {
             list.push({ cat: "network", kind: "info", key: "connection", label: qsTr("Connection"), help: networkText() })
         list.push({ cat: "network", kind: "enigma2", key: "handover", screen: "network", label: qsTr("Network setup"),
                     help: qsTr("Wired and Wi-Fi settings, in the receiver's own network screen. While the network restarts, the box is offline for a moment.") })
+        // Telnet and FTP (the wizard's Password step has the same switch): off on every new box
+        if (telnetOffered)
+            list.push({ cat: "network", kind: "choice", key: "telnetFtp", label: qsTr("Telnet and FTP"),
+                        help: qsTr("Lets programs on your computer copy files to the box or give it commands, for example a channel list editor. The user name is root, with your box password. That password travels unprotected on your home network, so turn this off when you do not need it.") })
         // PC only (owner, 7 Dec): on the box the UI talks to its own bridge, so the address means nothing there
         if (Backend.kind !== "bridge")
             list.push({ cat: "network", kind: "address", key: "boxHost", label: qsTr("Box address"),
@@ -387,6 +395,10 @@ FocusScope {
                     help: qsTr("Restarts the receiver's TV software. Live TV stops for about a minute. Not while a recording runs or is about to start.") })
         list.push({ cat: "system", group: power, kind: "action", key: "rebootBox", confirm: true, label: qsTr("Restart the box"),
                     help: qsTr("Switches the receiver off and on again. It takes a few minutes. Not while a recording runs or is about to start.") })
+        // Only on a box where Enigma2 found image slots (bridge boxInfo.multiboot)
+        if (Backend.boxInfo.multiboot === true)
+            list.push({ cat: "system", group: power, kind: "enigma2", key: "handover", screen: "multiboot", label: qsTr("Start another image"),
+                        help: qsTr("For a box with more than one image. Choose one in the receiver's own list, and the box restarts with it. To come back, choose %1 in the other image's multiboot menu. Careful: the yellow button there deletes an image.").arg(Branding.name) })
         const updates = qsTr("Setup and updates")
         list.push({ cat: "system", group: updates, kind: "action", key: "setup", label: qsTr("Run setup again"),
                     help: qsTr("Opens the first-start setup. Nothing changes until you choose something there, and Back brings you here.") })
@@ -398,6 +410,9 @@ FocusScope {
         if (softwareUpdateShown && Backend.softwareUpdate.early !== undefined)
             list.push({ cat: "system", group: updates, kind: "choice", key: "earlyUpdates", label: qsTr("Get early updates"),
                         help: qsTr("Pre-release versions of %1, a few days before everyone else, to help find problems. They are signed by %1 like every update, and nothing installs until you choose Install. When you turn it off, the box keeps its versions until the normal updates catch up.").arg(Branding.name) })
+        if (softwareUpdateShown)
+            list.push({ cat: "system", group: updates, kind: "toggle", key: "updateNotice", fallback: true, label: qsTr("Update notice"),
+                        help: qsTr("A small message slides in at the top of live TV for a few seconds when a new version is ready, at most three times for each update. When this is off, only the bell on Home tells you.") })
         list.push({ cat: "system", group: qsTr("Advanced"), kind: "enigma2", key: "handover", screen: "menu", label: qsTr("Enigma2 menu (advanced)"),
                     help: qsTr("Enigma2's own full menu, for every box setting not in this list yet. A few settings there are also here (resolution, language): this screen reads the box again when you come back.") })
 
@@ -503,6 +518,7 @@ FocusScope {
         Backend.loadGuideSettings()
         Backend.loadIptvPlayer()
         Backend.loadPluginStore()
+        Backend.loadSecurity()
         if (softwareUpdateShown)
             Backend.loadSoftwareUpdate()
     }
@@ -537,6 +553,7 @@ FocusScope {
         function onHandoverFailed(screen, error) {
             page.showNotice(error === "no tuner set up"
                             ? qsTr("This needs a satellite chosen in Satellite & tuner setup first.")
+                            : error === "installing" ? qsTr("An update is being installed. Try again when it has finished.")
                             : qsTr("This screen could not open on the box. Try again in a moment."))
         }
     }
@@ -861,6 +878,8 @@ FocusScope {
             return Backend.iptvPlayer.saved ? qsTr("%1 kept").arg(Backend.iptvPlayer.saved) : qsTr("None kept")
         if (row.key === "earlyUpdates")
             return Backend.softwareUpdate.early ? qsTr("On") : qsTr("Off")
+        if (row.key === "telnetFtp")
+            return Backend.security.telnetFtp ? qsTr("On") : qsTr("Off")
         if (row.key === "guideTime")
             return ltr(Backend.guideSettings.time || "")
         if (row.key === "guideUpdateNow")
@@ -1016,6 +1035,13 @@ FocusScope {
         } else if (row.key === "earlyUpdates") {
             if (!Backend.setEarlyUpdates(!Backend.softwareUpdate.early))
                 showNotice(qsTr("This needs the connection to the box."))
+        } else if (row.key === "telnetFtp") {
+            if (telnetAsked)
+                return   // the box is still switching (up to a few seconds)
+            telnetWanted = !Backend.security.telnetFtp
+            telnetAsked = Backend.setTelnetFtp(telnetWanted)
+            if (!telnetAsked)
+                showNotice(qsTr("This needs the connection to the box."))
         } else if (row.key === "iptvPlayerMode") {
             const index = playerModes.indexOf(askedMode())
             askPlayer(playerModes[(Math.max(0, index) + (step || 1) + playerModes.length) % playerModes.length], askedRemember())
@@ -1143,6 +1169,22 @@ FocusScope {
             page.showNotice(error === "busy" ? qsTr("An update is running. Try again when it has finished.")
                           : error === "restartPending" ? qsTr("Finish the last update first: restart Enigma2 (Restart now in Software update, or Restart Enigma2 here).")
                           : qsTr("The box did not change it (%1).").arg(error))
+        }
+        function onSecurityApplied(ok, testMode, error) {   // the Telnet and FTP row
+            if (!page.telnetAsked)
+                return
+            page.telnetAsked = false
+            if (!ok)
+                Backend.loadSecurity()   // show what the box really has now
+            if (ok && testMode)
+                page.showNotice(qsTr("This box is in test mode, nothing was changed."))
+            else if (error === "password needed")
+                page.showNotice(qsTr("Choose a box password first, in System > Run setup again."))
+            else if (error.startsWith("not switched"))
+                page.showNotice((page.telnetWanted ? qsTr("Telnet and FTP did not start.") : qsTr("Telnet and FTP are still on."))
+                                + " " + qsTr("Restart the box and check again."))
+            else if (!ok)
+                page.showNotice(qsTr("The box did not change it (%1).").arg(error))
         }
         function onRestartFailed(error) {
             page.showNotice(error === "recording" ? qsTr("A recording is running. Try again when it has finished.")

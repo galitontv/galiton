@@ -31,7 +31,6 @@ Item {
             Qt.exit(channelFailures > 0 || infobarFailures > 0 || notifyFailures > 0 ? 1 : 0)
             return
         }
-        if (shotsPart === "channellist") log("steps left " + steps.length)
         steps.shift()()
     }
     // Waits for animations to settle, saves the canvas as <language>-<name>.png, goes on
@@ -122,25 +121,6 @@ Item {
     }
 
     // Isolated channel-list regression tour. Run before screen edits for the Top baseline.
-    function channelListSteps(language, layout) {
-        const name = "80-channellist-" + layout + "-"
-        const forward = () => Language.rtl ? "left" : "right"
-        return [
-            () => { Language.setLanguage(language); Settings.setValue("channelListLayout", layout); Settings.setValue("hiddenLists", []); Settings.setValue("startList", ""); Settings.setValue("iptvEnabled", true); Backend.iptvStop(); Backend.setIptvScenario("clearMarks"); Session.iptvOpen = ({}); Session.iptvAccount = 0; Session.bouquetId = "fav"; zapFavourite(3); open("ChannelList"); shot(name + "tv-long", 1200) },
-            () => { press(["down"]); shot(name + "tv-arabic") },
-            () => { press(["channelDown", "channelUp"]); shot(name + "tv-page") },
-            () => { Session.bouquetId = "empty"; Session.iptvAccount = 0; open("ChannelList"); shot(name + "empty") },
-            () => { Session.iptvAccount = 1; open("ChannelList"); shot(name + "iptv", 1500) },
-            () => { press(["down", "yellow"]); shot(name + "favourite", 1200) },
-            () => { press(["menu"]); shot(name + "options") },
-            () => { press([forward(), "ok"]); shot(name + "hidden", 1200) },
-            () => { Session.iptvAccount = 2; open("ChannelList"); shot(name + "10000", 1500) },
-            () => { press(Array(40).fill("channelDown")); shot(name + "pages", 2000) },
-            () => { Backend.setIptvScenario("noAccounts"); Session.iptvAccount = 0; Session.bouquetId = "fav"; open("ChannelList"); shot(name + "one-source", 1200) },
-            () => { Backend.setIptvScenario(""); Settings.setValue("channelListLayout", "top"); next() },
-        ].concat(channelListChecks(language, layout))
-    }
-
     // The channel list's groups panel and colour buttons (DECISIONS "Channel list: groups beside the channels"),
     // every step checked. NONAMEOS_SHOTS_PART=channelgroups (or channelgroups-en / -fr / -ar)
     function channelGroupSteps(language) {
@@ -211,7 +191,7 @@ Item {
             () => { Settings.setValue("channelListLayout", "top"); Backend.setIptvScenario("noAccounts"); account(0); shot(name + "one-source", 1200) },
             () => { const l = item(), i = l.bouquetIndex; press(["red"]); check(l.sideSources.length === 1 && l.bouquetIndex === i, "one source: Red does nothing")
                     Backend.setIptvScenario(""); Backend.setIptvScenario("clearMarks"); Session.iptvAccount = 0; next() },
-        ]
+        ].concat(channelMoreSteps())
     }
 
     function channelCheck(ok, message) {
@@ -221,50 +201,46 @@ Item {
             Qt.exit(1)
         }
     }
-    function channelListChecks(language, layout) {
-        const name = "81-channellist-" + layout + "-"
+    // The rest of the channel list, both layouts: a hidden bouquet, hiding a channel, pages of 100, a search result
+    // far down, the Side column with the arrows and the layout choice in Settings (from the old "channellist" part)
+    function channelMoreSteps() {
         const forward = () => Language.rtl ? "left" : "right"
         const backward = () => Language.rtl ? "right" : "left"
         const item = () => screenLoader.item
-        let beforeRef = ""
+        const name = "83-channels-"
+        const check = (ok, message) => channelCheck(ok, "more: " + message)
+        let hiddenRef = ""
         let farRef = ""
-        let pages = []
-        // Each page press waits for its 100-row request; rapid presses alone only reach a loaded edge.
-        for (let i = 0; i < 30; ++i)
-            pages.push(() => { press(["channelDown"]); settle.interval = 80; settle.callback = next; settle.start() })
+        // Each page waits for its 100 rows; quick presses alone only reach the last loaded row
+        const pages = Array(30).fill(() => { press(["channelDown"]); wait(80) })
         return [
-            () => { Settings.setValue("channelListLayout", layout); Backend.setIptvScenario("clearMarks"); Settings.setValue("hiddenLists", []); Session.iptvAccount = 0; Session.bouquetId = ""; Session.setStart("empty"); open("ChannelList"); shot(name + "start-empty") },
-            () => { channelCheck(item().bouquetId === "empty", "start list"); Settings.setValue("startList", ""); Session.setHidden("empty", true); Session.bouquetId = "empty"; open("ChannelList"); shot(name + "hidden-list") },
-            () => { channelCheck(!item().bouquets.some(b => b.id === "empty"), "hidden bouquet"); Settings.setValue("hiddenLists", []); Session.bouquetId = "fav"; Session.iptvAccount = 0; zapFavourite(1); open("ChannelList"); shot(name + "keys-ready") },
-            () => { beforeRef = item().focusedChannel.ref; press(["down", "up"]); channelCheck(item().focusedChannel.ref === beforeRef, "up/down returns to row"); press(["channelDown", "channelUp"]); channelCheck(item().focusedChannel.ref === beforeRef, "page up/down"); next() },
-        ].concat(layout === "side" ? [
-            () => { press([backward()]); channelCheck(item().sideFocus === "column", "arrow enters column"); shot("80-channellist-side-column") },
-            () => { press([forward()]); channelCheck(item().sideFocus === "channels", "arrow returns"); press(["blue", "down"]); channelCheck(item().columnIndex === 1 && item().sideFocus === "column", "column changes list"); press(["up", "up"]); channelCheck(item().sideFocus === "sources", "first column item to sources"); shot(name + "sources") },
-            () => { press([forward()]); channelCheck(item().iptv, "source arrow selects account"); press(["down", "ok"]); channelCheck(item().sideFocus === "channels", "sources to column to channels"); shot(name + "source-account", 1200) },
-            () => { press(["up"]); channelCheck(item().sideFocus === "sources", "first channel to sources"); press(["blue", "down", "ok"]); shot(name + "favourites-empty", 1200) },
-            () => { channelCheck(item().chip.filter === "favorites" && item().rowsModel.count === 0, "empty favourites"); press([backward(), forward()]); channelCheck(item().sideFocus === "channels", "empty list can leave column"); next() },
-        ] : [
-            () => { const i = item().bouquetIndex; press([forward()]); channelCheck(item().bouquetIndex === i + 1, "Top arrow changes bouquet"); press(["blue"]); channelCheck(item().bouquetIndex === i + 2, "Top Blue changes bouquet"); next() },
-        ]).concat([
-            () => { Session.iptvAccount = 1; Session.iptvOpen = ({account:1, key:"x102", ref:"iptv:1:x102", group:"\u0627\u0644\u0623\u062e\u0628\u0627\u0631", groupIndex:1}); open("ChannelList"); shot(name + "search-result", 1200) },
-            () => { channelCheck(item().focusedChannel.ref === "iptv:1:x102", "search result row"); beforeRef = item().focusedChannel.ref; press(["yellow"]); shot(name + "favorite-added", 1200) },
-            () => { channelCheck(item().focusedChannel.favorite === true, "favourite added"); press(["menu"]); channelCheck(item().optionsOpen, "options opens"); press(["back"]); channelCheck(!item().optionsOpen && win.screenName === "ChannelList", "Back closes options"); press(["menu", forward(), "ok"]); shot(name + "hide-channel", 1200) },
-            () => { item().changeChip(item().chips.length - 1 - item().chipIndex); shot(name + "hidden-filter", 1200) },
-            () => { channelCheck(item().focusedChannel.ref === beforeRef && item().focusedChannel.hidden, "hidden filter finds channel"); press(["menu", forward(), "ok"]); shot(name + "show-channel", 1200) },
-            () => { channelCheck(item().rowsModel.count === 0, "show removes channel from Hidden"); Backend.setIptvScenario("clearMarks"); Session.iptvAccount = 2; open("ChannelList"); shot(name + "big-ready", 1500) },
-            () => { channelCheck(item().source.channels === 10000 && item().iptvGroups.length === 40, "10000 channels / 40 groups"); channelCheck(item().rowsModel.count === 100, "first batch is 100"); next() },
-        ]).concat(pages).concat([
-            () => { channelCheck(item().rowsModel.count >= 200 && item().rowsModel.count % 100 === 0, "paging grows by 100"); shot(name + "big-paged") },
-            () => { Session.iptvZap = ({}); open("Search"); item().query = "channel 9999"; shot(name + "search-9999", 1200) },
-            () => { item().resultsFocused = true; farRef = item().focusedResult.ref; channelCheck(!!farRef, "far search has result"); press(["ok"]); shot(name + "far-search", 3500) },
-            () => { channelCheck(win.screenName === "ChannelList" && item().focusedChannel.ref === farRef, "far search row 9999"); Session.playIptv({account:1,key:"x102",ref:"iptv:1:x102"}, "group", "\u0627\u0644\u0623\u062e\u0628\u0627\u0631", 1); shot(name + "play-request", 1200) },
-            () => { Session.iptvAccount = 0; open("ChannelList"); shot(name + "playing", 1500) },
-            () => { channelCheck(item().iptv && item().source.account === 1 && item().focusedChannel.ref === Backend.iptvPlaying.ref, "opens on playing channel"); Backend.iptvStop(); Backend.setIptvScenario("noAccounts"); Session.iptvAccount = 0; Session.bouquetId = "empty"; open("ChannelList"); shot(name + "single-empty", 1200) },
-            () => { if (layout === "side") { channelCheck(item().sideSources.length === 1, "one TV source"); press(["blue"]); press(Array(50).fill("up")); press(["ok"]); channelCheck(item().sideFocus === "channels", "single-source escape"); } win.history = ["Home"]; press(["back"]); channelCheck(win.screenName === "Home", "Back returns as before"); Backend.setIptvScenario(""); Backend.setIptvScenario("clearMarks"); Settings.setValue("channelListLayout", "top"); Settings.setValue("startList", ""); Settings.setValue("hiddenLists", []); next() },
-        ]).concat(layout === "side" ? [
-            () => { settingsAt("interface"); const p = item(); p.openCategory("interface", p.rows.findIndex(r => r.key === "channelListLayout")); press([forward()]); channelCheck(Settings.value("channelListLayout") === "side", "setting changes with arrow"); shot("80-channellist-side-settings") },
-            () => { press(["ok"]); channelCheck(Settings.value("channelListLayout") === "top", "setting changes with OK"); next() },
-        ] : [])
+            () => { Session.setHidden("empty", true); Session.iptvAccount = 0; Session.bouquetId = "empty"; open("ChannelList"); shot(name + "hidden-bouquet") },
+            () => { check(!item().bouquets.some(b => b.id === "empty") && item().bouquetId !== "empty", "a hidden bouquet is not in the list"); Settings.setValue("hiddenLists", []); Session.bouquetId = ""
+                    // The search opens the channel list on its result: account, group and row
+                    Session.iptvAccount = 1; Session.iptvOpen = ({ account: 1, key: "x102", ref: "iptv:1:x102", group: "الأخبار", groupIndex: 1 }); open("ChannelList"); shot(name + "search-result", 1500) },
+            () => { check(item().focusedChannel.ref === "iptv:1:x102", "opens on the search result"); hiddenRef = item().focusedChannel.ref
+                    press(["menu"]); check(item().optionsOpen, "Menu opens the options"); press(["back"]); check(!item().optionsOpen && win.screenName === "ChannelList", "Back closes only the options")
+                    press(["menu", forward(), "ok"]); wait(1200) },
+            () => { check(item().focusedChannel.ref !== hiddenRef, "the hidden channel left its group"); item().changeChip(item().chips.length - 1 - item().chipIndex); shot(name + "hidden-group", 1200) },
+            () => { check(item().focusedChannel.ref === hiddenRef && item().focusedChannel.hidden === true, "it is in Hidden"); press(["menu", forward(), "ok"]); wait(1200) },
+            () => { check(item().rowsModel.count === 0, "shown again: Hidden is empty"); Backend.setIptvScenario("clearMarks"); Session.iptvAccount = 2; Session.iptvOpen = ({}); open("ChannelList"); wait(1500) },
+            () => { check(item().source.channels === 10000 && item().iptvGroups.length === 40, "10,000 channels in 40 groups"); check(item().rowsModel.count === 100, "the first 100 rows"); next() },
+        ].concat(pages).concat([
+            () => { check(item().rowsModel.count >= 200 && item().rowsModel.count % 100 === 0, "more rows, 100 at a time"); shot(name + "far-down") },
+            () => { open("Search"); item().query = "channel 9999"; wait(1500) },
+            () => { item().resultsFocused = true; farRef = item().focusedResult.ref || ""; check(farRef !== "", "channel 9999 found"); press(["ok"]); shot(name + "search-9999", 3500) },
+            () => { check(win.screenName === "ChannelList" && item().focusedChannel.ref === farRef, "opens on row 9999")
+                    // Side column with the arrows only: channels, column, sources
+                    Backend.iptvStop(); Settings.setValue("channelListLayout", "side"); Session.iptvOpen = ({}); Session.iptvAccount = 0; Session.bouquetId = "fav"; zapFavourite(1); open("ChannelList"); wait(1200) },
+            () => { press([backward()]); check(item().sideFocus === "column", "side: the arrow enters the column"); shot(name + "side-column") },
+            () => { press([forward()]); check(item().sideFocus === "channels", "side: and leaves it"); press([backward(), "down"]); check(item().columnIndex === 1 && item().sideFocus === "column", "side: Down moves in the column")
+                    press(["up", "up"]); check(item().sideFocus === "sources", "side: Up from the first list reaches the sources"); shot(name + "side-sources") },
+            () => { press([forward()]); check(item().iptv, "side: the arrow picks an account"); press(["down", "ok"]); check(item().sideFocus === "channels", "side: down through the column to the channels"); shot(name + "side-account", 1200) },
+            () => { settingsAt("interface"); const p = item(); p.openCategory("interface", p.rows.findIndex(r => r.key === "channelListLayout")); Settings.setValue("channelListLayout", "top")
+                    press([forward()]); check(Settings.value("channelListLayout") === "side", "Settings: the arrow changes the layout"); shot(name + "settings-layout") },
+            () => { press(["ok"]); check(Settings.value("channelListLayout") === "top", "Settings: OK changes the layout")
+                    Backend.setIptvScenario(""); Backend.setIptvScenario("clearMarks"); Session.iptvAccount = 0; Session.bouquetId = ""; next() },
+        ])
     }
 
     // Infobar styles: both styles, long text, RTL, missing picon/guide/signal, terrestrial and IPTV.
@@ -537,9 +513,9 @@ Item {
             () => { press(["ok"]); infobarCheck(Settings.value("infobarStyle") === "slate", "store: Slate in use"); open("Watch"); shot("74d-store-slate-watch", 1500) },
             () => { infobarCheck(infobarItem().slate && !!infobarItem().slateItem, "store: Slate drawn from the package"); open("Apps"); infobars(); slateTile(); press(["yellow", "down"]); shot("74e-store-options") },
             () => { press(["ok"]); wait(1600) },
-            () => { infobarCheck(!Styles.installed("infobar", "slate") && Settings.value("infobarStyle") === "minimal", "store: removed, back to Minimal"); shot("74f-store-removed") },
+            () => { infobarCheck(!Styles.installed("infobar", "slate") && Settings.value("infobarStyle") === "broadcast", "store: removed, back to Broadcast"); shot("74f-store-removed") },
             () => { slateTile(); press(["ok", "ok"]); wait(1600) },
-            () => { press(["down", "ok"]); infobarCheck(Settings.value("infobarStyle") === "minimal" && Styles.installed("infobar", "slate"), "store: Later keeps the style"); shot("74g-store-later") },
+            () => { press(["down", "ok"]); infobarCheck(Settings.value("infobarStyle") === "broadcast" && Styles.installed("infobar", "slate"), "store: Later keeps the style"); shot("74g-store-later") },
             () => { settingsAt("interface"); const p = screenLoader.item; p.openCategory("interface", p.rows.findIndex(r => r.key === "infobarStyle"))
                     infobarCheck(p.infobarStyles.indexOf("slate") >= 0, "store: listed in Settings"); shot("74h-store-settings") },
             () => { const back = Language.rtl ? "right" : "left"; Settings.setValue("infobarStyle", "minimal"); press([back])
@@ -872,6 +848,13 @@ Item {
         open("SettingsScreen")
         press(Array(Math.max(0, screenLoader.item.shownCategories.findIndex(c => c.id === id))).fill("down"))
     }
+    // One row of a Settings page in focus
+    function settingsRow(id, wanted) {
+        settingsAt(id)
+        const page = screenLoader.item
+        page.openCategory(id, page.rows.findIndex(wanted))
+        infobarCheck(wanted(page.focusedRow), "settings: row focused in " + id)
+    }
     // A restart row of the System page: focus it, OK asks, OK again does it
     function restartRow(key) {
         screenLoader.item.openCategory("system", screenLoader.item.rows.findIndex(r => r.key === key))
@@ -1000,6 +983,13 @@ Item {
             () => { settingsHome("media"); shot("20h-settings-home-media") },
             () => { settingsAt("media"); press(["down"]); shot("20i-settings-media-timers") },
             () => { settingsAt("network"); press(["down"]); shot("20j-settings-network-setup") },
+            // Telnet and FTP: off on a new box, on with OK, refused without a box password, a server that did not follow
+            () => { settingsRow("network", r => r.key === "telnetFtp"); infobarCheck(!Backend.security.telnetFtp, "telnet: off at first"); shot("20j1-settings-telnet-off") },
+            () => { press(["ok"]); shot("20j2-settings-telnet-on", 600) },
+            () => { infobarCheck(Backend.security.telnetFtp === true, "telnet: on after OK"); setupScenario("telnetStaysOn"); press(["ok"]); shot("20j3-settings-telnet-still-on", 600) },
+            () => { infobarCheck(Backend.security.telnetFtp === true, "telnet: still on"); setupScenario(""); press(["ok"]); wait(600) },
+            () => { infobarCheck(!Backend.security.telnetFtp, "telnet: off again"); setupScenario("noPassword"); press(["ok"]); shot("20j4-settings-telnet-no-password", 600) },
+            () => { infobarCheck(!Backend.security.telnetFtp, "telnet: stays off without a password"); setupScenario(""); next() },
             () => { settingsAt("apps"); shot("21-settings-modules") },
             () => { press(Array(10).fill("down")); shot("21a-settings-apps-enigma2-row") },
             // System: sleep timer (Right sets 30 min), a restart waiting for its second OK, Software
@@ -1013,7 +1003,12 @@ Item {
             // Both restarts are refused while an update is being installed (owner's review 6 Dec)
             () => { settingsAt("system"); Backend.installUpdates(); restartRow("restartEnigma2"); shot("22aa5-settings-restart-refused-installing", 600) },
             () => { restartRow("rebootBox"); shot("22aa6-settings-reboot-refused-installing", 600) },
+            // Start another image: refused while something installs, then Enigma2's own list
+            () => { settingsRow("system", r => r.screen === "multiboot"); press(["ok"]); infobarCheck(Backend.handoverScreen === "", "multiboot: refused while installing"); shot("22aa7-settings-multiboot-refused-installing", 600) },
             () => { wait(6000) },   // the made-up update ends
+            () => { settingsRow("system", r => r.screen === "multiboot"); shot("22aa8-settings-multiboot") },
+            () => { press(["ok"]); infobarCheck(Backend.handoverScreen === "multiboot", "multiboot: opens Enigma2's list"); wait(300) },
+            () => { press(["back"]); infobarCheck(Backend.handoverScreen === "", "multiboot: Exit comes back"); wait(300) },
             () => { updateScenario("updates"); next() },
             // Help & about: more downs than rows reach the last row (Licenses), whatever came before
             () => { settingsAt("help"); press(Array(40).fill("down")); shot("22-settings-bottom") },
@@ -1089,6 +1084,43 @@ Item {
     function updateStatus(found) {
         return { result: { kind: "check", ok: true, error: "",
                            updates: found.map(s => ({ name: s.split(" ")[0], installed: "old", available: s.split(" ")[1] })) } }
+    }
+    // The sliding notice over live TV (UpdateNotice). Also alone: NONAMEOS_SHOTS_PART=updatenotice(-en|-fr|-ar)
+    property var savedNotice: null
+    function updateNoticeSteps() {
+        const pill = () => win.updateNotice
+        const item = () => screenLoader.item
+        const later = (i) => updateStatus(["nonameos-ui 0.1.2-r" + (900 + i)])
+        return [
+            () => { savedUpdateKey = Settings.deviceValue("notifyUpdate", ""); savedNotice = Settings.deviceValue("updateNotice", null)
+                    Settings.setDeviceValue("notifyUpdate", ""); Settings.setValue("updateNotice", true)
+                    open("Home"); Notifications.updateFound(later(0))
+                    notifyCheck(Notifications.noticeLeft === 3 && Notifications.noticeDue, "a new version asks for three notices"); wait(3600) },
+            () => { notifyCheck(!pill().showing && !pill().visible && Notifications.noticeLeft === 3, "no notice over Home"); open("Watch"); wait(2000) },
+            () => { notifyCheck(!pill().showing, "no notice while the infobar shows"); press(["info"]); wait(2500) },
+            () => { notifyCheck(!pill().showing, "a short moment after the infobar first"); shot("50n-update-notice", 1500) },
+            () => { notifyCheck(pill().showing && pill().anchors.topMargin === 40, "the notice shows over live TV")
+                    notifyCheck(Notifications.noticeLeft === 2 && !Notifications.noticeDue, "counted, and not again the same day"); wait(7000) },
+            () => { notifyCheck(!pill().showing && !pill().visible, "gone by itself after a few seconds"); Notifications.noticeDay = "2026-01-01"; wait(3600) },
+            () => { notifyCheck(pill().showing && Notifications.noticeLeft === 1, "the reminder on another day"); press(["info"]); wait(700) },
+            () => { notifyCheck(!pill().visible && item().pictureOnly === false, "Info shows the infobar and the notice leaves"); press(["info"])
+                    Notifications.noticeDay = "2026-01-01"; Settings.setValue("updateNotice", false); wait(3600) },
+            () => { notifyCheck(!pill().showing && Notifications.noticeLeft === 1, "nothing while the setting is off"); Settings.setValue("updateNotice", true); wait(3600) },
+            () => { notifyCheck(pill().showing && Notifications.noticeLeft === 0, "the third and last one"); Notifications.noticeDay = "2026-01-01"; wait(8000) },
+            () => { notifyCheck(!pill().showing && !Notifications.noticeDue, "never a fourth"); Notifications.updateFound(later(0))
+                    notifyCheck(Notifications.noticeLeft === 0, "the same version found again asks for none")
+                    Notifications.updateFound(later(1)); notifyCheck(Notifications.noticeLeft === 3, "a newer version asks again")
+                    Notifications.updateFound(updateStatus([])); notifyCheck(Notifications.noticeLeft === 0, "nothing to install any more: none")
+                    Notifications.updateFound(later(2)); Notifications.updateFound({ result: { kind: "install", ok: true, updates: [] } })
+                    notifyCheck(Notifications.noticeLeft === 0, "installed: none")
+                    Notifications.updateFound(later(3)); open("SoftwareUpdate"); wait(500) },
+            () => { open("SettingsScreen"); notifyCheck(Notifications.noticeLeft === 0, "Software update was opened: none")
+                    item().openCategory("system", item().rowsOf("system").findIndex(r => r.key === "updateNotice"))
+                    notifyCheck(item().focusedRow.key === "updateNotice" && Settings.value("updateNotice", true) === true, "the setting is there and on")
+                    shot("50o-update-notice-setting") },
+            () => { press(["ok"]); notifyCheck(Settings.value("updateNotice", true) === false, "OK switches it off"); shot("50p-update-notice-setting-off", 600) },
+            () => { press(["ok"]); Settings.setDeviceValue("notifyUpdate", savedUpdateKey); Settings.setDeviceValue("updateNotice", savedNotice); next() },
+        ]
     }
     readonly property string throwawayAccount: "Throwaway account"
     property int throwawayId: 0
@@ -1178,6 +1210,7 @@ Item {
                     Notifications.updateFound({ result: { kind: "check", ok: false, error: "unreachable" } })
                     notifyCheck(Notifications.items.length === 0, "a failed check posts nothing")
                     Settings.setDeviceValue("notifyUpdate", savedUpdateKey); next() },
+            ...updateNoticeSteps(),
             () => { Settings.setValue("homeLayout", "side"); seedNotifications(); open("Home"); press(["down", toMenu()]); press(Array(10).fill("down"))
                     notifyCheck(item().bellFocused, "Down after the last side menu item reaches the bell"); shot("50h-notify-side-bell", 1200) },
             () => { press(["ok"]); notifyCheck(item().notificationsOpen, "OK opens the panel (side)"); shot("50i-notify-side-panel", 900) },
@@ -1736,6 +1769,13 @@ Item {
             () => { open("Watch"); press(["blue"]); shot("40-apps-from-watch-blue", 1500) },
             () => { press(["blue"]); shot("40a-apps-blue-closes", 1200) },
             () => { open("Apps"); shot("40s-apps-installed", 1500) },
+            // The count follows the language's plural forms (a user, 22 Dec: "11 تطبيقات" was wrong)
+            () => { const count = n => qsTranslate("Apps", "%n app(s) · %1 on Home", "", n).split(" · ")[0]
+                    const want = { en: { 0: "0 apps", 1: "1 app", 2: "2 apps", 11: "11 apps" },
+                                   fr: { 0: "0 application", 1: "1 application", 2: "2 applications", 11: "11 applications" },
+                                   ar: { 0: "لا تطبيقات", 1: "تطبيق واحد", 2: "تطبيقان", 3: "3 تطبيقات", 10: "10 تطبيقات", 11: "11 تطبيقًا", 99: "99 تطبيقًا", 100: "100 تطبيق", 103: "103 تطبيقات" } }[language]
+                    for (const n in want) infobarCheck(count(Number(n)) === want[n], "apps: count " + n + " reads " + count(Number(n)))
+                    next() },
             // OK on a plugin: its own Enigma2 screen (the PC's stand-in); Back returns to the Apps screen
             () => { press(["down"]); shot("40t-apps-installed-plugin") },
             () => { press(["ok"]); shot("40m-apps-plugin-handover", 1200) },
@@ -1931,14 +1971,15 @@ Item {
 
     Component.onCompleted: {
         // "iptv-en", "iptv-fr", "iptv-ar": one language of the IPTV part
-        steps = shotsPart === "channellist" ? channelListSteps("en", "top").concat(channelListSteps("fr", "top"), channelListSteps("ar", "top"), channelListSteps("en", "side"), channelListSteps("fr", "side"), channelListSteps("ar", "side"))
-              : ["iptv-en", "iptv-fr", "iptv-ar"].includes(shotsPart) ? iptvSteps(shotsPart.slice(5))
+        steps = ["iptv-en", "iptv-fr", "iptv-ar"].includes(shotsPart) ? iptvSteps(shotsPart.slice(5))
               : shotsPart === "channelgroups" ? channelGroupSteps("en").concat(channelGroupSteps("fr"), channelGroupSteps("ar"))
               : ["channelgroups-en", "channelgroups-fr", "channelgroups-ar"].indexOf(shotsPart) >= 0 ? channelGroupSteps(shotsPart.slice(14))
               : shotsPart === "licenses" ? licenseSteps("en").concat(licenseSteps("fr"), licenseSteps("ar"))
               : shotsPart === "iptv" ? iptvSteps("en").concat(iptvSteps("fr"), iptvSteps("ar"))
               : ["notifications-en", "notifications-fr", "notifications-ar"].includes(shotsPart) ? notificationSteps(shotsPart.slice(14))
               : shotsPart === "notifications" ? notificationSteps("en").concat(notificationSteps("fr"), notificationSteps("ar"))
+              : ["updatenotice-en", "updatenotice-fr", "updatenotice-ar"].includes(shotsPart) ? [() => { Language.setLanguage(shotsPart.slice(13)); next() }].concat(updateNoticeSteps())
+              : shotsPart === "updatenotice" ? ["en", "fr", "ar"].reduce((all, l) => all.concat([() => { Language.setLanguage(l); next() }], updateNoticeSteps()), [])
               : ["home-en", "home-fr", "home-ar"].includes(shotsPart) ? homeSteps(shotsPart.slice(5))
               : shotsPart === "home" ? homeSteps("en").concat(homeSteps("fr"), homeSteps("ar"))
               : ["hometiles-en", "hometiles-fr", "hometiles-ar"].includes(shotsPart) ? [() => { Language.setLanguage(shotsPart.slice(10)); next() }].concat(homeTileStyleSteps())

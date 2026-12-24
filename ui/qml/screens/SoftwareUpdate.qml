@@ -30,6 +30,7 @@ FocusScope {
     property alias place: buttonRow.current   // the button in focus
 
     Component.onCompleted: Backend.loadSoftwareUpdate()
+    Component.onDestruction: Notifications.noticeDone()   // the viewer has seen what is new: no more reminders
     Connections {
         target: Backend
         function onSoftwareUpdateRefused(error) { page.refused = error }

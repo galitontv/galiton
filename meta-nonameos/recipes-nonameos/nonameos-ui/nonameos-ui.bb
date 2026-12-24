@@ -2,7 +2,7 @@ SUMMARY = "Galiton UI: the Qt 6 / QML TV interface"
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/GPL-2.0-or-later;md5=fed54355545ffd980b814dab4a3b312c"
 PV = "0.1.2"
-PR = "r181"
+PR = "r183"
 
 require conf/nonameos-src.inc
 inherit externalsrc qt6-cmake python3native

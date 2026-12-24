@@ -799,10 +799,18 @@
         <source>Downloading needs the internet. Check the connection, then try again in the Store.</source>
         <translation>التنزيل يحتاج إلى الإنترنت. تحقق من الاتصال ثم أعد المحاولة من المتجر.</translation>
     </message>
-    <message>
+    <message numerus="yes">
+        <location filename="../qml/components/ScreenTour.qml" line="1773"/>
         <location filename="../qml/screens/Apps.qml" line="906"/>
-        <source>%1 apps · %2 on Home</source>
-        <translation>%1 تطبيقات · %2 في الرئيسية</translation>
+        <source>%n app(s) · %1 on Home</source>
+        <translation>
+            <numerusform>لا تطبيقات · %1 في الرئيسية</numerusform>
+            <numerusform>تطبيق واحد · %1 في الرئيسية</numerusform>
+            <numerusform>تطبيقان · %1 في الرئيسية</numerusform>
+            <numerusform>%n تطبيقات · %1 في الرئيسية</numerusform>
+            <numerusform>%n تطبيقًا · %1 في الرئيسية</numerusform>
+            <numerusform>%n تطبيق · %1 في الرئيسية</numerusform>
+        </translation>
     </message>
     <message>
         <location filename="../qml/screens/Apps.qml" line="1249"/>
@@ -3439,22 +3447,22 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="317"/>
+        <location filename="../qml/Main.qml" line="326"/>
         <source>Test screens</source>
         <translation>شاشات اختبار</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="205"/>
+        <location filename="../qml/Main.qml" line="206"/>
         <source>Cannot reach the box. Check that it is switched on and connected to the network. Trying again…</source>
         <translation>تعذّر الوصول إلى جهاز الاستقبال. تأكد من أنه يعمل ومتصل بالشبكة. جارٍ إعادة المحاولة…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="233"/>
+        <location filename="../qml/Main.qml" line="234"/>
         <source>Sleep timer: the box goes to standby in 1 minute. Change it in Settings, System.</source>
         <translation>مؤقت النوم: سيدخل الجهاز في وضع الاستعداد بعد دقيقة واحدة. غيّره من الإعدادات، النظام.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="60"/>
+        <location filename="../qml/Main.qml" line="61"/>
         <source>Standby needs the connection to the box. Try again in a moment.</source>
         <translation>يتطلب وضع الاستعداد الاتصال بجهاز الاستقبال. حاول مرة أخرى بعد لحظة.</translation>
     </message>
@@ -3554,102 +3562,102 @@
 <context>
     <name>Notifications</name>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="95"/>
+        <location filename="../qml/components/Notifications.qml" line="117"/>
         <source>Software updated</source>
         <translation>تم تحديث البرنامج</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="96"/>
+        <location filename="../qml/components/Notifications.qml" line="118"/>
         <source>This box now runs interface version %1.</source>
         <translation>يعمل هذا الجهاز الآن بالواجهة الإصدار %1.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="99"/>
+        <location filename="../qml/components/Notifications.qml" line="121"/>
         <source>Update available</source>
         <translation>يتوفر تحديث</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="100"/>
+        <location filename="../qml/components/Notifications.qml" line="122"/>
         <source>A new version is ready. Nothing is installed until you choose Install.</source>
         <translation>إصدار جديد جاهز. لا يُثبَّت شيء حتى تختار «تثبيت».</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="101"/>
+        <location filename="../qml/components/Notifications.qml" line="123"/>
         <source>%1 new versions are ready. Nothing is installed until you choose Install.</source>
         <translation>إصدارات جديدة جاهزة: %1. لا يُثبَّت شيء حتى تختار «تثبيت».</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="104"/>
+        <location filename="../qml/components/Notifications.qml" line="126"/>
         <source>Installed from the Store</source>
         <translation>تم التثبيت من المتجر</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="105"/>
+        <location filename="../qml/components/Notifications.qml" line="127"/>
         <source>%1 is ready to use.</source>
         <translation>%1 جاهز للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="107"/>
+        <location filename="../qml/components/Notifications.qml" line="129"/>
         <source>Could not install</source>
         <translation>تعذّر التثبيت</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="108"/>
+        <location filename="../qml/components/Notifications.qml" line="130"/>
         <source>%1 could not be installed. Try again in the Store.</source>
         <translation>تعذّر تثبيت %1. حاول مجددًا من المتجر.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="110"/>
+        <location filename="../qml/components/Notifications.qml" line="132"/>
         <source>Removed</source>
         <translation>تمت الإزالة</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="111"/>
+        <location filename="../qml/components/Notifications.qml" line="133"/>
         <source>%1 was removed from this box.</source>
         <translation>تمت إزالة %1 من هذا الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="113"/>
+        <location filename="../qml/components/Notifications.qml" line="135"/>
         <source>Could not remove</source>
         <translation>تعذّرت الإزالة</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="114"/>
+        <location filename="../qml/components/Notifications.qml" line="136"/>
         <source>%1 could not be removed. Try again in Apps.</source>
         <translation>تعذّرت إزالة %1. حاول مجددًا من التطبيقات.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="116"/>
+        <location filename="../qml/components/Notifications.qml" line="138"/>
         <source>IPTV refresh failed</source>
         <translation>فشل تحديث IPTV</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="117"/>
+        <location filename="../qml/components/Notifications.qml" line="139"/>
         <source>The channel list of “%1” could not be refreshed. The last list stays in use.</source>
         <translation>تعذّر تحديث قائمة قنوات «%1». تبقى القائمة الأخيرة قيد الاستخدام.</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="119"/>
+        <location filename="../qml/components/Notifications.qml" line="141"/>
         <source>Notification</source>
         <translation>إشعار</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="127"/>
+        <location filename="../qml/components/Notifications.qml" line="149"/>
         <source>Just now</source>
         <translation>الآن</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="129"/>
+        <location filename="../qml/components/Notifications.qml" line="151"/>
         <source>%1 min ago</source>
         <translation>قبل %1 دقيقة</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="135"/>
+        <location filename="../qml/components/Notifications.qml" line="157"/>
         <source>Yesterday</source>
         <translation>أمس</translation>
     </message>
     <message>
-        <location filename="../qml/components/Notifications.qml" line="201"/>
+        <location filename="../qml/components/Notifications.qml" line="231"/>
         <source>IPTV</source>
         <translation>IPTV</translation>
     </message>
@@ -4593,82 +4601,83 @@
 <context>
     <name>SettingsScreen</name>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="307"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="311"/>
         <source>Infobar direction</source>
         <translation>اتجاه شريط المعلومات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="308"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="312"/>
         <source>Follow the language mirrors the infobar for Arabic. Left to right keeps the picon on the left and the titles reading from the left, which suits guides written in Latin letters. The labels stay in Arabic.</source>
         <translation>اتباع اللغة يعكس شريط المعلومات للعربية. من اليسار إلى اليمين يُبقي الشعار على اليسار والعناوين تُقرأ من اليسار، وهو مناسب للأدلة المكتوبة بالحروف اللاتينية. تبقى التسميات بالعربية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="825"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="842"/>
         <source>Left to right</source>
         <translation>من اليسار إلى اليمين</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="825"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="842"/>
         <source>Follow the language</source>
         <translation>اتباع اللغة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1144"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1170"/>
         <source>Finish the last update first: restart Enigma2 (Restart now in Software update, or Restart Enigma2 here).</source>
         <translation>أكمل التحديث الأخير أولًا: أعد تشغيل Enigma2 («أعد التشغيل الآن» في تحديث البرنامج، أو «إعادة تشغيل Enigma2» هنا).</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="399"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="411"/>
         <source>Get early updates</source>
         <translation>الحصول على التحديثات مبكرًا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="400"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="412"/>
         <source>Pre-release versions of %1, a few days before everyone else, to help find problems. They are signed by %1 like every update, and nothing installs until you choose Install. When you turn it off, the box keeps its versions until the normal updates catch up.</source>
         <translation>إصدارات تمهيدية من %1، قبل الجميع ببضعة أيام، للمساعدة في اكتشاف المشاكل. وهي موقّعة من %1 مثل كل تحديث، ولا يُثبَّت شيء حتى تختار «تثبيت». عند إيقافه، يحتفظ الجهاز بإصداراته حتى تلحق بها التحديثات العادية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1143"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1169"/>
         <source>An update is running. Try again when it has finished.</source>
         <translation>يجري تحديث الآن. حاول مجددًا بعد انتهائه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1145"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1171"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1187"/>
         <source>The box did not change it (%1).</source>
         <translation>لم يغيّر الجهاز هذا الإعداد (%1).</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="783"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="800"/>
         <source>How sharp menus and text look on a 4K TV. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself.</source>
         <translation>مدى وضوح القوائم والنصوص على تلفاز 4K. اختر بـ ‹ › ثم اضغط OK: تُعاد تشغيل الواجهة خلال ثوانٍ وتسألك هل تريد الإبقاء عليها. إن لم تُجب، تعود إلى «عادية» تلقائيًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="787"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="804"/>
         <source>%1: recommended, the best balance of sharpness and smooth movement.</source>
         <translation>%1: موصى به، أفضل توازن بين الوضوح وسلاسة الحركة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="789"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="806"/>
         <source>%1: sharper text; menus move a little less smoothly.</source>
         <translation>%1: نص أوضح؛ حركة القوائم أقل سلاسة قليلًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="791"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="808"/>
         <source>%1: finer detail, but large letters can show small steps on this box.</source>
         <translation>%1: تفاصيل أدق، لكن قد تظهر درجات صغيرة على الحروف الكبيرة في هذا الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="793"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="810"/>
         <source>%1: finer detail; menus move a little less smoothly.</source>
         <translation>%1: تفاصيل أدق؛ حركة القوائم أقل سلاسة قليلًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="795"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="812"/>
         <source>%1: the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz.</source>
         <translation>%1: أكبر قدر من التفاصيل؛ حركة القوائم أقل سلاسة بوضوح. يعمل بتردد 50 هرتز: اختياره ينقل الصورة إلى 50 هرتز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1004"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1023"/>
         <source>Interface sharpness Sharpest works at 50 Hz only. To use %1, first choose another interface sharpness.</source>
         <translation>وضوح الواجهة «الأكثر حدّة» يعمل بتردد 50 هرتز فقط. لاستخدام %1، اختر أولًا وضوحًا آخر للواجهة.</translation>
     </message>
@@ -4692,57 +4701,57 @@
         <translation type="vanished">عام</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="292"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="296"/>
         <source>Language</source>
         <translation>اللغة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="293"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
         <source>The language of all menus. Arabic also mirrors the layout.</source>
         <translation>لغة جميع القوائم. العربية تعكس أيضًا اتجاه الواجهة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="294"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="298"/>
         <source>Skin</source>
         <translation>المظهر</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="295"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="299"/>
         <source>Colours and shapes of the whole interface. More skins come later.</source>
         <translation>ألوان وأشكال الواجهة كلها. مظاهر أخرى لاحقًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="311"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="315"/>
         <source>Hide infobar after</source>
         <translation>إخفاء شريط المعلومات بعد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="313"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="317"/>
         <source>Leave Home after</source>
         <translation>مغادرة الرئيسية بعد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="314"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="318"/>
         <source>With no key pressed for this long, Home closes and the channel plays full screen. This also protects TVs that can keep a still picture.</source>
         <translation>إذا لم يُضغط أي زر طوال هذه المدة، تُغلق الرئيسية وتُعرض القناة بملء الشاشة. وهذا يحمي أيضًا أجهزة التلفاز التي قد تحتفظ بأثر صورة ثابتة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="830"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="847"/>
         <source>%1 min</source>
         <translation>%1 د</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="312"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="316"/>
         <source>How long the infobar stays on screen after you change channel.</source>
         <translation>مدة بقاء شريط المعلومات على الشاشة بعد تغيير القناة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="260"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="264"/>
         <source>Channel logos</source>
         <translation>شعارات القنوات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="261"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="265"/>
         <source>How your own channel logos (picons) are drawn, so they all look alike. Channels without one get a tile with their name.</source>
         <translation>طريقة عرض شعارات قنواتك (البيكونات) لتبدو كلها متناسقة. القنوات بدون شعار تظهر ببطاقة تحمل اسمها.</translation>
     </message>
@@ -4752,7 +4761,7 @@
         <translation>الصورة والصوت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="209"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="213"/>
         <source>Resolution</source>
         <translation>الدقة</translation>
     </message>
@@ -4761,12 +4770,12 @@
         <translation type="vanished">يعرض إصدارات %1 على هذا الجهاز ويثبّت الأحدث منها. يحدّث مكوّنات %1 فقط، وبتحديثات موقّعة من %1 فقط.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="803"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="820"/>
         <source>The picture size sent to your TV. You see the new picture at once; press OK to keep it. If your TV shows nothing, wait: the old picture comes back by itself after 15 seconds.</source>
         <translation>حجم الصورة المرسل إلى التلفاز. تظهر الصورة الجديدة فورًا؛ اضغط OK للاحتفاظ بها. إذا لم يظهر شيء، انتظر: تعود الصورة السابقة تلقائيًا بعد 15 ثانية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="214"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="218"/>
         <source>Refresh rate</source>
         <translation>معدل التحديث</translation>
     </message>
@@ -4930,7 +4939,7 @@
         <translation>القمر الصناعي، البحث، القوائم، الدليل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="212"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="216"/>
         <source>Interface sharpness</source>
         <translation>وضوح الواجهة</translation>
     </message>
@@ -4939,102 +4948,102 @@
         <translation type="vanished">على تلفاز 4K، يعرض الخيار «عالية» القوائم والنصوص بتفاصيل أكثر. هذه ميزة تجريبية: قد تبدو القوائم أبطأ. اختر بـ ‹ › ثم اضغط OK: تُعاد تشغيل الواجهة خلال ثوانٍ وتسألك هل تريد الإبقاء عليها. إن لم تُجب، تعود إلى «عادية» تلقائيًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="215"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="219"/>
         <source>50 Hz suits European channels, 60 Hz American ones. &quot;Follow the programme&quot; switches with each channel. Also confirmed with OK.</source>
         <translation>يناسب 50 هرتز القنوات الأوروبية و60 هرتز القنوات الأمريكية. «اتباع البرنامج» يتغير مع كل قناة. يُؤكَّد أيضًا بـ OK.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="217"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="221"/>
         <source>TV shape</source>
         <translation>شكل التلفاز</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="218"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="222"/>
         <source>The shape of your TV screen. Most TVs today are 16:9.</source>
         <translation>شكل شاشة التلفاز. معظم الأجهزة اليوم بمقاس 16:9.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="220"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="224"/>
         <source>Old 4:3 programmes</source>
         <translation>البرامج القديمة 4:3</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="221"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="225"/>
         <source>How programmes made for old square TVs fill a wide TV.</source>
         <translation>كيف تملأ البرامج المصنوعة للشاشات المربعة القديمة شاشة عريضة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="223"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="227"/>
         <source>Wide programmes on a 4:3 TV</source>
         <translation>البرامج العريضة على تلفاز 4:3</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="224"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="228"/>
         <source>Only matters with an old square TV.</source>
         <translation>يهم فقط مع تلفاز مربع قديم.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="226"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="230"/>
         <source>Dolby Digital sound</source>
         <translation>صوت Dolby Digital</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="227"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="231"/>
         <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes Dolby itself.</source>
         <translation>الستيريو يعمل على أي تلفاز. اختر التمرير فقط إذا كان مضخم أو مكبر صوت يفك ترميز Dolby بنفسه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="229"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="233"/>
         <source>AAC sound</source>
         <translation>صوت AAC</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="230"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="234"/>
         <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes AAC itself.</source>
         <translation>الستيريو يعمل على أي تلفاز. اختر التمرير فقط إذا كان مضخم أو مكبر صوت يفك ترميز AAC بنفسه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="266"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="270"/>
         <source>Programme guide</source>
         <translation>دليل البرامج</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="267"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="271"/>
         <source>Update the guide automatically</source>
         <translation>تحديث الدليل تلقائيًا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="268"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="272"/>
         <source>Once a day the box fetches the TV guide: from the guide sources you chose for satellite and terrestrial channels, and from your internet TV providers. The box must be on or in standby at that time; if it was off, internet channels catch up a few minutes after it starts.</source>
         <translation>مرة واحدة في اليوم يجلب الجهاز دليل التلفاز: من مصادر الدليل التي اخترتها لقنوات القمر الصناعي والبث الأرضي، ومن مزوّدي التلفاز عبر الإنترنت. يجب أن يكون الجهاز يعمل أو في وضع الاستعداد في ذلك الوقت؛ وإذا كان مطفأً، تُحدَّث قنوات الإنترنت بعد دقائق من تشغيله.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="269"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="273"/>
         <source>Update time</source>
         <translation>وقت التحديث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="271"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="275"/>
         <source>Guide sources</source>
         <translation>مصادر الدليل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="273"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="277"/>
         <source>Update now</source>
         <translation>التحديث الآن</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="274"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="278"/>
         <source>Fetches the guide now instead of waiting for the update time. It takes a few minutes; internet channels update one account after another, never while one of them is playing.</source>
         <translation>يجلب الدليل الآن بدل انتظار وقت التحديث. يستغرق ذلك بضع دقائق؛ تُحدَّث قنوات الإنترنت حسابًا بعد آخر، ولا يحدث ذلك أبدًا أثناء تشغيل إحداها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="275"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="279"/>
         <source>Last update</source>
         <translation>آخر تحديث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="300"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="304"/>
         <source>Home channel tiles</source>
         <translation>مربعات القنوات في الشاشة الرئيسية</translation>
     </message>
@@ -5043,7 +5052,7 @@
         <translation type="vanished">كيف تظهر القنوات في صفوف الشاشة الرئيسية. «كلاسيكي» يعرض الشعار أو الاسم على المربع والبرنامج تحته. «الشعار أولاً» يضع الشعار في بداية المربع، والاسم والبرنامج والتقدّم داخله. «زجاج سائل» يضع الشعار على مربع زجاجي شفّاف بحافة مضيئة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="302"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="306"/>
         <source>Home app tiles</source>
         <translation>مربعات التطبيقات في الشاشة الرئيسية</translation>
     </message>
@@ -5052,92 +5061,92 @@
         <translation type="vanished">كيف تظهر التطبيقات في صف التطبيقات في الشاشة الرئيسية. «مربعات مسطّحة» تعطي كل تطبيق لوناً واحداً مسطّحاً وشعاراً أكبر. «زجاج سائل» يضع الشعار على مربع زجاجي شفّاف بحافة مضيئة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="315"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="319"/>
         <source>Theme style</source>
         <translation>نمط السمة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="316"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="320"/>
         <source>Accent colour</source>
         <translation>لون التمييز</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="317"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="321"/>
         <source>The colour of highlights, progress and chosen items. You see each colour at once.</source>
         <translation>لون الإبراز وشريط التقدم والعناصر المختارة. يظهر كل لون فورًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="318"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="322"/>
         <source>Corners</source>
         <translation>الزوايا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="319"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
         <source>How round the corners of panels, tiles and buttons are.</source>
         <translation>مدى استدارة زوايا اللوحات والمربعات والأزرار.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="320"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="324"/>
         <source>Text size</source>
         <translation>حجم النص</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="321"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="325"/>
         <source>Bigger text everywhere. Very long names are shortened sooner.</source>
         <translation>نص أكبر في كل مكان. تُختصر الأسماء الطويلة جدًا في وقت أبكر.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="322"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
         <source>Focus effect</source>
         <translation>تأثير التحديد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="327"/>
         <source>How the item you are on stands out: it lifts and glows, gets a ring, or a ring and grows a little.</source>
         <translation>كيف يبرز العنصر الذي تقف عليه: يرتفع ويتوهج، أو يحيط به إطار، أو إطار مع تكبير بسيط.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="324"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="328"/>
         <source>Animations</source>
         <translation>الحركات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="325"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="329"/>
         <source>How menus move. Calm is slower; Off moves at once, which also helps slower boxes.</source>
         <translation>طريقة حركة القوائم. «هادئة» أبطأ، و«معطّل» ينتقل فورًا، وهذا يساعد الأجهزة البطيئة أيضًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="330"/>
         <source>Shade over live TV</source>
         <translation>التظليل فوق البث المباشر</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="327"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="331"/>
         <source>How dark the screens are over the TV picture. Strong keeps text readable over bright pictures.</source>
         <translation>مدى قتامة الشاشات فوق صورة التلفاز. «قوي» يُبقي النص مقروءًا فوق الصور الساطعة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="328"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="332"/>
         <source>Panel see-through</source>
         <translation>شفافية اللوحات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="329"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="333"/>
         <source>How much of the TV picture shows through panels. Choices that would make text hard to read are not used.</source>
         <translation>مقدار ما يظهر من صورة التلفاز عبر اللوحات. لا تُطبَّق الخيارات التي تُصعّب قراءة النص.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="330"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="334"/>
         <source>Reset to skin defaults</source>
         <translation>العودة إلى إعدادات السمة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="331"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="335"/>
         <source>Puts every Theme style choice back to how the skin has it.</source>
         <translation>يعيد كل خيارات نمط السمة كما هي في السمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="359"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="367"/>
         <source>Modules</source>
         <translation>الوحدات</translation>
     </message>
@@ -5154,37 +5163,37 @@
         <translation type="vanished">جهاز الاستقبال</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="345"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="353"/>
         <source>Box address</source>
         <translation>عنوان جهاز الاستقبال</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="346"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="354"/>
         <source>The network address of your receiver, for example 192.168.1.50. Your box password stays in config.local.json.</source>
         <translation>عنوان جهاز الاستقبال على الشبكة، مثل 192.168.1.50. تبقى كلمة المرور في config.local.json.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="403"/>
         <source>Run setup again</source>
         <translation>إعادة الإعداد الأولي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="392"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="404"/>
         <source>Opens the first-start setup. Nothing changes until you choose something there, and Back brings you here.</source>
         <translation>يفتح إعداد التشغيل الأول. لا يتغير شيء حتى تختار شيئًا هناك، وزر الرجوع يعيدك إلى هنا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="406"/>
         <source>Software update</source>
         <translation>تحديث البرنامج</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="404"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="419"/>
         <source>Help</source>
         <translation>مساعدة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="404"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="419"/>
         <source>Export logs</source>
         <translation>تصدير السجلات</translation>
     </message>
@@ -5193,36 +5202,36 @@
         <translation type="vanished">يحفظ سجلات التطبيق في ملف zip واحد للإبلاغ عن مشكلة. كلمات المرور وبيانات الدخول مخفية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="406"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="407"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="409"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="412"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="421"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="422"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="424"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="427"/>
         <source>About</source>
         <translation>حول</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="406"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="421"/>
         <source>Receiver</source>
         <translation>جهاز الاستقبال</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="407"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="422"/>
         <source>Version</source>
         <translation>الإصدار</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="585"/>
         <source>Interface %1, bridge %2. Mention these in a bug report.</source>
         <translation>الواجهة %1، الجسر %2. اذكرهما في بلاغ الأخطاء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="575"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="587"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="592"/>
         <source>not connected</source>
         <translation>غير متصل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="412"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="427"/>
         <source>Licenses</source>
         <translation>التراخيص</translation>
     </message>
@@ -5374,133 +5383,133 @@
         <translation>ما يعمل على هذا الجهاز، والسجلات للإبلاغ عن خلل، والتراخيص.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="208"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="212"/>
         <source>Picture</source>
         <translation>الصورة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="208"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="212"/>
         <source>Sound</source>
         <translation>الصوت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="236"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="239"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="243"/>
         <source>Languages</source>
         <translation>اللغات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="236"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
         <source>Audio language</source>
         <translation>لغة الصوت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="237"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="241"/>
         <source>The language picked first when a programme has several. It applies to every channel; a language you pick during a programme still wins.</source>
         <translation>اللغة التي تُختار أولًا عندما يتوفر البرنامج بعدة لغات. تنطبق على كل القنوات؛ واللغة التي تختارها أثناء البرنامج تبقى لها الأولوية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="239"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="243"/>
         <source>Subtitles</source>
         <translation>الترجمة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="244"/>
         <source>Subtitles in this language switch on by themselves when a programme has them. None: subtitles stay off until you turn them on.</source>
         <translation>تظهر الترجمة بهذه اللغة تلقائيًا عندما يتوفر البرنامج عليها. بلا: تبقى الترجمة مطفأة حتى تشغّلها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="245"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
         <source>Channel lists</source>
         <translation>قوائم القنوات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="245"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
         <source>Satellites &amp; scan</source>
         <translation>الأقمار والبحث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="246"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="250"/>
         <source>Satellite &amp; tuner setup</source>
         <translation>إعداد الأقمار والموالف</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="247"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="251"/>
         <source>Which satellites your dish points at and how each tuner is connected. Change it when you add a dish, a satellite or a cable.</source>
         <translation>الأقمار التي يتجه إليها طبقك وطريقة توصيل كل موالف. غيّره عند إضافة طبق أو قمر أو كابل.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="248"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="252"/>
         <source>Signal finder</source>
         <translation>محدد الإشارة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="253"/>
         <source>Shows signal strength and quality while you turn your dish. Live TV stops while it is open and comes back afterwards.</source>
         <translation>يعرض قوة الإشارة وجودتها أثناء توجيه الطبق. يتوقف البث المباشر أثناء فتحه ويعود بعد ذلك.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="250"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="254"/>
         <source>Automatic scan</source>
         <translation>بحث تلقائي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="251"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="255"/>
         <source>Searches your satellites for new and changed channels. Live TV stops while the scan runs and comes back afterwards.</source>
         <translation>يبحث في أقمارك عن القنوات الجديدة والمتغيرة. يتوقف البث المباشر أثناء البحث ويعود بعد ذلك.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="252"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="256"/>
         <source>Manual scan</source>
         <translation>بحث يدوي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="253"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="257"/>
         <source>Searches one frequency that you type in, for channels the automatic scan did not find. Live TV stops while it runs.</source>
         <translation>يبحث في تردد واحد تكتبه، عن قنوات لم يجدها البحث التلقائي. يتوقف البث المباشر أثناء ذلك.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="256"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="260"/>
         <source>Signal information</source>
         <translation>معلومات الإشارة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="258"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="262"/>
         <source>Edit channel lists</source>
         <translation>تعديل قوائم القنوات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="259"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="263"/>
         <source>Opens the receiver&apos;s own channel list. Press Menu there to add, move or remove channels, favourites and bouquets.</source>
         <translation>يفتح قائمة القنوات الخاصة بجهاز الاستقبال. اضغط Menu هناك لإضافة القنوات والمفضلة والباقات أو نقلها أو حذفها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="272"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="276"/>
         <source>Opens the receiver&apos;s EPG Import list. Choose the guide sources for your satellites or region with OK, then save with Green. %1 never chooses sources for you.</source>
         <translation>يفتح قائمة EPG Import الخاصة بالجهاز. اختر مصادر الدليل لأقمارك الصناعية أو منطقتك بزر OK، ثم احفظ بالزر الأخضر. لا يختار %1 المصادر نيابةً عنك أبدًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="290"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="294"/>
         <source>Profile</source>
         <translation>الملف الشخصي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="295"/>
         <source>The name and icon shown on Home. More profiles for family members come later here.</source>
         <translation>الاسم والأيقونة الظاهران في الشاشة الرئيسية. ملفات أخرى لأفراد العائلة ستأتي لاحقًا هنا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="296"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="300"/>
         <source>Home layout</source>
         <translation>تخطيط الشاشة الرئيسية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="301"/>
         <source>Where Home shows its menu: across the top, or in a panel down the side with the clock. The rest of Home stays the same.</source>
         <translation>مكان قائمة الشاشة الرئيسية: في الأعلى، أو في لوحة جانبية مع الساعة. باقي الشاشة الرئيسية يبقى كما هو.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="298"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="302"/>
         <source>Home rows</source>
         <translation>صفوف الشاشة الرئيسية</translation>
     </message>
@@ -5509,210 +5518,210 @@
         <translation type="vanished">صفوف القنوات التي تعرضها الشاشة الرئيسية تحت البرنامج: المفضلة وشوهدت مؤخرًا، أو واحد منهما فقط.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="333"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="336"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
         <source>Time</source>
         <translation>الوقت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="333"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
         <source>Time zone region</source>
         <translation>منطقة التوقيت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="334"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="338"/>
         <source>The part of the world your time zone is in. Then choose the time zone below.</source>
         <translation>المنطقة من العالم التي تقع فيها منطقتك الزمنية. ثم اختر المنطقة الزمنية أدناه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="336"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
         <source>Time zone</source>
         <translation>المنطقة الزمنية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
         <source>The time zone of the clock, the guide and recordings. The clock follows at once.</source>
         <translation>المنطقة الزمنية للساعة والدليل والتسجيلات. تتغير الساعة فورًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="344"/>
         <source>Connection</source>
         <translation>الاتصال</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="345"/>
         <source>Network setup</source>
         <translation>إعداد الشبكة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="350"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="358"/>
         <source>Recordings</source>
         <translation>التسجيلات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="351"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="359"/>
         <source>Your recordings, in the receiver&apos;s own list. A recording you pick plays in its player; stop it to come back here.</source>
         <translation>تسجيلاتك، في القائمة الخاصة بجهاز الاستقبال. يُعرض التسجيل الذي تختاره في مشغّله؛ أوقفه للعودة إلى هنا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="352"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="360"/>
         <source>Timers</source>
         <translation>المؤقتات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="353"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="361"/>
         <source>Planned recordings and reminders, in the receiver&apos;s own timer list.</source>
         <translation>التسجيلات المجدولة والتذكيرات، في قائمة المؤقتات الخاصة بجهاز الاستقبال.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="354"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="362"/>
         <source>Media player</source>
         <translation>مشغّل الوسائط</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="355"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="363"/>
         <source>Plays videos, music and pictures from a USB stick or hard disk. Live TV stops while a file plays and comes back afterwards.</source>
         <translation>يشغّل الفيديو والموسيقى والصور من ذاكرة USB أو قرص صلب. يتوقف البث المباشر أثناء التشغيل ويعود بعد ذلك.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="368"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="376"/>
         <source>Plugins and CI</source>
         <translation>الإضافات وCI</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="374"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
         <source>Store</source>
         <translation>المتجر</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="374"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
         <source>Your feeds</source>
         <translation>مصادرك</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="375"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="383"/>
         <source>Add feeds of Enigma2 plugins that you trust. Their plugins show in Apps &gt; Store &gt; Plugins, marked “Not checked by us”. They can never replace system parts.</source>
         <translation>أضف مصادر لإضافات Enigma2 تثق بها. تظهر إضافاتها في التطبيقات &gt; المتجر &gt; الإضافات مع علامة «لم نفحصه». ولا يمكنها أبدًا استبدال أجزاء النظام.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="379"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="387"/>
         <source>Power</source>
         <translation>التشغيل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="380"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="388"/>
         <source>Sleep timer</source>
         <translation>مؤقت النوم</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="381"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="389"/>
         <source>Puts the box in standby after this time, also while you watch. A message comes a minute before. It goes off when the box goes to standby another way.</source>
         <translation>يضع الجهاز في وضع الاستعداد بعد هذه المدة، حتى أثناء المشاهدة. تظهر رسالة قبل دقيقة. يتوقف إذا دخل الجهاز في وضع الاستعداد بطريقة أخرى.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="390"/>
         <source>Standby</source>
         <translation>وضع الاستعداد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="383"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
         <source>The box goes to standby now, like the Power button.</source>
         <translation>يدخل الجهاز في وضع الاستعداد الآن، مثل زر التشغيل.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="384"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="392"/>
         <source>Restart interface</source>
         <translation>إعادة تشغيل الواجهة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="385"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="393"/>
         <source>Starts this interface again. Live TV keeps playing. Useful when something looks wrong.</source>
         <translation>يعيد تشغيل هذه الواجهة. يستمر البث المباشر. مفيد عندما يبدو شيء غير طبيعي.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="386"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
         <source>Restart Enigma2</source>
         <translation>إعادة تشغيل Enigma2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="387"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="395"/>
         <source>Restarts the receiver&apos;s TV software. Live TV stops for about a minute. Not while a recording runs or is about to start.</source>
         <translation>يعيد تشغيل برنامج التلفاز في جهاز الاستقبال. يتوقف البث المباشر نحو دقيقة. ليس أثناء تسجيل أو قبيل بدئه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="388"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="396"/>
         <source>Restart the box</source>
         <translation>إعادة تشغيل الجهاز</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="389"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="397"/>
         <source>Switches the receiver off and on again. It takes a few minutes. Not while a recording runs or is about to start.</source>
         <translation>يطفئ جهاز الاستقبال ويشغّله من جديد. يستغرق ذلك بضع دقائق. ليس أثناء تسجيل أو قبيل بدئه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="390"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
         <source>Setup and updates</source>
         <translation>الإعداد والتحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="395"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="407"/>
         <source>Shows the %1 versions on this box and installs newer ones. Only updates signed by %1: its own parts and the Enigma2 parts it tested.</source>
         <translation>يعرض إصدارات %1 على هذا الجهاز ويثبّت الأحدث. فقط تحديثات موقّعة من %1: أجزاؤه وأجزاء Enigma2 التي اختبرها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="401"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="416"/>
         <source>Advanced</source>
         <translation>متقدم</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="401"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="416"/>
         <source>Enigma2 menu (advanced)</source>
         <translation>قائمة Enigma2 (متقدم)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="417"/>
         <source>Enigma2&apos;s own full menu, for every box setting not in this list yet. A few settings there are also here (resolution, language): this screen reads the box again when you come back.</source>
         <translation>قائمة Enigma2 الكاملة، لكل إعدادات الجهاز غير الموجودة هنا بعد. بعض الإعدادات موجودة في المكانين (الدقة، اللغة): تقرأ هذه الشاشة الجهاز من جديد عند عودتك.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="405"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="420"/>
         <source>Saves the logs of %1 in one zip file for a bug report, on your USB stick or hard disk when one is plugged in. Passwords and logins are hidden.</source>
         <translation>يحفظ سجلات %1 في ملف zip واحد لبلاغ عن مشكلة، على ذاكرة USB أو القرص الصلب إن كان موصولًا. كلمات المرور وبيانات الدخول مخفية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="409"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="424"/>
         <source>Made by</source>
         <translation>من تطوير</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="410"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="425"/>
         <source>%1 is made by %2. Thanks to the OpenPLi and Enigma2 community, whose work it is built on.</source>
         <translation>%1 من تطوير %2. شكرًا لمجتمع OpenPLi وEnigma2، الذي بُني على عمله.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="413"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="428"/>
         <source>The open-source parts of this box, their licences, and where the source code is published.</source>
         <translation>الأجزاء مفتوحة المصدر في هذا الجهاز وتراخيصها ومكان نشر الشيفرة المصدرية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="539"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="555"/>
         <source>This needs a satellite chosen in Satellite &amp; tuner setup first.</source>
         <translation>اختر قمرًا صناعيًا أولًا في إعداد الأقمار والموالف.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="540"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="557"/>
         <source>This screen could not open on the box. Try again in a moment.</source>
         <translation>تعذّر فتح هذه الشاشة على جهاز الاستقبال. حاول مرة أخرى بعد لحظة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="548"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="565"/>
         <source>Follow the programme</source>
         <translation>اتباع البرنامج</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="202"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="548"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="549"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="206"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="565"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="566"/>
         <source>Automatic</source>
         <translation>تلقائي</translation>
     </message>
@@ -5734,351 +5743,381 @@
         <translation>صورة كاملة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="193"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="197"/>
         <source>The setting could not be saved: the box&apos;s storage may be full.</source>
         <translation>تعذّر حفظ الإعداد: قد تكون ذاكرة الجهاز ممتلئة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="195"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="199"/>
         <source>Kept players cleared. The general setting applies the next time a channel opens.</source>
         <translation>مُسحت المشغّلات المحفوظة. يُطبَّق الإعداد العام عند فتح القناة في المرة القادمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="281"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="285"/>
         <source>IPTV playback</source>
         <translation>تشغيل IPTV</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="282"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="286"/>
         <source>Player</source>
         <translation>المشغّل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="283"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="287"/>
         <source>Automatic plays each internet channel with GStreamer and switches once to exteplayer3 when the channel does not start. Pick one player to use it for every channel, without switching. A player you pick for one channel (Green while you watch it) goes first.</source>
         <translation>الوضع التلقائي يشغّل كل قناة إنترنت بـ GStreamer وينتقل مرة واحدة إلى exteplayer3 عندما لا تبدأ القناة. اختر مشغّلًا واحدًا لاستخدامه لكل القنوات دون انتقال. المشغّل الذي تختاره لقناة واحدة (الأخضر أثناء مشاهدتها) تكون له الأولوية.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="284"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="288"/>
         <source>Remember per channel</source>
         <translation>الحفظ لكل قناة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="285"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="289"/>
         <source>On: a channel keeps the player that worked for it, or the one you picked, also after a restart. Off: every channel starts with the setting above.</source>
         <translation>مفعّل: تحتفظ القناة بالمشغّل الذي نجح معها أو بالذي اخترته، حتى بعد إعادة التشغيل. متوقف: تبدأ كل قناة بالإعداد أعلاه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="286"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="290"/>
         <source>Reset all channels</source>
         <translation>إعادة ضبط كل القنوات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="287"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
         <source>Every channel goes back to the setting above. The players kept for channels are forgotten.</source>
         <translation>تعود كل قناة إلى الإعداد أعلاه. تُنسى المشغّلات المحفوظة للقنوات.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="301"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="305"/>
         <source>How channels look in Home&apos;s rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the channel&apos;s colour. Dark is a quiet charcoal tile that shows its colour while selected.</source>
         <translation>كيف تظهر القنوات في صفوف الشاشة الرئيسية. «كلاسيكي» يعرض الشعار أو الاسم على المربع والبرنامج تحته. «الشعار أولاً» يضع الشعار في بداية المربع، والاسم والبرنامج والتقدّم داخله. «زجاج سائل» يضع الشعار على مربع زجاجي شفّاف بحافة مضيئة. «زجاج ملوّن» يضيف ضوءاً ناعماً بلون القناة. «داكن» مربع رمادي غامق هادئ يظهر لونه عند اختياره.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="303"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="307"/>
         <source>How apps look in Home&apos;s Apps row. Full picture gives each app a finished picture, as on the Apps screen. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the app&apos;s colour. Dark is a quiet charcoal tile that shows its colour while selected.</source>
         <translation>كيف تظهر التطبيقات في صف التطبيقات في الشاشة الرئيسية. «صورة كاملة» تعطي كل تطبيق صورة جاهزة، كما في شاشة التطبيقات. «مربعات مسطّحة» تعطي كل تطبيق لوناً واحداً مسطّحاً وشعاراً أكبر. «زجاج سائل» يضع الشعار على مربع زجاجي شفّاف بحافة مضيئة. «زجاج ملوّن» يضيف ضوءاً ناعماً بلون التطبيق. «داكن» مربع رمادي غامق هادئ يظهر لونه عند اختياره.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="550"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="349"/>
+        <source>Telnet and FTP</source>
+        <translation>‏Telnet وFTP</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="350"/>
+        <source>Lets programs on your computer copy files to the box or give it commands, for example a channel list editor. The user name is root, with your box password. That password travels unprotected on your home network, so turn this off when you do not need it.</source>
+        <translation>يتيح لبرامج حاسوبك نسخ الملفات إلى الجهاز أو إرسال الأوامر إليه، مثل محرر قوائم القنوات. اسم المستخدم هو root مع كلمة مرور جهازك. تنتقل كلمة المرور هذه دون حماية عبر شبكتك المنزلية، لذا أوقف هذا الخيار عندما لا تحتاج إليه.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="400"/>
+        <source>Start another image</source>
+        <translation>تشغيل صورة نظام أخرى</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="401"/>
+        <source>For a box with more than one image. Choose one in the receiver&apos;s own list, and the box restarts with it. To come back, choose %1 in the other image&apos;s multiboot menu. Careful: the yellow button there deletes an image.</source>
+        <translation>للجهاز الذي يحتوي على أكثر من صورة نظام. اختر واحدة من قائمة الجهاز نفسه فيعيد التشغيل بها. للعودة اختر %1 من قائمة multiboot في الصورة الأخرى. انتبه: الزر الأصفر هناك يحذف صورة نظام.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="414"/>
+        <source>Update notice</source>
+        <translation>إشعار التحديث</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="415"/>
+        <source>A small message slides in at the top of live TV for a few seconds when a new version is ready, at most three times for each update. When this is off, only the bell on Home tells you.</source>
+        <translation>تظهر رسالة صغيرة أعلى البث المباشر لبضع ثوانٍ عندما يصبح إصدار جديد جاهزًا، ثلاث مرات على الأكثر لكل تحديث. عند إيقافها، يخبرك الجرس في الرئيسية فقط.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="567"/>
         <source>Black bars at the sides</source>
         <translation>أشرطة سوداء على الجانبين</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="550"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="567"/>
         <source>Zoom (cuts top and bottom)</source>
         <translation>تكبير (يقص الأعلى والأسفل)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="551"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="553"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
         <source>Stretch</source>
         <translation>تمديد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="551"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
         <source>Stretch the edges</source>
         <translation>تمديد الحواف</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="551"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="553"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
         <source>Best fit</source>
         <translation>أفضل ملاءمة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="552"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="569"/>
         <source>Black bars top and bottom</source>
         <translation>أشرطة سوداء أعلى وأسفل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="552"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="569"/>
         <source>Cut the sides</source>
         <translation>قص الجانبين</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="554"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="555"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="571"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="572"/>
         <source>Stereo</source>
         <translation>ستيريو</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="554"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="555"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="571"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="572"/>
         <source>Passthrough to amplifier</source>
         <translation>تمرير إلى المضخم</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="571"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="588"/>
         <source>%1. %2</source>
         <translation>%1. %2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="580"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="597"/>
         <source>Connect to a box through the bridge to see its details.</source>
         <translation>اتصل بجهاز عبر الجسر لعرض تفاصيله.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="585"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="602"/>
         <source>Image: %1 %2, built %3</source>
         <translation>النسخة: %1 %2، بُنيت في %3</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="588"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="605"/>
         <source>Linux kernel: %1</source>
         <translation>نواة لينكس: %1</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="590"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="607"/>
         <source>Chip: %1, %2 cores</source>
         <translation>المعالج: %1، %2 أنوية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="592"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="609"/>
         <source>Memory: %1 free of %2</source>
         <translation>الذاكرة: %1 متاحة من %2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="594"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="611"/>
         <source>Internal flash</source>
         <translation>الذاكرة الداخلية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="595"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="612"/>
         <source>%1 free of %2</source>
         <translation>%1 متاحة من %2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="624"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="641"/>
         <source>Internet channel</source>
         <translation>قناة إنترنت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="626"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="643"/>
         <source>Nothing playing</source>
         <translation>لا شيء قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="628"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="645"/>
         <source>Tuner %1: no signal</source>
         <translation>الموالف %1: لا إشارة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="629"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="646"/>
         <source>Tuner %1: quality %2 %</source>
         <translation>الموالف %1: الجودة %2 %</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="633"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="650"/>
         <source>The signal of the channel playing now, read from its tuner every second. It never changes channel.</source>
         <translation>إشارة القناة المعروضة الآن، تُقرأ من موالفها كل ثانية. لا تغيّر القناة أبدًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="635"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="652"/>
         <source>The channel playing now comes from the internet, so there is no dish signal to show.</source>
         <translation>القناة المعروضة الآن من الإنترنت، لذا لا توجد إشارة طبق لعرضها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="637"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="654"/>
         <source>Tuner %1</source>
         <translation>الموالف %1</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="638"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="655"/>
         <source>Locked</source>
         <translation>مُقفلة على الإشارة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="638"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="655"/>
         <source>No signal: check the dish and the cable</source>
         <translation>لا توجد إشارة: تحقق من الطبق والكابل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="640"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="657"/>
         <source>Quality: %1 %</source>
         <translation>الجودة: %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="642"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="659"/>
         <source>SNR: %1 dB</source>
         <translation>SNR: %1 dB</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="673"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="690"/>
         <source>No dish settings needed</source>
         <translation>لا حاجة لإعدادات الطبق</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="675"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="692"/>
         <source>Tuner %1: found automatically</source>
         <translation>الموالف %1: يُكتشف تلقائيًا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="677"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="694"/>
         <source>Not set up yet</source>
         <translation>لم يُضبط بعد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="680"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="697"/>
         <source>Tuner %1: %2</source>
         <translation>الموالف %1: %2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="682"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="699"/>
         <source>+%1 more</source>
         <translation>+%1 أخرى</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="696"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="713"/>
         <source>No channels yet</source>
         <translation>لا توجد قنوات بعد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="697"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="714"/>
         <source>%1 TV · %2 radio</source>
         <translation>%1 تلفاز · %2 راديو</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="700"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="717"/>
         <source>One frequency</source>
         <translation>تردد واحد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="702"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="719"/>
         <source>Favourites, bouquets</source>
         <translation>المفضلة، الباقات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="705"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
         <source>Chosen: %1</source>
         <translation>المختارة: %1</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="705"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
         <source>None chosen yet</source>
         <translation>لم يُختر شيء بعد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="732"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="749"/>
         <source>Never</source>
         <translation>أبدًا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="740"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="757"/>
         <source>Satellite and terrestrial guide: not fetched yet.</source>
         <translation>دليل القمر الصناعي والبث الأرضي: لم يُجلب بعد.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="741"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="758"/>
         <source>Satellite and terrestrial guide: %1, %2 programmes.</source>
         <translation>دليل القمر الصناعي والبث الأرضي: %1، %2 برنامج.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="742"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="759"/>
         <source>Satellite and terrestrial guide: %1.</source>
         <translation>دليل القمر الصناعي والبث الأرضي: %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="744"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="761"/>
         <source>Choose guide sources first, or this part stays empty.</source>
         <translation>اختر مصادر الدليل أولًا، وإلا يبقى هذا الجزء فارغًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="746"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="763"/>
         <source>It is being fetched now.</source>
         <translation>يجري جلبه الآن.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="750"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="767"/>
         <source>Internet channels: no provider added.</source>
         <translation>قنوات الإنترنت: لم يُضف أي مزوّد.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="752"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="769"/>
         <source>Internet channels: %1.</source>
         <translation>قنوات الإنترنت: %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="753"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="770"/>
         <source>Internet channels: not fetched yet.</source>
         <translation>قنوات الإنترنت: لم يُجلب بعد.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="755"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="772"/>
         <source>Internet channels are being updated now.</source>
         <translation>يجري تحديث قنوات الإنترنت الآن.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="760"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="777"/>
         <source>When the daily update runs. Choose a time when the box is usually in standby; ‹ › moves it by half an hour.</source>
         <translation>وقت التحديث اليومي. اختر وقتًا يكون فيه الجهاز عادةً في وضع الاستعداد؛ ‹ › تنقله نصف ساعة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="762"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="779"/>
         <source>EPG Import still uses %1 until you change the time here.</source>
         <translation>لا يزال EPG Import يستخدم %1 حتى تغيّر الوقت هنا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="835"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="852"/>
         <source>Get more…</source>
         <translation>المزيد…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="861"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="878"/>
         <source>%1 kept</source>
         <translation>%1 محفوظ</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="861"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="878"/>
         <source>None kept</source>
         <translation>لا شيء محفوظ</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="867"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="886"/>
         <source>Updating…</source>
         <translation>جارٍ التحديث…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="873"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="892"/>
         <source>Press OK again</source>
         <translation>اضغط موافق مرة أخرى</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="895"/>
         <source>%1 min, until %2</source>
         <translation>%1 دقيقة، حتى %2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="905"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="924"/>
         <source>Theme style is back to the skin&apos;s own.</source>
         <translation>عاد نمط السمة إلى ما في السمة.</translation>
     </message>
@@ -6087,153 +6126,154 @@
         <translation type="vanished">تستخدم كل القنوات الإعداد العام للمشغّل من جديد.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1047"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1073"/>
         <source>Choose guide sources or add an internet TV provider first.</source>
         <translation>اختر مصادر الدليل أو أضف مزوّد تلفاز عبر الإنترنت أولًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1051"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1077"/>
         <source>The guide is being updated. It takes a few minutes.</source>
         <translation>يجري تحديث الدليل. يستغرق ذلك بضع دقائق.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1056"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1082"/>
         <source>The sleep timer needs the connection to the box.</source>
         <translation>يحتاج مؤقت النوم إلى الاتصال بالجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1065"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1091"/>
         <source>Standby needs the connection to the box. Try again in a moment.</source>
         <translation>يحتاج وضع الاستعداد إلى الاتصال بالجهاز. حاول مرة أخرى بعد لحظة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1096"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
         <source>None</source>
         <translation>بلا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1096"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
         <source>Original</source>
         <translation>الأصلية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1096"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
         <source>Arabic</source>
         <translation>العربية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1096"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
         <source>English</source>
         <translation>الإنجليزية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1096"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
         <source>French</source>
         <translation>الفرنسية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1097"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
         <source>German</source>
         <translation>الألمانية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1097"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
         <source>Italian</source>
         <translation>الإيطالية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1097"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
         <source>Spanish</source>
         <translation>الإسبانية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1097"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
         <source>Turkish</source>
         <translation>التركية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1097"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
         <source>Dutch</source>
         <translation>الهولندية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1098"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
         <source>Portuguese</source>
         <translation>البرتغالية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1098"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
         <source>Polish</source>
         <translation>البولندية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1098"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
         <source>Russian</source>
         <translation>الروسية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1102"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
         <source>Africa</source>
         <translation>أفريقيا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1102"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
         <source>America</source>
         <translation>أمريكا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1102"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
         <source>Antarctica</source>
         <translation>القارة القطبية الجنوبية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1102"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
         <source>Arctic</source>
         <translation>القطب الشمالي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1103"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
         <source>Asia</source>
         <translation>آسيا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1103"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
         <source>Atlantic</source>
         <translation>الأطلسي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1103"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
         <source>Australia</source>
         <translation>أستراليا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1103"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
         <source>Europe</source>
         <translation>أوروبا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1104"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1130"/>
         <source>Indian Ocean</source>
         <translation>المحيط الهندي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1104"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1130"/>
         <source>Pacific</source>
         <translation>المحيط الهادئ</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1148"/>
         <source>The interface can restart itself only on the box.</source>
         <translation>لا يمكن للواجهة إعادة تشغيل نفسها إلا على الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="178"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1018"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1027"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1032"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1042"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1049"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="182"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1037"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1044"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1053"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1058"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1068"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1075"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1150"/>
         <source>This needs the connection to the box.</source>
         <translation>يحتاج هذا إلى الاتصال بالجهاز.</translation>
     </message>
@@ -6243,47 +6283,48 @@
         <translation>يحافظ النمط البسيط على المعلومات المختصرة المألوفة. ويضيف النمط المفصّل معلومات الصورة والاستقبال. ويجمع النمط الموحّد القناة والبرنامج والاستقبال في بطاقة واحدة. ويعرض نمط البثّ رقم القناة بخط كبير مع الناقل وأشرطة الإشارة. توجد أنماط أخرى في التطبيقات &gt; المتجر.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1126"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1152"/>
         <source>The box restarts. The picture comes back in a few minutes.</source>
         <translation>يُعاد تشغيل الجهاز. تعود الصورة بعد بضع دقائق.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1127"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1153"/>
         <source>Enigma2 restarts. The picture comes back in about a minute.</source>
         <translation>يُعاد تشغيل Enigma2. تعود الصورة بعد دقيقة تقريبًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1148"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1190"/>
         <source>A recording is running. Try again when it has finished.</source>
         <translation>يجري تسجيل الآن. حاول مرة أخرى بعد انتهائه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1149"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1191"/>
         <source>A recording starts in the next few minutes. Try again afterwards.</source>
         <translation>سيبدأ تسجيل خلال الدقائق القادمة. حاول مرة أخرى بعده.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1150"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="556"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>An update is being installed. Try again when it has finished.</source>
         <translation>يجري تثبيت تحديث الآن. حاول مرة أخرى بعد انتهائه.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1151"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>The box did not restart (%1).</source>
         <translation>لم يُعد تشغيل الجهاز (%1).</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1785"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1827"/>
         <source>Opens Enigma2&apos;s own screen. Exit brings you back here.</source>
         <translation>تفتح شاشة Enigma2 الأصلية. زر الخروج يعيدك إلى هنا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1818"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1860"/>
         <source>opens Enigma2&apos;s own screen · Exit brings you back</source>
         <translation>تفتح شاشة Enigma2 الأصلية · زر الخروج يعيدك</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="574"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
         <source>Network %1 (%2): %3</source>
         <translation>الشبكة %1 (%2): %3</translation>
     </message>
@@ -6322,12 +6363,12 @@
         <translation>مؤقت النوم، ووضع الاستعداد وإعادة التشغيل، والتحديثات، والإعداد الأولي، والقائمة الكاملة لجهاز الاستقبال.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="299"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="303"/>
         <source>Which rows Home shows under the programme: two of Favourites, Recently watched and Apps, or one of them alone. Apps shows the apps you add to Home from Apps (Yellow).</source>
         <translation>الصفوف التي تظهر في الرئيسية تحت البرنامج: اثنان من المفضلة وشوهدت مؤخرًا والتطبيقات، أو واحد فقط. يعرض صف التطبيقات ما تضيفه إلى الرئيسية من التطبيقات (الأصفر).</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="304"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="308"/>
         <source>Infobar style</source>
         <translation>نمط شريط المعلومات</translation>
     </message>
@@ -6336,68 +6377,70 @@
         <translation type="vanished">يعرض النمط البسيط المعلومات المألوفة بشكل مختصر. ويضيف النمط المفصل معلومات الصورة والاستقبال عندما توفرها القناة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="342"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="346"/>
         <source>Wired and Wi-Fi settings, in the receiver&apos;s own network screen. While the network restarts, the box is offline for a moment.</source>
         <translation>إعدادات الشبكة السلكية وWi-Fi، في شاشة الشبكة الخاصة بجهاز الاستقبال. أثناء إعادة تشغيل الشبكة ينقطع الجهاز عنها للحظة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="574"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="616"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="633"/>
         <source>Wi-Fi</source>
         <translation>واي فاي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="574"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
         <source>wired</source>
         <translation>سلكي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="601"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="618"/>
         <source>Running for: %1 d %2 h</source>
         <translation>يعمل منذ: %1 يوم %2 ساعة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="606"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="623"/>
         <source>The box&apos;s network connections as it reports them.</source>
         <translation>اتصالات الشبكة لجهاز الاستقبال كما يذكرها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="615"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="632"/>
         <source>Not connected</source>
         <translation>غير متصل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="616"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="633"/>
         <source>Wired</source>
         <translation>سلكي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="805"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="822"/>
         <source>Your TV does not tell the box which sizes it can show, so all are offered. 2160p needs a 4K TV.</source>
         <translation>لا يخبر تلفازك جهاز الاستقبال بالمقاسات التي يمكنه عرضها، لذلك تُعرض كلها. تحتاج الدقة ⁦2160p⁩ إلى تلفاز 4K.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="808"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="825"/>
         <source>Skipped because your TV showed nothing: %1. They are offered again after the box restarts.</source>
         <translation>تم تخطيها لأن تلفازك لم يعرض شيئًا: %1. تُعرض من جديد بعد إعادة تشغيل جهاز الاستقبال.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="815"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="855"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="859"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="863"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1630"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="832"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="872"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="880"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="882"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1672"/>
         <source>On</source>
         <translation>مفعّل</translation>
     </message>
     <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="76"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="815"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="830"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="855"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="859"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="863"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="877"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="832"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="847"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="872"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="880"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="882"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="896"/>
         <source>Off</source>
         <translation>معطّل</translation>
     </message>
@@ -6421,75 +6464,100 @@
         <translation>على بطاقة بلون القرميد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="823"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
         <source>Sand</source>
         <translation>رملي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="823"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
         <source>Midnight</source>
         <translation>منتصف الليل</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="827"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="844"/>
         <source>%1 s</source>
         <translation>%1 ث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="849"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="866"/>
         <source>Not set</source>
         <translation>غير محدد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="886"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="905"/>
         <source>%1 (saved %2)</source>
         <translation>%1 (المحفوظة %2)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="913"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="932"/>
         <source>Only one skin is installed.</source>
         <translation>مظهر واحد فقط مثبّت.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="977"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="996"/>
         <source>Saved. It takes effect the next time the interface starts.</source>
         <translation>تم الحفظ. يُطبَّق عند التشغيل القادم للواجهة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1062"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1088"/>
         <source>This screen opens only with a box connected through the bridge.</source>
         <translation>تفتح هذه الشاشة فقط مع جهاز متصل عبر الجسر.</translation>
     </message>
     <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1180"/>
+        <source>This box is in test mode, nothing was changed.</source>
+        <translation>هذا الجهاز في وضع الاختبار، لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1182"/>
+        <source>Choose a box password first, in System &gt; Run setup again.</source>
+        <translation>اختر أولًا كلمة مرور للجهاز من النظام &gt; إعادة الإعداد الأولي.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1184"/>
+        <source>Telnet and FTP did not start.</source>
+        <translation>لم يبدأ تشغيل Telnet وFTP.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1184"/>
+        <source>Telnet and FTP are still on.</source>
+        <translation>لا يزال Telnet وFTP مفعّلين.</translation>
+    </message>
+    <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="1185"/>
+        <source>Restart the box and check again.</source>
+        <translation>أعد تشغيل الجهاز وتحقق مرة أخرى.</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1227"/>
         <source>Saved. Fake data is on in config.local.json, so the box is used once it is off.</source>
         <translation>تم الحفظ. البيانات التجريبية مفعّلة في config.local.json، وسيُستخدم الجهاز عند إيقافها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1186"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1228"/>
         <source>Saved. Close the app and start it again to connect to %1.</source>
         <translation>تم الحفظ. أغلق التطبيق وشغّله من جديد للاتصال بـ %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1200"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1245"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1242"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
         <source>Open</source>
         <translation>فتح</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1201"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1236"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1237"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1243"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1278"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1279"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1381"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1423"/>
         <source>Inside</source>
         <translation>المحتوى</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/screens/SettingsScreen.qml" line="1468"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1510"/>
         <source>and %n more</source>
         <translation>
             <numerusform>و%n غيرها</numerusform>
@@ -6501,7 +6569,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1747"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1789"/>
         <source>Type the numbers with the digit keys. Left and Right move between parts, Up and Down count. OK saves, Back cancels.</source>
         <translation>اكتب الأرقام بأزرار الأرقام. اليمين واليسار للتنقل بين الأجزاء، والأعلى والأسفل للعدّ. OK للحفظ، ورجوع للإلغاء.</translation>
     </message>
@@ -6522,34 +6590,34 @@
         <translation type="vanished">تراجع</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1197"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
         <source>Save</source>
         <translation>حفظ</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1197"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1197"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1201"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1245"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1243"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
         <source>Back</source>
         <translation>رجوع</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1199"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1241"/>
         <source>Change</source>
         <translation>تغيير</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1245"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
         <source>Return</source>
         <translation>عودة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="823"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
         <source>Default</source>
         <translation>افتراضي</translation>
     </message>
@@ -6562,7 +6630,7 @@
         <translation type="vanished">OK / ‹ ›  تغيير     رجوع  عودة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="309"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="313"/>
         <source>Channel list layout</source>
         <translation>تخطيط قائمة القنوات</translation>
     </message>
@@ -6577,7 +6645,7 @@
         <translation>عمود جانبي</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="310"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="314"/>
         <source>Show bouquets and groups across the top or in a side column.</source>
         <translation>عرض الباقات والمجموعات في الأعلى أو في عمود جانبي.</translation>
     </message>
@@ -7295,7 +7363,7 @@
     <message>
         <location filename="../qml/components/SetupPassword.qml" line="330"/>
         <source>Telnet and FTP</source>
-        <translation>Telnet وFTP</translation>
+        <translation>‏Telnet وFTP</translation>
     </message>
     <message>
         <location filename="../qml/components/SetupPassword.qml" line="330"/>
@@ -7799,57 +7867,57 @@
 <context>
     <name>SoftwareUpdate</name>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="381"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="382"/>
         <source>Early updates are on: this box gets pre-release versions (Settings, System).</source>
         <translation>التحديثات المبكرة مفعّلة: يتلقى هذا الجهاز إصدارات تمهيدية (الإعدادات، النظام).</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="45"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="46"/>
         <source>Interface</source>
         <translation>الواجهة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="47"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="48"/>
         <source>Bridge (inside Enigma2)</source>
         <translation>الجسر (داخل Enigma2)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="49"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="50"/>
         <source>Name and logo</source>
         <translation>الاسم والشعار</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="51"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="52"/>
         <source>Graphics connector</source>
         <translation>موصّل الرسومات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="53"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="54"/>
         <source>Enigma2 (TV software)</source>
         <translation>Enigma2 (برنامج التلفاز)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="55"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="56"/>
         <source>Web remote (OpenWebif)</source>
         <translation>التحكم عبر الويب (OpenWebif)</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="57"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="58"/>
         <source>EPG Import</source>
         <translation>EPG Import</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="58"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="59"/>
         <source>Enigma2 part</source>
         <translation>جزء من Enigma2</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="74"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="75"/>
         <source>%1  ·  built %2</source>
         <translation>%1  ·  بتاريخ %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="77"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="78"/>
         <source>%n part(s)</source>
         <translation>
             <numerusform>%n جزء</numerusform>
@@ -7861,8 +7929,8 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="72"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="105"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="73"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="106"/>
         <source>unknown</source>
         <translation>غير معروف</translation>
     </message>
@@ -7871,243 +7939,243 @@
         <translation type="vanished">مبني على %1، بتاريخ %2  ·  Enigma2 %3</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="128"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
         <source>Updates need a box</source>
         <translation>التحديثات تحتاج إلى جهاز</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="128"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
         <source>Connect to a box through the bridge to check for updates.</source>
         <translation>اتصل بجهاز عبر الجسر للبحث عن تحديثات.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
         <source>Asking the box…</source>
         <translation>جارٍ طلب المعلومات من الجهاز…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="129"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
         <source>Reading the versions installed on this box.</source>
         <translation>قراءة الإصدارات المثبّتة على هذا الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
         <source>This box cannot update from here</source>
         <translation>لا يمكن تحديث هذا الجهاز من هنا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
         <source>This box cannot check updates</source>
         <translation>لا يستطيع هذا الجهاز التحقق من التحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
         <source>No update source</source>
         <translation>لا يوجد مصدر للتحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
         <source>The box&apos;s clock is not set</source>
         <translation>ساعة الجهاز غير مضبوطة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
         <source>Updates need the right date and time. The box sets its clock from the internet or from a TV channel: wait a moment, then check again.</source>
         <translation>التحديثات تحتاج إلى التاريخ والوقت الصحيحين. يضبط الجهاز ساعته من الإنترنت أو من قناة تلفزيونية: انتظر قليلًا ثم تحقق مرة أخرى.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
         <source>Cannot reach the update server</source>
         <translation>تعذّر الوصول إلى خادم التحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="134"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
         <source>Check the box&apos;s network connection, then try again.</source>
         <translation>تحقق من اتصال الجهاز بالشبكة، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
         <source>The update server&apos;s certificate has ended</source>
         <translation>انتهت صلاحية شهادة خادم التحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="135"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
         <source>Or the box&apos;s clock is ahead. Check the date and time, then try again.</source>
         <translation>أو أن ساعة الجهاز متقدمة. تحقق من التاريخ والوقت، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
         <source>These updates are not genuine</source>
         <translation>هذه التحديثات ليست أصلية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
         <source>Another update is running</source>
         <translation>يجري تحديث آخر الآن</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
         <source>Wait until it has finished, then try again.</source>
         <translation>انتظر حتى ينتهي، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
         <location filename="../qml/screens/SoftwareUpdate.qml" line="140"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
         <source>Update stopped</source>
         <translation>توقّف التحديث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="139"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="140"/>
         <source>It would also change other parts of the box, so nothing was installed.</source>
         <translation>كان سيغيّر أجزاء أخرى من الجهاز أيضًا، لذلك لم يُثبَّت شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="140"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
         <source>A part it needs is missing from the update server. Nothing was installed.</source>
         <translation>أحد المكوّنات اللازمة للتحديث غير متوفر على خادم التحديثات. لم يُثبَّت شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
         <source>Not enough space</source>
         <translation>لا توجد مساحة كافية</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="141"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
         <source>The box&apos;s storage is full. Nothing was installed.</source>
         <translation>ذاكرة تخزين الجهاز ممتلئة. لم يُثبَّت شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
         <source>A recording is running</source>
         <translation>يجري تسجيل الآن</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="142"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
         <source>Restart after the recording has ended.</source>
         <translation>أعد التشغيل بعد انتهاء التسجيل.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
         <source>An update was interrupted</source>
         <translation>توقّف تحديث قبل اكتماله</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="143"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
         <source>It took too long and was stopped part-way. Restart the box, then check again. If it keeps happening, export the logs (Settings, Help).</source>
         <translation>استغرق وقتًا طويلًا فأُوقف في منتصفه. أعد تشغيل الجهاز، ثم تحقق مرة أخرى. إذا تكرر ذلك، فصدّر السجلات من «الإعدادات، المساعدة».</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
         <source>The box is restarting</source>
         <translation>يُعاد تشغيل الجهاز</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="144"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
         <source>Its TV software restarts to use the new versions. This screen comes back by itself.</source>
         <translation>يُعاد تشغيل برنامج التلفزيون فيه لاستخدام الإصدارات الجديدة. ستعود هذه الشاشة من تلقاء نفسها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
         <source>Only from the box itself</source>
         <translation>من الجهاز نفسه فقط</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="145"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
         <source>Updates can be started only from the interface running on the box.</source>
         <translation>لا يمكن بدء التحديثات إلا من الواجهة التي تعمل على الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="147"/>
         <source>Something went wrong</source>
         <translation>حدث خطأ ما</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="146"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="147"/>
         <source>Try again. If it keeps happening, export the logs (Settings, Help) for a bug report.</source>
         <translation>حاول مرة أخرى. إذا تكرر الخطأ، فصدّر السجلات من «الإعدادات، المساعدة» لإرفاقها ببلاغ عن الخطأ.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="151"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="152"/>
         <source>Connecting to the update server…</source>
         <translation>جارٍ الاتصال بخادم التحديثات…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="152"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="153"/>
         <source>Reading what is new…</source>
         <translation>جارٍ قراءة الجديد…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="153"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="154"/>
         <source>Checking that nothing else changes…</source>
         <translation>التحقق من أن لا شيء آخر يتغيّر…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="154"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="155"/>
         <source>Installing. Keep the box switched on.</source>
         <translation>جارٍ التثبيت. أبقِ الجهاز مشغّلًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="155"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="156"/>
         <source>Starting…</source>
         <translation>جارٍ البدء…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="163"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="164"/>
         <source>Installing updates…</source>
         <translation>جارٍ تثبيت التحديثات…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="163"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="164"/>
         <source>Checking for updates…</source>
         <translation>جارٍ البحث عن تحديثات…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="167"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="168"/>
         <source>Ready to check</source>
         <translation>جاهز للتحقق</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="468"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="469"/>
         <source>Enigma2 and system parts</source>
         <translation>أجزاء Enigma2 والنظام</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="469"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="470"/>
         <source>Image</source>
         <translation>الصورة</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="522"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="523"/>
         <source>Only %1 parts and the Enigma2 parts %1 tested on this box are updated, and only with updates signed by %1. Your channels, settings and recordings stay as they are.</source>
         <translation>تُحدَّث فقط أجزاء %1 وأجزاء Enigma2 التي اختبرها %1 على هذا الجهاز، وفقط بتحديثات موقّعة من %1. تبقى قنواتك وإعداداتك وتسجيلاتك كما هي.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="130"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
         <source>Its bridge is older than this screen. Install the newest %1 image.</source>
         <translation>إصدار الجسر على الجهاز قديم ولا يدعم هذه الشاشة. ثبّت أحدث صورة نظام لـ %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="131"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
         <source>Its software cannot make sure that updates are genuine. Install the newest %1 image first.</source>
         <translation>لا يستطيع برنامج الجهاز التأكد من أن التحديثات أصلية. ثبّت أولًا أحدث صورة نظام لـ %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="132"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="133"/>
         <source>This box has no %1 update source set up. Install the newest %1 image.</source>
         <translation>لم يُضبط مصدر لتحديثات %1 على هذا الجهاز. ثبّت أحدث صورة نظام لـ %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
         <source>This is not the %1 update server</source>
         <translation>هذا ليس خادم تحديثات %1</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="136"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
         <source>Its certificate is not from %1, so nothing was downloaded.</source>
         <translation>شهادته ليست من %1، لذلك لم يُنزَّل شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="137"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="138"/>
         <source>They are not signed by %1, so nothing was installed.</source>
         <translation>ليست موقّعة من %1، لذلك لم يُثبَّت شيء.</translation>
     </message>
@@ -8116,67 +8184,67 @@
         <translation type="vanished">جارٍ التحقق من أن أجزاء %1 وحدها ستتغيّر…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="167"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="168"/>
         <source>Press OK to ask the %1 update server for newer versions. Nothing is installed until you choose Install.</source>
         <translation>اضغط OK للبحث عن إصدارات أحدث على خادم تحديثات %1. لا يُثبَّت شيء حتى تختار «تثبيت».</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="173"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="174"/>
         <source>Test mode: nothing installed</source>
         <translation>وضع الاختبار: لم يُثبَّت شيء</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="173"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="174"/>
         <source>The check went through. Remove the test-mode file on the box to install for real.</source>
         <translation>نجح التحقق. احذف ملف وضع الاختبار من الجهاز للتثبيت فعلًا.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="175"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="185"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="176"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
         <source>Everything is up to date</source>
         <translation>كل شيء محدَّث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="175"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="185"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="176"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
         <source>Checked at %1.</source>
         <translation>تم التحقق الساعة %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="177"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="179"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="181"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="178"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="180"/>
         <location filename="../qml/screens/SoftwareUpdate.qml" line="182"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="183"/>
         <source>Updates installed</source>
         <translation>تم تثبيت التحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="177"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="178"/>
         <source>The new version is in use.</source>
         <translation>الإصدار الجديد قيد الاستخدام.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="179"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="180"/>
         <source>They are used after the next restart.</source>
         <translation>ستُستخدم بعد إعادة التشغيل القادمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="181"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="182"/>
         <source>The box&apos;s TV software restarts to use them. Live TV stops for about half a minute.</source>
         <translation>يُعاد تشغيل برنامج التلفزيون في الجهاز لاستخدامها. يتوقف البث المباشر نحو نصف دقيقة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="182"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="183"/>
         <source>The interface restarts to use them.</source>
         <translation>يُعاد تشغيل الواجهة لاستخدامها.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="187"/>
         <source>Updates available</source>
         <translation>تحديثات متاحة</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="186"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="187"/>
         <source>%n update(s) ready to install.</source>
         <translation>
             <numerusform>لا توجد تحديثات جاهزة للتثبيت.</numerusform>
@@ -8188,12 +8256,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="192"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="193"/>
         <source>Connect to the update server</source>
         <translation>الاتصال بخادم التحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="193"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="194"/>
         <source>Read what is new</source>
         <translation>قراءة الجديد</translation>
     </message>
@@ -8202,78 +8270,78 @@
         <translation type="vanished">التحقق من أن أجزاء %1 وحدها تتغيّر</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="214"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="215"/>
         <source>New</source>
         <translation>جديد</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="215"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="216"/>
         <source>Installing</source>
         <translation>جارٍ التثبيت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="216"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="217"/>
         <source>Installed</source>
         <translation>مثبَّت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="229"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
         <source>Restart now</source>
         <translation>أعد التشغيل الآن</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="229"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
         <source>Later</source>
         <translation>لاحقًا</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="231"/>
         <source>Check for updates</source>
         <translation>ابحث عن تحديثات</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="230"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="231"/>
         <source>Check again</source>
         <translation>تحقق مرة أخرى</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="195"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="232"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="196"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="233"/>
         <source>Install</source>
         <translation>تثبيت</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="194"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="195"/>
         <source>Check that nothing else changes</source>
         <translation>التحقق من أن لا شيء آخر يتغيّر</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="261"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="262"/>
         <source>Practice with fake data: nothing restarts.</source>
         <translation>تجربة ببيانات وهمية: لا يُعاد تشغيل شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="263"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="264"/>
         <source>The new versions are used after the next restart.</source>
         <translation>ستُستخدم الإصدارات الجديدة بعد إعادة التشغيل القادمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="271"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
         <source>Software update</source>
         <translation>تحديث البرنامج</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="391"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="392"/>
         <source>Practice with fake data: nothing is downloaded or installed.</source>
         <translation>تجربة ببيانات وهمية: لا يُنزَّل ولا يُثبَّت شيء.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="392"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="393"/>
         <source>Test mode on the box: an install stops after its trial run.</source>
         <translation>وضع الاختبار على الجهاز: يتوقف التثبيت بعد المحاكاة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="444"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="445"/>
         <source>%1 on this box</source>
         <translation>%1 على هذا الجهاز</translation>
     </message>
@@ -8290,29 +8358,29 @@
         <translation type="vanished">الجديد %1</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="217"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="218"/>
         <source>Up to date</source>
         <translation>محدَّث</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="418"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="419"/>
         <source>You can go back: it goes on in the box.</source>
         <translation>يمكنك الرجوع: يستمر العمل داخل الجهاز.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="273"/>
         <source>Choose</source>
         <translation>اختيار</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="273"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="273"/>
         <source>Back</source>
         <translation>رجوع</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
-        <location filename="../qml/screens/SoftwareUpdate.qml" line="272"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="273"/>
+        <location filename="../qml/screens/SoftwareUpdate.qml" line="273"/>
         <source>Return</source>
         <translation>عودة</translation>
     </message>
@@ -8578,6 +8646,19 @@
     </message>
 </context>
 <context>
+    <name>UpdateNotice</name>
+    <message>
+        <location filename="../qml/components/UpdateNotice.qml" line="67"/>
+        <source>Update available</source>
+        <translation>يتوفر تحديث</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/UpdateNotice.qml" line="81"/>
+        <source>Open the bell on Home</source>
+        <translation>افتح الجرس في الرئيسية</translation>
+    </message>
+</context>
+<context>
     <name>VideoModeKeep</name>
     <message>
         <location filename="../qml/components/VideoModeKeep.qml" line="98"/>
@@ -8622,38 +8703,38 @@
 <context>
     <name>Watch</name>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="59"/>
+        <location filename="../qml/screens/Watch.qml" line="62"/>
         <source>This is the first channel of the list.</source>
         <translation>هذه أول قناة في القائمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="61"/>
+        <location filename="../qml/screens/Watch.qml" line="64"/>
         <source>Open the channel list to pick a list first.</source>
         <translation>افتح قائمة القنوات أولاً لاختيار قائمة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="126"/>
+        <location filename="../qml/screens/Watch.qml" line="129"/>
         <source>The connection dropped. Reconnecting…</source>
         <translation>انقطع الاتصال. جارٍ إعادة الاتصال…</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="139"/>
+        <location filename="../qml/screens/Watch.qml" line="142"/>
         <source>Open the channel list to pick a bouquet first.</source>
         <translation>افتح قائمة القنوات لاختيار باقة أولاً.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="259"/>
-        <location filename="../qml/screens/Watch.qml" line="277"/>
+        <location filename="../qml/screens/Watch.qml" line="262"/>
+        <location filename="../qml/screens/Watch.qml" line="280"/>
         <source>There is no channel %1.</source>
         <translation>لا توجد قناة رقم %1.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="302"/>
+        <location filename="../qml/screens/Watch.qml" line="305"/>
         <source>IPTV channels play on the box only. The PC shows no picture.</source>
         <translation>قنوات IPTV تُعرض على الجهاز فقط. لا يعرض الحاسوب صورة.</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="303"/>
+        <location filename="../qml/screens/Watch.qml" line="306"/>
         <source>No live picture on the PC for this channel.</source>
         <translation>لا توجد صورة مباشرة على الحاسوب لهذه القناة.</translation>
     </message>

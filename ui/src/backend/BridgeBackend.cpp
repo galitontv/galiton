@@ -1231,19 +1231,37 @@ bool BridgeBackend::applySecurity(const QString &password, bool webLogin, bool s
         params.insert(QStringLiteral("password"), password);
     qCInfo(lcBackend) << "Password step: sending, password" << (password.isEmpty() ? "kept" : "new")
                       << "web login" << webLogin << "SSH" << ssh << "telnet/FTP" << telnetFtp;
+    sendSecurity(params);
+    return true;
+}
+
+// SECURITY-CRITICAL (human review): the "Telnet and FTP" row in Settings. Only that switch is sent, so
+// the password, the web login and SSH stay as they are.
+bool BridgeBackend::setTelnetFtp(bool on)
+{
+    if (!m_client.isReady()) {
+        qCWarning(lcBackend) << "Telnet and FTP switch refused: no bridge connection";
+        return false;
+    }
+    qCInfo(lcBackend) << "Telnet and FTP:" << (on ? "on" : "off");
+    sendSecurity({ { QStringLiteral("telnetFtp"), on } });
+    return true;
+}
+
+void BridgeBackend::sendSecurity(const QVariantMap &params)
+{
     m_client.request(QStringLiteral("securitySet"), params, [this](const QVariantMap &reply) {
         if (failed(reply)) {
             const QString error = reply.isEmpty() ? QStringLiteral("no answer") : reply.value(QStringLiteral("error")).toString();
-            qCWarning(lcBackend) << "Password step failed:" << error;
+            qCWarning(lcBackend) << "Security settings failed:" << error;
             emit securityApplied(false, false, error);
             return;
         }
         const bool test = reply.value(QStringLiteral("testMode")).toBool();
-        qCInfo(lcBackend) << (test ? "Password step: checked by the box, test mode, nothing changed" : "Password step: saved on the box");
+        qCInfo(lcBackend) << (test ? "Security settings: checked by the box, test mode, nothing changed" : "Security settings: saved on the box");
         emit securityApplied(true, test, QString());
         loadSecurity();
     });
-    return true;
 }
 
 // SECURITY-CRITICAL (human review): software update. The bridge decides what may be installed (our

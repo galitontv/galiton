@@ -156,10 +156,19 @@ def _uptime():
 		return None
 
 
+def _multiboot():
+	"""True when Enigma2 found image slots on this box (its own "Multiboot image selector" works then)."""
+	try:
+		from Components.SystemInfo import BoxInfo
+		return bool(BoxInfo.getItem("canMultiBoot"))
+	except Exception:
+		return False
+
+
 def box_info(msg):
 	reply = _enigma_info()
 	reply.update({"memory": _memory(), "storage": _storage(), "network": _network(),
-	              "tuners": _tuners(), "uptime": _uptime()})
+	              "tuners": _tuners(), "uptime": _uptime(), "multiboot": _multiboot()})
 	log.info("box info: %d disks, %d network, %d tuners", len(reply["storage"]), len(reply["network"]), len(reply["tuners"]))
 	return reply
 

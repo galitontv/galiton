@@ -13,7 +13,7 @@ from .auth import token_ok
 from .log import get_logger
 
 PORT = 8765
-VERSION = "0.74.1"
+VERSION = "0.75.0"
 AUTH_TIMEOUT = 5
 MAX_HEADER = 8 * 1024
 MAX_FRAME = 512 * 1024  # 200 internet-stream references can pass 64 KB
