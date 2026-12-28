@@ -73,6 +73,24 @@ class Backend : public QObject
     // without EPG Import): { on, time, sources (how many chosen), running, last (EPG Import's own record) } };
     // empty until loadGuideSettings() was answered or with an older bridge (the rows stay hidden).
     Q_PROPERTY(QVariantMap guideSettings READ guideSettings NOTIFY guideSettingsChanged)
+    // Enigma2's timers (bridge timers.py; docs/DECISIONS.md "Timers"), after loadTimers() and then kept current
+    // by the box: { loaded, timers: [{ id, kind ("record"/"remind"), state ("waiting", "prepared", "running",
+    // "off", "done"), name, description, ref, channel, begin, end (seconds), repeated (Monday = 1 ... Sunday = 64),
+    // eit, late (should be recording but is not), wake (a reminder wakes the box) }],
+    // drive: { state ("ok", "none", "unknown"), free, total (bytes), fat }, margins: { before, after (minutes) } }
+    Q_PROPERTY(QVariantMap timers READ timers NOTIFY timersChanged)
+    // Why the channel chosen last does not come (bridge tuners.py), {} = nothing to tell: { why ("noTuner", "noSignal",
+    // "noData", "gone", "notSetUp"), channel (its name), recordings: [{ channel, name }] (only when certain), kept (the
+    // old picture goes on; told for a few seconds) }. The words are in TuneText.qml.
+    Q_PROPERTY(QVariantMap tuneProblem READ tuneProblem NOTIFY tuneProblemChanged)
+    // The TV recordings on the box's drives (bridge recordings.py; docs/DECISIONS.md "Recordings"), after
+    // loadRecordings(): { loaded, reading (the box is still looking: ask again), failed (no answer), silent (a drive
+    // does not answer), more (only the newest are listed), recordings: [{ id, name, description, ref, channel, begin,
+    // length, position (seconds; -1 = not watched), size (bytes), until (being recorded until then, else 0),
+    // tight (little space: Enigma2 empties "Recently deleted" after the next recording) }],
+    // deleted: the same for what is in "Recently deleted", until = when it is erased; days: how long one is kept,
+    // drive: { state ("ok", "none", "failed"), network, mount, free, total (bytes) } }
+    Q_PROPERTY(QVariantMap recordings READ recordings NOTIFY recordingsChanged)
     Q_PROPERTY(int guidePageSize READ guidePageSize CONSTANT)
     // IPTV lists come in pages of this many channels (the Guide's pages for IPTV accounts)
     Q_PROPERTY(int iptvPageSize READ iptvPageSize CONSTANT)
@@ -401,6 +419,31 @@ public:
     Q_INVOKABLE virtual bool setGuideSetting(bool on, const QString &time) { Q_UNUSED(on) Q_UNUSED(time) return false; }
     // Starts EPG Import (with sources chosen) and queues every IPTV account. false when it cannot be asked.
     Q_INVOKABLE virtual bool guideUpdateNow() { return false; }
+    QVariantMap tuneProblem() const { return m_tuneProblem; }
+    virtual QVariantMap timers() const { return {}; }
+    Q_INVOKABLE virtual void loadTimers() {}
+    virtual QVariantMap recordings() const { return {}; }
+    // fresh: look at the drives again; else only ask whether the box is done
+    Q_INVOKABLE virtual void loadRecordings(bool fresh) { Q_UNUSED(fresh) }
+    // The guide text of one recording; the answer is recordingInfo(id, text)
+    Q_INVOKABLE virtual void loadRecordingInfo(const QString &id) { Q_UNUSED(id) }
+    // Plays one in Enigma2's own player, from where the viewer stopped or from the start: a handover like
+    // handover() (handoverScreen is then "player"), and it comes straight back. Refusals as
+    // handoverFailed("player", error) ("recording not found", "busy", "could not open"); false = not sent.
+    Q_INVOKABLE virtual bool playRecording(const QString &id, bool fromStart) { Q_UNUSED(id) Q_UNUSED(fromStart) return false; }
+    // SECURITY-CRITICAL (human review): "delete" (into "Recently deleted"; one that is being recorded only with stop),
+    // "restore" and "erase" (for good; only what is in "Recently deleted"), "stop" (the file stays). The answer is
+    // recordingDone(what, id, error), error "" when it is done; a sleeping disk may take a while. false = not sent.
+    Q_INVOKABLE virtual bool recordingRequest(const QString &what, const QString &id, bool stop) { Q_UNUSED(what) Q_UNUSED(id) Q_UNUSED(stop) return false; }
+    // SECURITY-CRITICAL (human review): asks Enigma2 to change its timers; the box checks everything and answers
+    // with timerDone(what, ok, answer). what: "add" { kind, ref, name, description, eit, begin, end, repeated,
+    // wake, saveAnyway, turnOff: [timer] }, "change" (the same plus timer), "delete" / "stop" { timer },
+    // "turn" { timer, on, turnOff }. timer = { id, ref, begin } exactly as the viewer saw it: the box refuses
+    // anything else. "skip" { timer }: only this one time (a repeating one stays for its other days).
+    // answer: { error, conflict: [the other timers], connections (an IPTV account allows no more of them) }; the
+    // error "connection": the stream being watched has to be closed first (send again with closeLive: true).
+    // false when it cannot be asked here.
+    Q_INVOKABLE virtual bool timerRequest(const QString &what, const QVariantMap &fields) { Q_UNUSED(what) Q_UNUSED(fields) return false; }
 
     // ---- IPTV (BackendIptv.cpp). Reads come from a cache and ask the box for what is missing. ----
     virtual bool iptvAvailable() const { return false; }
@@ -514,6 +557,23 @@ signals:
     void sleepTimerChanged();
     void boxSettingsChanged();
     void guideSettingsChanged();
+    void timersChanged();
+    void tuneProblemChanged();
+    void recordingsChanged();
+    void recordingInfo(const QString &id, const QString &text);
+    void recordingDone(const QString &what, const QString &id, const QString &error);
+    // A recording or a reminder has just started (in place of Enigma2's own message box)
+    void timerStarted(const QString &kind, const QString &name, const QString &channel);
+    void timerDone(const QString &what, bool ok, const QVariantMap &answer);
+    // Within about a minute a recording changes the channel or closes the IPTV stream (bridge takeover.py):
+    // { timer, seconds, changes: "channel" / "stream" }; and: it has changed the channel now
+    void recordingSoon(const QVariantMap &warning);
+    void tvSwitched(const QString &name, const QString &channel);
+    // An IPTV recording that is due gets no data (bridge iptv_record.py): why in one word, TimerBook.problemText
+    void recordingProblem(const QString &why, const QString &name, const QString &channel);
+    // An IPTV channel is not opened: recordings use the account's connections. refusal: { connections, recordings:
+    // [timers] }; channel: the one asked for, or {} when Enigma2 wanted to open one by itself
+    void iptvRefused(const QVariantMap &refusal, const QVariantMap &channel);
     // The sleep timer ends in a minute (the box's "sleepTimerSoon" event)
     void sleepTimerSoon();
     // A restart was refused: "recording", "recording soon", "installing", "not UI owner"...
@@ -567,18 +627,23 @@ protected:
     {
         Q_UNUSED(type) Q_UNUSED(params) Q_UNUSED(done) return false;
     }
+    void setTuneProblem(const QVariantMap &problem);
+    QVariantMap m_tuneProblem;
+    int m_tuneProblemCount = 0;
     // A satellite channel was asked for: the box closes the IPTV stream by itself
     void iptvSatelliteZap();
     // What the box plays, from its "current" answer ("iptv": { account, key, name, logo, group, tvgId },
     // {} when it is not an IPTV channel of ours): the infobar follows the box, also after a UI restart
-    void iptvPlayingFromBox(const QVariantMap &channel);
+    // tunerPlays: the box names a channel of its tuner, so a "Stopped" notice has nothing left to say
+    void iptvPlayingFromBox(const QVariantMap &channel, bool tunerPlays = false);
     // The IPTV stream started (true) or ended: backends that track the satellite channel themselves
     // (fake data) forget it while IPTV plays
     virtual void iptvPictureChanged(bool iptvPlaying) { Q_UNUSED(iptvPlaying) }
     // The box's "iptvRefresh" event (progress and result of a refresh)
     void iptvRefreshEvent(const QVariantMap &refresh);
     // The box's "iptvEnded" event: the stream of this channel ended by itself and was closed. why: "end",
-    // or "start" (it never played, with either player): iptvStreamEnded's channel carries it as "why"
+    // "start" (it never played, with either player) or "recording" (the box closed it: a recording needs the
+    // account's connection): iptvStreamEnded's channel carries it as "why", and iptvPlaying too
     void iptvEndedEvent(int account, const QString &key, const QString &why = QStringLiteral("end"));
     // The box's "iptvPhase" event (bridge 0.67): the channel playing is "starting" (GStreamer has not
     // started it yet), "reconnecting" (it dropped, opened once more) or really playing (""). Kept as

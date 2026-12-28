@@ -20,6 +20,8 @@ session = None
 # IPTV step 4: iptv_api.now_playing (set in plugin.py). For an internet stream it gives the IPTV channel
 # our player plays (UI-safe fields), so a UI that starts again finds it; None for anything else.
 iptv_now = None
+# tuners.problem: why the channel chosen last does not come, for a UI that starts again
+tune_problem = None
 
 
 def _list(ref_str):
@@ -54,13 +56,17 @@ def channels(msg):
 
 def current(msg):
 	ref = session.nav.getCurrentlyPlayingServiceReference() if session else None
+	problem = tune_problem() if tune_problem else None
+	told = {"tuneProblem": problem} if problem else {}
 	if not ref or not ref.valid():
-		return {"ref": None, "name": None}
+		return dict(told, ref=None, name=None)
 	service = session.nav.getCurrentService()
 	info = service and service.info()
 	name = info.getName() if info else None
 	text = ref.toString()
-	reply = {"ref": safe_ref(text), "name": safe_name(text, name)}
+	if text.startswith("1:") and ":".join(text.split(":")[10:]).startswith("/"):
+		return {"ref": None, "name": None}   # a recording: not a channel, and its path stays here
+	reply = dict(told, ref=safe_ref(text), name=safe_name(text, name))
 	if iptv_now is not None and is_stream_ref(text):
 		try:
 			info = iptv_now(text)

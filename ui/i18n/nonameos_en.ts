@@ -4,7 +4,7 @@
 <context>
     <name>AppFace</name>
     <message>
-        <location filename="../qml/components/AppFace.qml" line="251"/>
+        <location filename="../qml/components/AppFace.qml" line="281"/>
         <location filename="../qml/components/InfobarBanner.qml" line="83"/>
         <source>Infobar</source>
         <translation type="unfinished"></translation>
@@ -13,112 +13,112 @@
 <context>
     <name>Apps</name>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="43"/>
+        <location filename="../qml/screens/Apps.qml" line="44"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="43"/>
+        <location filename="../qml/screens/Apps.qml" line="44"/>
         <source>Sand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="43"/>
+        <location filename="../qml/screens/Apps.qml" line="44"/>
         <source>Midnight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="52"/>
-        <location filename="../qml/screens/Apps.qml" line="80"/>
+        <location filename="../qml/screens/Apps.qml" line="53"/>
+        <location filename="../qml/screens/Apps.qml" line="81"/>
         <source>IPTV</source>
         <translation type="unfinished">IPTV</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="53"/>
-        <location filename="../qml/screens/Apps.qml" line="81"/>
+        <location filename="../qml/screens/Apps.qml" line="54"/>
+        <location filename="../qml/screens/Apps.qml" line="82"/>
         <source>Box health</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="153"/>
-        <location filename="../qml/screens/Apps.qml" line="198"/>
+        <location filename="../qml/screens/Apps.qml" line="154"/>
+        <location filename="../qml/screens/Apps.qml" line="199"/>
         <source>%1 apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="156"/>
-        <location filename="../qml/screens/Apps.qml" line="210"/>
+        <location filename="../qml/screens/Apps.qml" line="157"/>
+        <location filename="../qml/screens/Apps.qml" line="211"/>
         <source>Modules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="154"/>
-        <location filename="../qml/screens/Apps.qml" line="200"/>
+        <location filename="../qml/screens/Apps.qml" line="155"/>
+        <location filename="../qml/screens/Apps.qml" line="201"/>
         <source>Enigma2 plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="147"/>
+        <location filename="../qml/screens/Apps.qml" line="148"/>
         <source>Enigma2 plugins show here once the box has a newer %1 bridge.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="149"/>
+        <location filename="../qml/screens/Apps.qml" line="150"/>
         <source>No Enigma2 plugins on this box yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="124"/>
-        <location filename="../qml/screens/Apps.qml" line="148"/>
-        <location filename="../qml/screens/Apps.qml" line="287"/>
-        <location filename="../qml/screens/Apps.qml" line="298"/>
+        <location filename="../qml/screens/Apps.qml" line="125"/>
+        <location filename="../qml/screens/Apps.qml" line="149"/>
+        <location filename="../qml/screens/Apps.qml" line="288"/>
+        <location filename="../qml/screens/Apps.qml" line="299"/>
         <source>Loading…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="142"/>
+        <location filename="../qml/screens/Apps.qml" line="143"/>
         <source>Showing the list from your last visit (%1). Downloading needs the internet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="130"/>
-        <location filename="../qml/screens/Apps.qml" line="155"/>
-        <location filename="../qml/screens/Apps.qml" line="205"/>
+        <location filename="../qml/screens/Apps.qml" line="131"/>
+        <location filename="../qml/screens/Apps.qml" line="156"/>
+        <location filename="../qml/screens/Apps.qml" line="206"/>
         <source>Infobars</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="520"/>
-        <location filename="../qml/screens/Apps.qml" line="778"/>
+        <location filename="../qml/screens/Apps.qml" line="521"/>
+        <location filename="../qml/screens/Apps.qml" line="779"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="662"/>
-        <location filename="../qml/screens/Apps.qml" line="1838"/>
+        <location filename="../qml/screens/Apps.qml" line="663"/>
+        <location filename="../qml/screens/Apps.qml" line="1949"/>
         <source>On Home</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="667"/>
-        <location filename="../qml/screens/Apps.qml" line="808"/>
+        <location filename="../qml/screens/Apps.qml" line="668"/>
+        <location filename="../qml/screens/Apps.qml" line="809"/>
         <source>Downloading…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="372"/>
-        <location filename="../qml/screens/Apps.qml" line="668"/>
-        <location filename="../qml/screens/Apps.qml" line="808"/>
+        <location filename="../qml/screens/Apps.qml" line="373"/>
+        <location filename="../qml/screens/Apps.qml" line="669"/>
+        <location filename="../qml/screens/Apps.qml" line="809"/>
         <source>Removing…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="131"/>
+        <location filename="../qml/screens/Apps.qml" line="132"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/screens/Apps.qml" line="308"/>
+        <location filename="../qml/screens/Apps.qml" line="309"/>
         <source>%n result(s) for “%1”</source>
         <translation>
             <numerusform>%n result for “%1”</numerusform>
@@ -126,557 +126,551 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="319"/>
+        <location filename="../qml/screens/Apps.qml" line="320"/>
         <source>Add your own feeds in Settings &gt; Apps &amp; modules &gt; Your feeds. Their plugins show here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="327"/>
+        <location filename="../qml/screens/Apps.qml" line="328"/>
         <source>Loading more…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="329"/>
+        <location filename="../qml/screens/Apps.qml" line="330"/>
         <source>Nothing found. Try another word.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="370"/>
+        <location filename="../qml/screens/Apps.qml" line="371"/>
         <source>Installing…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="370"/>
+        <location filename="../qml/screens/Apps.qml" line="371"/>
         <source>Checking…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="373"/>
-        <location filename="../qml/screens/Apps.qml" line="782"/>
+        <location filename="../qml/screens/Apps.qml" line="374"/>
+        <location filename="../qml/screens/Apps.qml" line="783"/>
         <source>Install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="374"/>
-        <location filename="../qml/screens/Apps.qml" line="782"/>
+        <location filename="../qml/screens/Apps.qml" line="375"/>
+        <location filename="../qml/screens/Apps.qml" line="783"/>
         <source>Update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="338"/>
-        <location filename="../qml/screens/Apps.qml" line="374"/>
+        <location filename="../qml/screens/Apps.qml" line="339"/>
+        <location filename="../qml/screens/Apps.qml" line="375"/>
         <source>Part of the system</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="126"/>
+        <location filename="../qml/screens/Apps.qml" line="127"/>
         <source>No infobars in the store right now. The built-in ones are in My apps &gt; Infobars.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="210"/>
+        <location filename="../qml/screens/Apps.qml" line="211"/>
         <source>All modules are switched off. Switch them on in Settings &gt; Apps &amp; modules.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="304"/>
+        <location filename="../qml/screens/Apps.qml" line="305"/>
         <source>Signed by %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="306"/>
+        <location filename="../qml/screens/Apps.qml" line="307"/>
         <source>lists checked %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="305"/>
+        <location filename="../qml/screens/Apps.qml" line="306"/>
         <source>From OpenPLi and other authors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="316"/>
+        <location filename="../qml/screens/Apps.qml" line="317"/>
         <source>No plugins in the %1 feed right now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="317"/>
+        <location filename="../qml/screens/Apps.qml" line="318"/>
         <source>No plugins in this feed yet. Check feeds in Settings &gt; Apps &amp; modules &gt; Your feeds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="335"/>
+        <location filename="../qml/screens/Apps.qml" line="336"/>
         <source>Extensions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="335"/>
+        <location filename="../qml/screens/Apps.qml" line="336"/>
         <source>System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="337"/>
+        <location filename="../qml/screens/Apps.qml" line="338"/>
         <source>Skins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="337"/>
+        <location filename="../qml/screens/Apps.qml" line="338"/>
         <source>Drivers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="338"/>
+        <location filename="../qml/screens/Apps.qml" line="339"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="341"/>
+        <location filename="../qml/screens/Apps.qml" line="342"/>
         <source>Guide, media, recording and other add-ons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="342"/>
+        <location filename="../qml/screens/Apps.qml" line="343"/>
         <source>Tools for the box: network, tuners, remote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="343"/>
+        <location filename="../qml/screens/Apps.qml" line="344"/>
         <source>Looks for Enigma2’s own screens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="345"/>
+        <location filename="../qml/screens/Apps.qml" line="346"/>
         <source>USB tuners and Wi-Fi sticks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="346"/>
+        <location filename="../qml/screens/Apps.qml" line="347"/>
         <source>Already in the image; updates come with Software update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="347"/>
+        <location filename="../qml/screens/Apps.qml" line="348"/>
         <source>Other packages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="336"/>
+        <location filename="../qml/screens/Apps.qml" line="337"/>
         <source>Softcams</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="344"/>
+        <location filename="../qml/screens/Apps.qml" line="345"/>
         <source>For your own card or CAM. You are responsible for how you use them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="375"/>
+        <location filename="../qml/screens/Apps.qml" line="376"/>
         <source>Not possible</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="390"/>
+        <location filename="../qml/screens/Apps.qml" line="391"/>
         <source>This is part of the system. Its updates come with Software update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="405"/>
-        <location filename="../qml/screens/Apps.qml" line="428"/>
+        <location filename="../qml/screens/Apps.qml" line="406"/>
+        <location filename="../qml/screens/Apps.qml" line="429"/>
         <source>The box cannot install now. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="466"/>
+        <location filename="../qml/screens/Apps.qml" line="467"/>
         <source>%1 is installed. Open it from Settings &gt; System &gt; Enigma2 menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="467"/>
+        <location filename="../qml/screens/Apps.qml" line="468"/>
         <source>%1 is installed. It does not show in My apps: it works in the background or from Enigma2&apos;s own screens.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="468"/>
+        <location filename="../qml/screens/Apps.qml" line="469"/>
         <source>%1 is installed. If it does not show in My apps, restart Enigma2 in Settings &gt; System.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="472"/>
+        <location filename="../qml/screens/Apps.qml" line="473"/>
         <source>%1 was removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="524"/>
+        <location filename="../qml/screens/Apps.qml" line="525"/>
         <source>Built-in infobars and the ones you installed are in My apps &gt; Infobars.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="674"/>
+        <location filename="../qml/screens/Apps.qml" line="675"/>
         <source>Not in My apps: opens from Settings &gt; System &gt; Enigma2 menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="675"/>
+        <location filename="../qml/screens/Apps.qml" line="676"/>
         <source>Not in My apps: works in the background or from Enigma2&apos;s screens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="679"/>
+        <location filename="../qml/screens/Apps.qml" line="680"/>
         <source>%1 app</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="680"/>
+        <location filename="../qml/screens/Apps.qml" line="681"/>
         <source>Enigma2 plugin · opens in its own look</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="681"/>
+        <location filename="../qml/screens/Apps.qml" line="682"/>
         <source>Module</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="682"/>
+        <location filename="../qml/screens/Apps.qml" line="683"/>
         <source>Skin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="683"/>
+        <location filename="../qml/screens/Apps.qml" line="684"/>
         <source>Infobar style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="684"/>
+        <location filename="../qml/screens/Apps.qml" line="685"/>
         <source>Checked and signed by %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="686"/>
+        <location filename="../qml/screens/Apps.qml" line="687"/>
         <source>From %1 · not checked by us</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="724"/>
+        <location filename="../qml/screens/Apps.qml" line="725"/>
         <source>This screen opens only with a box connected through the bridge.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="741"/>
+        <location filename="../qml/screens/Apps.qml" line="742"/>
         <source>%1 is being downloaded. It takes a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="744"/>
+        <location filename="../qml/screens/Apps.qml" line="745"/>
         <source>The box cannot download now. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="745"/>
+        <location filename="../qml/screens/Apps.qml" line="746"/>
         <source>Downloading %1…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="748"/>
-        <location filename="../qml/screens/Apps.qml" line="833"/>
+        <location filename="../qml/screens/Apps.qml" line="749"/>
+        <location filename="../qml/screens/Apps.qml" line="834"/>
         <source>This infobar is already in use.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="750"/>
+        <location filename="../qml/screens/Apps.qml" line="751"/>
         <source>Infobar style changed to %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="758"/>
+        <location filename="../qml/screens/Apps.qml" line="759"/>
         <source>IPTV needs a newer %1 bridge on the box. Install the newest image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="761"/>
+        <location filename="../qml/screens/Apps.qml" line="762"/>
         <source>The box cannot open this now. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="777"/>
+        <location filename="../qml/screens/Apps.qml" line="778"/>
         <source>Details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="780"/>
-        <location filename="../qml/screens/Apps.qml" line="1774"/>
+        <location filename="../qml/screens/Apps.qml" line="781"/>
+        <location filename="../qml/screens/Apps.qml" line="1883"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="781"/>
+        <location filename="../qml/screens/Apps.qml" line="782"/>
         <source>Show</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="784"/>
-        <location filename="../qml/screens/Apps.qml" line="849"/>
+        <location filename="../qml/screens/Apps.qml" line="785"/>
+        <location filename="../qml/screens/Apps.qml" line="850"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="792"/>
+        <location filename="../qml/screens/Apps.qml" line="793"/>
         <source>Another Enigma2 screen is still open. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="793"/>
+        <location filename="../qml/screens/Apps.qml" line="794"/>
         <source>This plugin is no longer on the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="794"/>
+        <location filename="../qml/screens/Apps.qml" line="795"/>
         <source>This plugin did not open. It may not work on this box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="795"/>
+        <location filename="../qml/screens/Apps.qml" line="796"/>
         <source>The box did not answer. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="814"/>
+        <location filename="../qml/screens/Apps.qml" line="815"/>
         <source>Checked and signed by %1. After the download you can use it at once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="815"/>
+        <location filename="../qml/screens/Apps.qml" line="816"/>
         <source>This infobar is in use. Pick another in Settings &gt; Interface &gt; Infobar style.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="816"/>
+        <location filename="../qml/screens/Apps.qml" line="817"/>
         <source>Downloaded. It is also listed in Settings &gt; Interface &gt; Infobar style.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="847"/>
+        <location filename="../qml/screens/Apps.qml" line="848"/>
         <source>Use it now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="847"/>
+        <location filename="../qml/screens/Apps.qml" line="848"/>
         <source>Later</source>
         <translation type="unfinished">Later</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1961"/>
+        <location filename="../qml/screens/Apps.qml" line="2072"/>
         <source>Searches names and descriptions of the plugins of the feed picked above. Results show a moment after you stop typing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="783"/>
-        <location filename="../qml/screens/Apps.qml" line="810"/>
+        <location filename="../qml/screens/Apps.qml" line="784"/>
         <location filename="../qml/screens/Apps.qml" line="811"/>
-        <location filename="../qml/screens/Apps.qml" line="848"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="849"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="850"/>
+        <location filename="../qml/screens/Apps.qml" line="851"/>
         <source>Remove from Home</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="850"/>
+        <location filename="../qml/screens/Apps.qml" line="851"/>
         <source>Add to Home</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="884"/>
-        <location filename="../qml/screens/Apps.qml" line="2052"/>
+        <location filename="../qml/screens/Apps.qml" line="885"/>
+        <location filename="../qml/screens/Apps.qml" line="2163"/>
         <source>%1 is in Settings &gt; Interface &gt; Infobar style.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="419"/>
-        <location filename="../qml/screens/Apps.qml" line="835"/>
-        <location filename="../qml/screens/Apps.qml" line="889"/>
+        <location filename="../qml/screens/Apps.qml" line="420"/>
+        <location filename="../qml/screens/Apps.qml" line="836"/>
+        <location filename="../qml/screens/Apps.qml" line="890"/>
         <source>The box cannot remove it now. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="132"/>
+        <location filename="../qml/screens/Apps.qml" line="133"/>
         <source>Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="133"/>
-        <location filename="../qml/screens/Apps.qml" line="904"/>
+        <location filename="../qml/screens/Apps.qml" line="134"/>
+        <location filename="../qml/screens/Apps.qml" line="931"/>
+        <location filename="../qml/screens/Apps.qml" line="941"/>
         <source>Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="152"/>
+        <location filename="../qml/screens/Apps.qml" line="153"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="157"/>
-        <location filename="../qml/screens/Apps.qml" line="1132"/>
+        <location filename="../qml/screens/Apps.qml" line="158"/>
+        <location filename="../qml/screens/Apps.qml" line="1175"/>
         <source>Store</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="207"/>
+        <location filename="../qml/screens/Apps.qml" line="208"/>
         <source>Get more in the Store</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="512"/>
+        <location filename="../qml/screens/Apps.qml" line="513"/>
         <source>Coming later: themes checked and signed by %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="665"/>
-        <location filename="../qml/screens/Apps.qml" line="669"/>
+        <location filename="../qml/screens/Apps.qml" line="666"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
         <source>Built in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="373"/>
-        <location filename="../qml/screens/Apps.qml" line="669"/>
+        <location filename="../qml/screens/Apps.qml" line="374"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
         <source>Installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="685"/>
+        <location filename="../qml/screens/Apps.qml" line="686"/>
         <source>OpenPLi plugin · compiled and signed by %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="809"/>
+        <location filename="../qml/screens/Apps.qml" line="810"/>
         <source>Get</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="813"/>
+        <location filename="../qml/screens/Apps.qml" line="814"/>
         <source>Downloading needs the internet. Check the connection, then try again in the Store.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="930"/>
+        <location filename="../qml/screens/Apps.qml" line="968"/>
         <source>My apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1249"/>
-        <location filename="../qml/screens/Apps.qml" line="1739"/>
-        <location filename="../qml/screens/Apps.qml" line="1935"/>
+        <location filename="../qml/screens/Apps.qml" line="1292"/>
+        <location filename="../qml/screens/Apps.qml" line="1848"/>
+        <location filename="../qml/screens/Apps.qml" line="2046"/>
         <source>Search plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1303"/>
+        <location filename="../qml/screens/Apps.qml" line="1346"/>
         <source>Checked and signed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1303"/>
+        <location filename="../qml/screens/Apps.qml" line="1346"/>
         <source>Not checked by us</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1518"/>
+        <location filename="../qml/screens/Apps.qml" line="1561"/>
         <source>Needs a newer system part: cannot install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1751"/>
+        <location filename="../qml/screens/Apps.qml" line="1860"/>
         <source>Left and Right change the category. Down: its items.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1752"/>
+        <location filename="../qml/screens/Apps.qml" line="1861"/>
         <source>Infobars and, later, themes and apps checked and signed by %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1755"/>
+        <location filename="../qml/screens/Apps.qml" line="1864"/>
         <source>OpenPLi&apos;s plugins, compiled from their source and signed by %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1775"/>
-        <location filename="../qml/screens/Apps.qml" line="1888"/>
+        <location filename="../qml/screens/Apps.qml" line="1884"/>
+        <location filename="../qml/screens/Apps.qml" line="1999"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1775"/>
+        <location filename="../qml/screens/Apps.qml" line="1884"/>
         <source>All groups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1837"/>
+        <location filename="../qml/screens/Apps.qml" line="1948"/>
         <source>Downloaded. Use it now?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1888"/>
+        <location filename="../qml/screens/Apps.qml" line="1999"/>
         <source>Choose</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1181"/>
+        <location filename="../qml/screens/Apps.qml" line="1224"/>
         <source>Soon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="513"/>
+        <location filename="../qml/screens/Apps.qml" line="514"/>
         <source>Coming later: apps checked and signed by %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="756"/>
-        <location filename="../qml/screens/Apps.qml" line="768"/>
+        <location filename="../qml/screens/Apps.qml" line="757"/>
+        <location filename="../qml/screens/Apps.qml" line="769"/>
         <source>IPTV is switched off for this profile. Switch it on in Settings &gt; Apps.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="662"/>
+        <location filename="../qml/screens/Apps.qml" line="663"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/InfobarBanner.qml" line="305"/>
-        <location filename="../qml/screens/Apps.qml" line="665"/>
-        <location filename="../qml/screens/Apps.qml" line="669"/>
-        <location filename="../qml/screens/Apps.qml" line="810"/>
+        <location filename="../qml/screens/Apps.qml" line="666"/>
+        <location filename="../qml/screens/Apps.qml" line="670"/>
+        <location filename="../qml/screens/Apps.qml" line="811"/>
         <source>In use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="776"/>
         <location filename="../qml/screens/Apps.qml" line="777"/>
-        <location filename="../qml/screens/Apps.qml" line="811"/>
-        <location filename="../qml/screens/Apps.qml" line="848"/>
+        <location filename="../qml/screens/Apps.qml" line="778"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="849"/>
         <source>Use</source>
         <translation type="unfinished"></translation>
     </message>
-    <message numerus="yes">
-        <source>%n account(s)</source>
-        <translation type="vanished">
-            <numerusform>%n account</numerusform>
-            <numerusform>%n accounts</numerusform>
-        </translation>
-    </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="729"/>
+        <location filename="../qml/screens/Apps.qml" line="730"/>
         <source>This skin is already in use.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="732"/>
+        <location filename="../qml/screens/Apps.qml" line="733"/>
         <source>Skin changed to %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/components/ScreenTour.qml" line="1773"/>
-        <location filename="../qml/screens/Apps.qml" line="906"/>
+        <location filename="../qml/components/ScreenTour.qml" line="1820"/>
+        <location filename="../qml/screens/Apps.qml" line="943"/>
         <source>%n app(s) · %1 on Home</source>
         <translation>
             <numerusform>%n app · %1 on Home</numerusform>
@@ -684,42 +678,42 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1750"/>
+        <location filename="../qml/screens/Apps.qml" line="1859"/>
         <source>Left or OK: go to the apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1750"/>
+        <location filename="../qml/screens/Apps.qml" line="1859"/>
         <source>Right or OK: go to the apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1753"/>
+        <location filename="../qml/screens/Apps.qml" line="1862"/>
         <source>Searches names and descriptions of the plugins of the feed picked next to it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1754"/>
+        <location filename="../qml/screens/Apps.qml" line="1863"/>
         <source>Plugins from %1, checked and signed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="1756"/>
+        <location filename="../qml/screens/Apps.qml" line="1865"/>
         <source>Plugins from this feed you added, not checked by us.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1152"/>
-        <location filename="../qml/screens/Apps.qml" line="1773"/>
+        <location filename="../qml/screens/Apps.qml" line="1882"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1154"/>
         <source>Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Apps.qml" line="809"/>
         <location filename="../qml/screens/Apps.qml" line="810"/>
         <location filename="../qml/screens/Apps.qml" line="811"/>
-        <location filename="../qml/screens/Apps.qml" line="1775"/>
-        <location filename="../qml/screens/Apps.qml" line="1888"/>
+        <location filename="../qml/screens/Apps.qml" line="812"/>
+        <location filename="../qml/screens/Apps.qml" line="1884"/>
+        <location filename="../qml/screens/Apps.qml" line="1999"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1116,7 +1110,12 @@
 <context>
     <name>ChannelCard</name>
     <message>
-        <location filename="../qml/components/ChannelCard.qml" line="182"/>
+        <location filename="../qml/components/ChannelCard.qml" line="257"/>
+        <source>%1 min</source>
+        <translation type="unfinished">%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/ChannelCard.qml" line="320"/>
         <source>No guide information</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1184,66 +1183,66 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="509"/>
-        <location filename="../qml/screens/ChannelList.qml" line="558"/>
+        <location filename="../qml/screens/ChannelList.qml" line="511"/>
+        <location filename="../qml/screens/ChannelList.qml" line="560"/>
         <source>IPTV</source>
         <translation type="unfinished">IPTV</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="915"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1007"/>
+        <location filename="../qml/screens/ChannelList.qml" line="917"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1009"/>
         <source>No programme info</source>
         <translation type="unfinished">No programme info</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="947"/>
+        <location filename="../qml/screens/ChannelList.qml" line="949"/>
         <source>This bouquet has no channels.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="978"/>
+        <location filename="../qml/screens/ChannelList.qml" line="980"/>
         <source>Now</source>
         <translation type="unfinished">Now</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1149"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1151"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1153"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1312"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1314"/>
         <source>Move</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="586"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <location filename="../qml/screens/ChannelList.qml" line="588"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1157"/>
         <source>Bouquets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1229"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1231"/>
         <source>Remove from favourites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1229"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1231"/>
         <source>Add to favourites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1230"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1232"/>
         <source>Show again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1230"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1232"/>
         <source>Hide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1313"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1315"/>
         <source>%1 is not available yet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1253,146 +1252,15 @@
         <translation>TV channels</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="586"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <location filename="../qml/screens/ChannelList.qml" line="588"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1157"/>
         <source>Groups</source>
         <translation>Groups</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1148"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1150"/>
         <source>Source</source>
         <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>CinematicInfobar</name>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="36"/>
-        <source>IPTV</source>
-        <translation>IPTV</translation>
-    </message>
-    <message>
-        <source>Encrypted</source>
-        <translation type="vanished">Encrypted</translation>
-    </message>
-    <message>
-        <source>Free to air</source>
-        <translation type="vanished">Free to air</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="249"/>
-        <source>No channel</source>
-        <translation>No channel</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="272"/>
-        <source>Now</source>
-        <translation>Now</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="288"/>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="333"/>
-        <source>No programme info</source>
-        <translation>No programme info</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="261"/>
-        <source>%1 min left</source>
-        <translation>%1 min left</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="61"/>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="65"/>
-        <source>DOLBY</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="62"/>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="67"/>
-        <source>SUB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="64"/>
-        <source>CRYPT</source>
-        <translation type="unfinished">CRYPT</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="66"/>
-        <source>TXT</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="68"/>
-        <source>HBBTV</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="327"/>
-        <source>Next</source>
-        <translation>Next</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="342"/>
-        <source>%1 min</source>
-        <translation>%1 min</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="395"/>
-        <source>Playing</source>
-        <translation>Playing</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="395"/>
-        <source>Stopped</source>
-        <translation>Stopped</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="396"/>
-        <source>Reconnecting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="396"/>
-        <source>Starting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="481"/>
-        <source>SNR</source>
-        <translation>SNR</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/cinematic/CinematicInfobar.qml" line="507"/>
-        <source>SIG</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Signal</source>
-        <translation type="vanished">Signal</translation>
-    </message>
-    <message>
-        <source>Errors %1</source>
-        <translation type="vanished">Errors %1</translation>
-    </message>
-</context>
-<context>
-    <name>CinematicTopStrip</name>
-    <message>
-        <source>CPU %1 %</source>
-        <translation type="vanished">CPU %1 %</translation>
-    </message>
-    <message>
-        <source>Temperature %1 °C</source>
-        <translation type="vanished">Temperature %1 °C</translation>
-    </message>
-    <message>
-        <source>Memory %1 / %2 MB</source>
-        <translation type="vanished">Memory %1 / %2 MB</translation>
-    </message>
-    <message>
-        <source>IPTV</source>
-        <translation type="vanished">IPTV</translation>
     </message>
 </context>
 <context>
@@ -1686,8 +1554,8 @@
 <context>
     <name>Guide</name>
     <message>
-        <location filename="../qml/screens/Guide.qml" line="615"/>
-        <location filename="../qml/screens/Guide.qml" line="616"/>
+        <location filename="../qml/screens/Guide.qml" line="628"/>
+        <location filename="../qml/screens/Guide.qml" line="629"/>
         <source>This list is empty. Press Yellow to pick another list.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1738,20 +1606,17 @@
     </message>
     <message>
         <location filename="../qml/screens/Guide.qml" line="364"/>
-        <location filename="../qml/screens/Guide.qml" line="778"/>
         <source>Record</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/screens/Guide.qml" line="365"/>
-        <location filename="../qml/screens/Guide.qml" line="775"/>
-        <location filename="../qml/screens/Guide.qml" line="778"/>
         <source>Remind</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/screens/Guide.qml" line="366"/>
-        <location filename="../qml/screens/Guide.qml" line="644"/>
+        <location filename="../qml/screens/Guide.qml" line="657"/>
         <source>Lists</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1761,24 +1626,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Guide.qml" line="615"/>
+        <location filename="../qml/screens/Guide.qml" line="628"/>
         <source>Loading…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Guide.qml" line="617"/>
+        <location filename="../qml/screens/Guide.qml" line="630"/>
         <source>Loading channels…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Guide.qml" line="617"/>
+        <location filename="../qml/screens/Guide.qml" line="630"/>
         <source>Channels appear when the box answers.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/Guide.qml" line="775"/>
-        <location filename="../qml/screens/Guide.qml" line="778"/>
-        <source>%1 is not available yet.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1846,138 +1705,144 @@
 <context>
     <name>Home</name>
     <message>
-        <location filename="../qml/screens/Home.qml" line="282"/>
+        <location filename="../qml/screens/Home.qml" line="291"/>
         <source>Home</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="283"/>
-        <location filename="../qml/screens/Home.qml" line="470"/>
+        <location filename="../qml/screens/Home.qml" line="292"/>
+        <location filename="../qml/screens/Home.qml" line="480"/>
         <source>Live TV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="284"/>
+        <location filename="../qml/screens/Home.qml" line="293"/>
         <source>Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="285"/>
+        <location filename="../qml/screens/Home.qml" line="294"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="286"/>
+        <location filename="../qml/screens/Home.qml" line="295"/>
         <source>Movies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="287"/>
+        <location filename="../qml/screens/Home.qml" line="296"/>
         <source>Recordings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="288"/>
-        <location filename="../qml/screens/Home.qml" line="620"/>
+        <location filename="../qml/screens/Home.qml" line="297"/>
+        <location filename="../qml/screens/Home.qml" line="637"/>
         <source>Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="289"/>
+        <location filename="../qml/screens/Home.qml" line="298"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="389"/>
+        <location filename="../qml/screens/Home.qml" line="398"/>
         <source>Live now on %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="389"/>
+        <location filename="../qml/screens/Home.qml" line="398"/>
         <source>On %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="405"/>
+        <location filename="../qml/screens/Home.qml" line="414"/>
+        <location filename="../qml/screens/Home.qml" line="527"/>
         <source>Nothing playing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="419"/>
+        <location filename="../qml/screens/Home.qml" line="428"/>
         <source>Pick a channel in Live TV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="420"/>
+        <location filename="../qml/screens/Home.qml" line="429"/>
         <source>No programme info</source>
         <translation type="unfinished">No programme info</translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="454"/>
+        <location filename="../qml/screens/Home.qml" line="463"/>
         <source>%1 min left</source>
         <translation type="unfinished">%1 min left</translation>
     </message>
     <message>
-        <location filename="../qml/screens/ChannelList.qml" line="1143"/>
-        <location filename="../qml/screens/Home.qml" line="470"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1145"/>
+        <location filename="../qml/screens/Home.qml" line="480"/>
         <source>Watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="471"/>
+        <location filename="../qml/screens/Home.qml" line="481"/>
         <source>Record</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="472"/>
+        <location filename="../qml/screens/Home.qml" line="481"/>
+        <source>Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Home.qml" line="482"/>
         <source>Picture in picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="561"/>
-        <location filename="../qml/screens/Home.qml" line="592"/>
-        <location filename="../qml/screens/Home.qml" line="622"/>
+        <location filename="../qml/screens/Home.qml" line="578"/>
+        <location filename="../qml/screens/Home.qml" line="609"/>
+        <location filename="../qml/screens/Home.qml" line="639"/>
         <source>Loading…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="562"/>
+        <location filename="../qml/screens/Home.qml" line="579"/>
         <source>No favourite channels yet. Press Yellow on a channel in the channel list, then Add to favourites.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="563"/>
+        <location filename="../qml/screens/Home.qml" line="580"/>
         <source>No favourites yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="590"/>
+        <location filename="../qml/screens/Home.qml" line="607"/>
         <source>Recently watched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="592"/>
+        <location filename="../qml/screens/Home.qml" line="609"/>
         <source>Channels you watch show up here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="622"/>
+        <location filename="../qml/screens/Home.qml" line="639"/>
         <source>No apps on Home yet. In Apps, press Yellow on an app to add it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="624"/>
+        <location filename="../qml/screens/Home.qml" line="641"/>
         <source>Left and Right move the app · OK or Back to drop it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="625"/>
+        <location filename="../qml/screens/Home.qml" line="642"/>
         <source>Hold OK to move an app</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="211"/>
-        <location filename="../qml/screens/Home.qml" line="515"/>
+        <location filename="../qml/screens/Home.qml" line="212"/>
+        <location filename="../qml/screens/Home.qml" line="532"/>
         <source>%1 is not available yet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2022,7 +1887,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Home.qml" line="559"/>
+        <location filename="../qml/screens/Home.qml" line="576"/>
         <source>Favourites</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2424,7 +2289,7 @@
     </message>
     <message>
         <location filename="../qml/screens/IptvApp.qml" line="148"/>
-        <source>EPG and picons</source>
+        <source>Account settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2502,177 +2367,187 @@
 <context>
     <name>IptvGuidePanel</name>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="86"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="90"/>
         <source>Type the guide link first, or press Back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="88"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="110"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="92"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="119"/>
         <source>Saving…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="125"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="134"/>
         <source>Saved. It is used at the next refresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="132"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="134"/>
+        <source>Saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="141"/>
         <source>Match removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="132"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="141"/>
         <source>Matched. This channel shows Enigma2&apos;s guide now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="133"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="142"/>
         <source>Match removed. It applies at the next refresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="134"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="143"/>
         <source>Matched. This channel gets its guide at the next refresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="142"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="151"/>
         <source>IPTV</source>
         <translation type="unfinished">IPTV</translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="142"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
-        <source>EPG and picons</source>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="151"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="158"/>
+        <source>Account settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="154"/>
         <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="154"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="154"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="156"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="157"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="158"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="159"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="145"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="154"/>
         <source>Close keyboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="156"/>
         <source>Change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="147"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="156"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="157"/>
         <source>Accounts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="148"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="157"/>
         <source>Choose</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="149"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="158"/>
         <source>Choose its guide channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="508"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="159"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="521"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="159"/>
         <source>Match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="150"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="215"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="159"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="224"/>
         <source>Match guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="166"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="175"/>
         <source>Match guide: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="167"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="176"/>
         <source>Guide channel for “%1”</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="212"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="508"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="221"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="521"/>
         <source>Guide link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="213"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="222"/>
         <source>Remove your own guide link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="214"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="223"/>
         <source>Guide days</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="216"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="225"/>
+        <source>How many connections does your subscription allow?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="226"/>
         <source>Accept the certificate as it is</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="217"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="227"/>
         <source>Refresh now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="228"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="238"/>
         <source>Type the full link (XMLTV)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="229"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="239"/>
         <source>Your own link is set. It is never shown again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="230"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="240"/>
         <source>From the list or the provider. OK sets your own.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="231"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="241"/>
         <source>None yet. OK sets your own.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="232"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="242"/>
         <source>The list&apos;s or the provider&apos;s guide is used again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/components/IptvGuidePanel.qml" line="233"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="243"/>
         <source>%n day(s)</source>
         <translation>
             <numerusform>%n day</numerusform>
@@ -2680,27 +2555,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="234"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="244"/>
         <source>Channels without guide data: pick it by hand.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="235"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="247"/>
+        <source>Your provider allows %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="248"/>
         <source>On: the provider&apos;s https certificate is not checked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="236"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="249"/>
         <source>Off. Turn it on only for a provider you trust.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="238"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="251"/>
         <source>Loads the list and the guide again with these settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/components/IptvGuidePanel.qml" line="251"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="264"/>
         <source>Up to %n day(s) of guide are kept in the box&apos;s memory.</source>
         <translation>
             <numerusform>Up to %n day of guide is kept in the box&apos;s memory.</numerusform>
@@ -2708,78 +2588,93 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="335"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="348"/>
         <source>Matched by hand: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="336"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="349"/>
         <source>No guide data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="352"/>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="471"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="365"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="484"/>
         <source>Loading…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="352"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="365"/>
         <source>Every channel of this account has guide data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="385"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="398"/>
         <source>Search the guide&apos;s channels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="442"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="455"/>
         <source>No match (remove the one made by hand)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="455"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="468"/>
         <source>Enigma2 guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="472"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="485"/>
         <source>No guide channel matches “%1”.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="473"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="486"/>
         <source>This account has no guide yet. Set a guide link and refresh first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="548"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="561"/>
         <source>Channel logos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="548"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="561"/>
         <source>How matching works</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="560"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="561"/>
+        <source>Connections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="573"/>
+        <source>Watching and recording count together: with 1, you cannot watch one channel of this account and record another. Set only what your subscription allows. A provider may block an account that opens more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="575"/>
         <source>Your own picons come first: the box looks in your Enigma2 picon folders, by the channel&apos;s guide id and then its name, as Enigma2 skins do. Then the provider&apos;s logo, then a tile with the channel&apos;s name. No logos are included.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="561"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="576"/>
         <source>The box finds most guide channels by their id or name, in the provider&apos;s guide first, then in Enigma2&apos;s own guide (EPG Import or satellite). For the others, pick the right guide channel here. Matches are kept by the box for everyone using it. A match to the provider&apos;s guide is used at the next refresh, one to Enigma2&apos;s guide at once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvGuidePanel.qml" line="572"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="588"/>
+        <source>For a recording, Enigma2 keeps the channel&apos;s link with your user name and password in its timer file. If you share that file (timers.xml) or a backup of the box, you share your login too. The recordings themselves do not hold it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="589"/>
         <source>A new guide link, guide days and matches are used at the next refresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/components/IptvGuidePanel.qml" line="582"/>
+        <location filename="../qml/components/IptvGuidePanel.qml" line="599"/>
         <source>%n guide channel(s)</source>
         <translation>
             <numerusform>%n guide channel</numerusform>
@@ -2806,7 +2701,7 @@
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="21"/>
-        <location filename="../qml/components/IptvText.qml" line="87"/>
+        <location filename="../qml/components/IptvText.qml" line="91"/>
         <source>Your provider says this account has expired.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2907,111 +2802,126 @@
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="63"/>
-        <source>Give the account a name.</source>
+        <source>This account is already on the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="65"/>
-        <source>Enter the server address.</source>
+        <source>Give the account a name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="67"/>
-        <source>Enter the user name and the password.</source>
+        <source>Enter the server address.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="69"/>
-        <source>Enter the M3U link or the file.</source>
+        <source>Enter the user name and the password.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="71"/>
-        <source>This account is no longer on the box.</source>
+        <source>Enter the M3U link or the file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/components/IptvText.qml" line="73"/>
+        <source>A channel of this account is being recorded. Stop the recording first, in Timers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="75"/>
+        <source>This account is no longer on the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="77"/>
         <source>The box could not save the list. Check its free space.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="74"/>
+        <location filename="../qml/components/IptvText.qml" line="78"/>
         <source>Something went wrong (%1). Try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="81"/>
+        <location filename="../qml/components/IptvText.qml" line="85"/>
         <source>Watching IPTV is not available on this box yet. It comes with a software update.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="83"/>
+        <location filename="../qml/components/IptvText.qml" line="87"/>
         <source>IPTV channels play only on the box itself, with its remote.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="85"/>
+        <location filename="../qml/components/IptvText.qml" line="89"/>
         <source>Your provider allows no more connections for this account right now. Stop watching it on another device and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="89"/>
+        <location filename="../qml/components/IptvText.qml" line="93"/>
         <source>This channel did not start. Its link may not work right now: try again later or pick another channel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="91"/>
+        <location filename="../qml/components/IptvText.qml" line="95"/>
+        <source>A recording uses the connection of your IPTV account.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/IptvText.qml" line="97"/>
         <source>This channel stopped: the provider ended the stream. Try again or pick another channel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="93"/>
+        <location filename="../qml/components/IptvText.qml" line="99"/>
         <source>This channel could not be started. The provider may be busy: try again or pick another channel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="95"/>
+        <location filename="../qml/components/IptvText.qml" line="101"/>
         <source>This channel is no longer in the list. Refresh the account in Apps › IPTV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="101"/>
+        <location filename="../qml/components/IptvText.qml" line="107"/>
         <source>Downloading the list…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="102"/>
+        <location filename="../qml/components/IptvText.qml" line="108"/>
         <source>Downloading the channels…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="103"/>
+        <location filename="../qml/components/IptvText.qml" line="109"/>
         <source>Saving the channels…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="104"/>
+        <location filename="../qml/components/IptvText.qml" line="110"/>
         <source>Reading the guide…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="105"/>
+        <location filename="../qml/components/IptvText.qml" line="111"/>
         <source>Stopping: it took too long…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="106"/>
+        <location filename="../qml/components/IptvText.qml" line="112"/>
         <source>Starting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="117"/>
+        <location filename="../qml/components/IptvText.qml" line="123"/>
         <source>today %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/IptvText.qml" line="122"/>
+        <location filename="../qml/components/IptvText.qml" line="128"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3104,14 +3014,6 @@
         <source>Return</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>Slate artwork</source>
-        <translation type="vanished">Slate artwork</translation>
-    </message>
-    <message>
-        <source>Slate Terracotta artwork and layout: Obsidian FHD, copyright 2026 dali44g. Adapted for this interface. CC BY-NC-SA 4.0: attribution, noncommercial use and share alike. Licence and notices are included with the artwork.</source>
-        <translation type="vanished">Slate Terracotta artwork and layout: Obsidian FHD, copyright 2026 dali44g. Adapted for this interface. CC BY-NC-SA 4.0: attribution, noncommercial use and share alike. Licence and notices are included with the artwork.</translation>
-    </message>
 </context>
 <context>
     <name>LiveVideo</name>
@@ -3135,22 +3037,42 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="326"/>
+        <location filename="../qml/Main.qml" line="363"/>
         <source>Test screens</source>
         <translation>Test screens</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="61"/>
+        <location filename="../qml/Main.qml" line="63"/>
         <source>Standby needs the connection to the box. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="206"/>
+        <location filename="../qml/Main.qml" line="208"/>
         <source>Cannot reach the box. Check that it is switched on and connected to the network. Trying again…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="234"/>
+        <location filename="../qml/Main.qml" line="249"/>
+        <source>Reminder: switched to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="250"/>
+        <source>Recording started</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="254"/>
+        <source>The TV switched to %1 for a recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="257"/>
+        <source>Not recording: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/Main.qml" line="270"/>
         <source>Sleep timer: the box goes to standby in 1 minute. Change it in Settings, System.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3295,7 +3217,7 @@
     </message>
     <message>
         <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1142"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1144"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3313,8 +3235,8 @@
     <message>
         <location filename="../qml/components/NotificationsPanel.qml" line="302"/>
         <location filename="../qml/components/NotificationsPanel.qml" line="303"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1152"/>
-        <location filename="../qml/screens/ChannelList.qml" line="1155"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1154"/>
+        <location filename="../qml/screens/ChannelList.qml" line="1157"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3776,6 +3698,629 @@
     </message>
 </context>
 <context>
+    <name>RecordingAsk</name>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="32"/>
+        <source>Recording until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="32"/>
+        <source>Waiting to record, until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="39"/>
+        <source>%1 cannot be watched now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="39"/>
+        <source>The IPTV channel cannot be watched now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/RecordingAsk.qml" line="41"/>
+        <source>Your account allows %n connection(s), and none is free now.</source>
+        <translation>
+            <numerusform>Your account allows %n connection, and it is not free now.</numerusform>
+            <numerusform>Your account allows %n connections, and none is free now.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="42"/>
+        <source>What was recorded so far is kept when you stop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="43"/>
+        <source>Stop no. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="43"/>
+        <source>Cancel no. %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="44"/>
+        <source>Stop recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="45"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="45"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="55"/>
+        <source>Recording of %1 starts in 1 minute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="56"/>
+        <source>Recording of %1 on %2 starts in 1 minute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="58"/>
+        <source>The IPTV channel you are watching will be closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="58"/>
+        <source>The TV will switch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="60"/>
+        <source>Your IPTV account has no connection left for both.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="60"/>
+        <source>No tuner is free for both.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="61"/>
+        <source>The recording repeats: cancelling is for this time only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="62"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="44"/>
+        <location filename="../qml/components/RecordingAsk.qml" line="62"/>
+        <source>Cancel the recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="87"/>
+        <source>The box did not answer. Check the connection and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="115"/>
+        <source>The recording could not be stopped. Look at it in Timers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="117"/>
+        <source>Cancelled for this time: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="117"/>
+        <source>Cancelled: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="118"/>
+        <source>It is recording already. You can stop it in Timers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/RecordingAsk.qml" line="119"/>
+        <source>The recording could not be cancelled. Look at it in Timers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Recordings</name>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="32"/>
+        <source>Recording now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="32"/>
+        <source>This week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="32"/>
+        <source>Earlier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="32"/>
+        <source>By title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="109"/>
+        <source>Continue from %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="110"/>
+        <location filename="../qml/screens/Recordings.qml" line="111"/>
+        <source>Play from the start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="111"/>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="112"/>
+        <source>Stop or delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="112"/>
+        <location filename="../qml/screens/Recordings.qml" line="143"/>
+        <location filename="../qml/screens/Recordings.qml" line="259"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="123"/>
+        <location filename="../qml/screens/Recordings.qml" line="188"/>
+        <source>This recording is no longer on the drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="124"/>
+        <source>Another Enigma2 screen is still open. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="125"/>
+        <source>The box could not play this recording. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="126"/>
+        <location filename="../qml/screens/Recordings.qml" line="194"/>
+        <source>The box did not answer. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="127"/>
+        <location filename="../qml/screens/Recordings.qml" line="184"/>
+        <location filename="../qml/screens/Recordings.qml" line="187"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="135"/>
+        <source>Still recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="136"/>
+        <source>The drive has little space left: once deleted, it may soon be erased for good.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="137"/>
+        <source>Deleting stops the recording now. The rest of the programme will not be recorded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="138"/>
+        <source>Keep recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="138"/>
+        <source>Stop, keep the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="138"/>
+        <source>Stop and delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="140"/>
+        <source>Delete this recording?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="141"/>
+        <source>It moves to Recently deleted. The drive has little space left, so it may be erased for good after the next recording.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Recordings.qml" line="142"/>
+        <source>It moves to Recently deleted. You can restore it from there for %n day(s), unless the drive needs the space sooner.</source>
+        <translation>
+            <numerusform>It moves to Recently deleted. You can restore it from there for %n day, unless the drive needs the space sooner.</numerusform>
+            <numerusform>It moves to Recently deleted. You can restore it from there for %n days, unless the drive needs the space sooner.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="143"/>
+        <location filename="../qml/screens/Recordings.qml" line="147"/>
+        <location filename="../qml/screens/Recordings.qml" line="182"/>
+        <source>Keep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="146"/>
+        <location filename="../qml/screens/Recordings.qml" line="181"/>
+        <source>Delete for good?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="146"/>
+        <source>It cannot be restored after that.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="147"/>
+        <location filename="../qml/screens/Recordings.qml" line="182"/>
+        <location filename="../qml/screens/Recordings.qml" line="258"/>
+        <source>Delete for good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="171"/>
+        <source>Moved to Recently deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="171"/>
+        <source>Back in your recordings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="172"/>
+        <source>Deleted for good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="172"/>
+        <source>Stopped. What was recorded so far is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="181"/>
+        <source>The drive is completely full, so there is no room for Recently deleted. It cannot be restored after that.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="189"/>
+        <source>The box is still busy with another recording. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="190"/>
+        <source>This recording is still running. Nothing was deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="191"/>
+        <source>The recording could not be stopped. Nothing was deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="192"/>
+        <source>The drive did not allow it. Check that it is connected and not write-protected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="193"/>
+        <source>The drive has not answered yet. The list will show whether it worked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Recordings.qml" line="199"/>
+        <source>%n day(s) left</source>
+        <translation>
+            <numerusform>%n day left</numerusform>
+            <numerusform>%n days left</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="199"/>
+        <source>Soon</source>
+        <comment>a deleted recording is erased soon</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="201"/>
+        <source>The drive has little space left: it may be erased after the next recording.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Recordings.qml" line="202"/>
+        <source>Erased in %n day(s), or sooner when the drive needs space.</source>
+        <translation>
+            <numerusform>Erased in %n day, or sooner when the drive needs space.</numerusform>
+            <numerusform>Erased in %n days, or sooner when the drive needs space.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="203"/>
+        <source>Erased after the next recording.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="211"/>
+        <source>%1 so far</source>
+        <comment>length of a recording that is running</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="237"/>
+        <source>Network drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="237"/>
+        <source>USB drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="238"/>
+        <source>Hard disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="238"/>
+        <source>Memory card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="238"/>
+        <source>Drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="241"/>
+        <source>%1 free</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="242"/>
+        <source>Room for about %1 in HD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="255"/>
+        <source>Settings › Recordings &amp; media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="255"/>
+        <location filename="../qml/screens/Recordings.qml" line="262"/>
+        <source>Home</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="255"/>
+        <location filename="../qml/screens/Recordings.qml" line="256"/>
+        <location filename="../qml/screens/Recordings.qml" line="262"/>
+        <source>Recordings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="256"/>
+        <location filename="../qml/screens/Recordings.qml" line="261"/>
+        <source>Recently deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="258"/>
+        <source>Restore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="260"/>
+        <source>Newest first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="260"/>
+        <source>Sort by title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="259"/>
+        <source>Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="259"/>
+        <source>Play</source>
+        <comment>the key on the remote</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="259"/>
+        <source>Watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="262"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="262"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="281"/>
+        <source>Loading…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="281"/>
+        <source>No drive connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="282"/>
+        <source>The drive does not answer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="282"/>
+        <source>No answer from the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="283"/>
+        <source>Nothing here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="284"/>
+        <source>No recordings yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="296"/>
+        <source>Recordings are saved on a USB stick or a hard disk. Connect one to the box, then look again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="297"/>
+        <source>Check that it is connected and switched on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/screens/Recordings.qml" line="298"/>
+        <source>Recordings you delete wait here for %n day(s). Until then you can restore them.</source>
+        <translation>
+            <numerusform>Recordings you delete wait here for %n day. Until then you can restore them.</numerusform>
+            <numerusform>Recordings you delete wait here for %n days. Until then you can restore them.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="299"/>
+        <source>In the Guide, press Red on a programme to record it. On Home, the Record button records what is on now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="310"/>
+        <source>Open the Guide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="310"/>
+        <source>Look again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="310"/>
+        <source>Back to the recordings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="357"/>
+        <location filename="../qml/screens/Recordings.qml" line="440"/>
+        <source>Not recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="440"/>
+        <source>Starting…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="441"/>
+        <source>Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="628"/>
+        <source>Recently deleted uses %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="654"/>
+        <source>Watched up to %1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="227"/>
+        <location filename="../qml/screens/Recordings.qml" line="441"/>
+        <source>Watched</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="441"/>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="226"/>
+        <source>Recording now, until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="227"/>
+        <source>Not watched yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="227"/>
+        <source>Watched up to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="525"/>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="526"/>
+        <source>Recorded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="527"/>
+        <source>Length and size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="627"/>
+        <source>Another drive does not answer: its recordings are missing here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Recordings.qml" line="638"/>
+        <source>Only the newest %1 recordings are shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Search</name>
     <message>
         <location filename="../qml/screens/Search.qml" line="37"/>
@@ -4186,307 +4731,279 @@
 <context>
     <name>SettingsScreen</name>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="311"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="371"/>
         <source>Infobar direction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="312"/>
-        <source>Follow the language mirrors the infobar for Arabic. Left to right keeps the picon on the left and the titles reading from the left, which suits guides written in Latin letters. The labels stay in Arabic.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="842"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="374"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="904"/>
         <source>Left to right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="842"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="373"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="904"/>
         <source>Follow the language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1170"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1240"/>
         <source>Finish the last update first: restart Enigma2 (Restart now in Software update, or Restart Enigma2 here).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="411"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="481"/>
         <source>Get early updates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="412"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="482"/>
         <source>Pre-release versions of %1, a few days before everyone else, to help find problems. They are signed by %1 like every update, and nothing installs until you choose Install. When you turn it off, the box keeps its versions until the normal updates catch up.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1169"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
         <source>An update is running. Try again when it has finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1171"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1187"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1241"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1257"/>
         <source>The box did not change it (%1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="800"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="264"/>
         <source>How sharp menus and text look on a 4K TV. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="804"/>
-        <source>%1: recommended, the best balance of sharpness and smooth movement.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="806"/>
-        <source>%1: sharper text; menus move a little less smoothly.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="808"/>
-        <source>%1: finer detail, but large letters can show small steps on this box.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="810"/>
-        <source>%1: finer detail; menus move a little less smoothly.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="812"/>
-        <source>%1: the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1023"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1089"/>
         <source>Interface sharpness Sharpest works at 50 Hz only. To use %1, first choose another interface sharpness.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="52"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="93"/>
         <source>All white</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="54"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="95"/>
         <source>On a light plate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="61"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="102"/>
         <source>As they are</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="296"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="349"/>
         <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="350"/>
         <source>The language of all menus. Arabic also mirrors the layout.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="298"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="351"/>
         <source>Skin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="299"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="352"/>
         <source>Colours and shapes of the whole interface. More skins come later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="315"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="377"/>
         <source>Hide infobar after</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="317"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="379"/>
         <source>Leave Home after</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="318"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="380"/>
         <source>With no key pressed for this long, Home closes and the channel plays full screen. This also protects TVs that can keep a still picture.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="847"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="909"/>
         <source>%1 min</source>
         <translation type="unfinished">%1 min</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="316"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="378"/>
         <source>How long the infobar stays on screen after you change channel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="264"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="312"/>
         <source>Channel logos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="265"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="313"/>
         <source>How your own channel logos (picons) are drawn, so they all look alike. Channels without one get a tile with their name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="142"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="189"/>
         <source>Picture &amp; sound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="213"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="260"/>
         <source>Resolution</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="820"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="882"/>
         <source>The picture size sent to your TV. You see the new picture at once; press OK to keep it. If your TV shows nothing, wait: the old picture comes back by itself after 15 seconds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="218"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="266"/>
         <source>Refresh rate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="216"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="263"/>
         <source>Interface sharpness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="219"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="267"/>
         <source>50 Hz suits European channels, 60 Hz American ones. &quot;Follow the programme&quot; switches with each channel. Also confirmed with OK.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="221"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="269"/>
         <source>TV shape</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="222"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="270"/>
         <source>The shape of your TV screen. Most TVs today are 16:9.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="224"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="272"/>
         <source>Old 4:3 programmes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="225"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="273"/>
         <source>How programmes made for old square TVs fill a wide TV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="227"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="275"/>
         <source>Wide programmes on a 4:3 TV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="228"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="276"/>
         <source>Only matters with an old square TV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="230"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="278"/>
         <source>Dolby Digital sound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="231"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="279"/>
         <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes Dolby itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="233"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="281"/>
         <source>AAC sound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="234"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="282"/>
         <source>Stereo plays on any TV. Choose passthrough only when an amplifier or soundbar decodes AAC itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="367"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="437"/>
         <source>Modules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="353"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="415"/>
         <source>Box address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="354"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="416"/>
         <source>The network address of your receiver, for example 192.168.1.50. Your box password stays in config.local.json.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="403"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="473"/>
         <source>Run setup again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="404"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="474"/>
         <source>Opens the first-start setup. Nothing changes until you choose something there, and Back brings you here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="406"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="476"/>
         <source>Software update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="419"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="489"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="419"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="489"/>
         <source>Export logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="421"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="422"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="424"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="427"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="491"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="492"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="494"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="497"/>
         <source>About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="421"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="491"/>
         <source>Receiver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="422"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="492"/>
         <source>Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="585"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="655"/>
         <source>Interface %1, bridge %2. Mention these in a bug report.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="587"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="592"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="657"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="662"/>
         <source>not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="427"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="497"/>
         <source>Licenses</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4506,1212 +5023,1324 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="98"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="139"/>
         <source>Side menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="98"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="139"/>
         <source>Top menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="104"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="145"/>
         <source>Favourites only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="104"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="145"/>
         <source>Recently watched only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="161"/>
         <source>Picon on the left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="126"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="161"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="173"/>
         <source>Classic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="126"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="173"/>
         <source>Flat launcher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="126"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="161"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="173"/>
         <source>Liquid glass</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="142"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="47"/>
+        <source>What the infobar shows when you change channel. More styles are in Apps &gt; Store.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="57"/>
+        <source>adds picture and reception details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="58"/>
+        <source>everything in one card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="59"/>
+        <source>large channel number, transponder, signal bars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="65"/>
+        <source>logo on the tile, programme below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="68"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="80"/>
+        <source>see-through with a light edge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="69"/>
+        <source>glass with the channel&apos;s colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="70"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="82"/>
+        <source>charcoal, in colour when selected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="77"/>
+        <source>logo on a tile in the app&apos;s colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="78"/>
+        <source>a finished picture for each app</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="79"/>
+        <source>one flat colour, larger logo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="81"/>
+        <source>glass with the app&apos;s colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="156"/>
+        <source>Title inside</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="189"/>
         <source>Resolution, TV shape, Dolby</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="143"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="190"/>
         <source>The picture sent to your TV and how sound reaches it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="144"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="191"/>
         <source>Channels &amp; tuner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="145"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="192"/>
         <source>Change satellites, search for channels and edit your channel lists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="193"/>
         <source>Interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="193"/>
         <source>Language, skin, infobar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="147"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="194"/>
         <source>Your profile, the language of the menus, colours and the infobar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="148"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="195"/>
         <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="148"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="195"/>
         <source>Connection, Wi-Fi, address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="149"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="196"/>
         <source>How the box connects to your home network and the internet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="150"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="197"/>
         <source>Recordings &amp; media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="150"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="197"/>
         <source>Recordings, timers, media player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="151"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="198"/>
         <source>Your recordings, planned recordings and files from a USB stick or hard disk.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="152"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="199"/>
         <source>Apps &amp; modules</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="152"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="199"/>
         <source>Modules, plugins, CI menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="153"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="200"/>
         <source>Turn built-in modules on or off, and open the box&apos;s plugins and CI menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="154"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="201"/>
         <source>System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="156"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="203"/>
         <source>Help &amp; about</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="156"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="203"/>
         <source>Version, box information, logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="157"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="204"/>
         <source>What runs on this box, logs for a bug report, and the licences.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="197"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="244"/>
         <source>The setting could not be saved: the box&apos;s storage may be full.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="199"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="246"/>
         <source>Kept players cleared. The general setting applies the next time a channel opens.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="212"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="259"/>
         <source>Picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="212"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="259"/>
         <source>Sound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="243"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="288"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
         <source>Languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="240"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="288"/>
         <source>Audio language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="241"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="289"/>
         <source>The language picked first when a programme has several. It applies to every channel; a language you pick during a programme still wins.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="243"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
         <source>Subtitles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="244"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="292"/>
         <source>Subtitles in this language switch on by themselves when a programme has them. None: subtitles stay off until you turn them on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
         <source>Channel lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="249"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="297"/>
         <source>Satellites &amp; scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="250"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="298"/>
         <source>Satellite &amp; tuner setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="251"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="299"/>
         <source>Which satellites your dish points at and how each tuner is connected. Change it when you add a dish, a satellite or a cable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="252"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="300"/>
         <source>Signal finder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="253"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="301"/>
         <source>Shows signal strength and quality while you turn your dish. Live TV stops while it is open and comes back afterwards.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="254"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="302"/>
         <source>Automatic scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="255"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="303"/>
         <source>Searches your satellites for new and changed channels. Live TV stops while the scan runs and comes back afterwards.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="256"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="304"/>
         <source>Manual scan</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="257"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="305"/>
         <source>Searches one frequency that you type in, for channels the automatic scan did not find. Live TV stops while it runs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="260"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="308"/>
         <source>Signal information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="262"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="310"/>
         <source>Edit channel lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="263"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="311"/>
         <source>Opens the receiver&apos;s own channel list. Press Menu there to add, move or remove channels, favourites and bouquets.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="270"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="318"/>
         <source>Programme guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="271"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="319"/>
         <source>Update the guide automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="272"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="320"/>
         <source>Once a day the box fetches the TV guide: from the guide sources you chose for satellite and terrestrial channels, and from your internet TV providers. The box must be on or in standby at that time; if it was off, internet channels catch up a few minutes after it starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="273"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="321"/>
         <source>Update time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="275"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
         <source>Guide sources</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="277"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="325"/>
         <source>Update now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="278"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
         <source>Fetches the guide now instead of waiting for the update time. It takes a few minutes; internet channels update one account after another, never while one of them is playing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="279"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="327"/>
         <source>Last update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="285"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="333"/>
         <source>IPTV playback</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="286"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="334"/>
         <source>Player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="287"/>
-        <source>Automatic plays each internet channel with GStreamer and switches once to exteplayer3 when the channel does not start. Pick one player to use it for every channel, without switching. A player you pick for one channel (Green while you watch it) goes first.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="288"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="339"/>
         <source>Remember per channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="289"/>
-        <source>On: a channel keeps the player that worked for it, or the one you picked, also after a restart. Off: every channel starts with the setting above.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="290"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="343"/>
         <source>Reset all channels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="291"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="344"/>
         <source>Every channel goes back to the setting above. The players kept for channels are forgotten.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="294"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="347"/>
         <source>Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="295"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="348"/>
         <source>The name and icon shown on Home. More profiles for family members come later here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="300"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="353"/>
         <source>Home layout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="301"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="354"/>
         <source>Where Home shows its menu: across the top, or in a panel down the side with the clock. The rest of Home stays the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="302"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="355"/>
         <source>Home rows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="304"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="357"/>
         <source>Home channel tiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="306"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="360"/>
         <source>Home app tiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="308"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="363"/>
+        <source>Apps screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="367"/>
         <source>Infobar style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="319"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="372"/>
+        <source>Where the picon and the titles of the infobar start. The labels stay in Arabic.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="373"/>
+        <source>mirrored for Arabic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="374"/>
+        <source>picon on the left, for guides in Latin letters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="381"/>
         <source>Theme style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="320"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
         <source>Accent colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="321"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="383"/>
         <source>The colour of highlights, progress and chosen items. You see each colour at once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="322"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="384"/>
         <source>Corners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="323"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="385"/>
         <source>How round the corners of panels, tiles and buttons are.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="324"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="386"/>
         <source>Text size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="325"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="387"/>
         <source>Bigger text everywhere. Very long names are shortened sooner.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="326"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="388"/>
         <source>Focus effect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="327"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="389"/>
         <source>How the item you are on stands out: it lifts and glows, gets a ring, or a ring and grows a little.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="328"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="390"/>
         <source>Animations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="329"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
         <source>How menus move. Calm is slower; Off moves at once, which also helps slower boxes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="330"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="392"/>
         <source>Shade over live TV</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="331"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="393"/>
         <source>How dark the screens are over the TV picture. Strong keeps text readable over bright pictures.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="332"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
         <source>Panel see-through</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="333"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="395"/>
         <source>How much of the TV picture shows through panels. Choices that would make text hard to read are not used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="334"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="396"/>
         <source>Reset to skin defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="335"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="397"/>
         <source>Puts every Theme style choice back to how the skin has it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="399"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
         <source>Time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="399"/>
         <source>Time zone region</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="338"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="400"/>
         <source>The part of the world your time zone is in. Then choose the time zone below.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
         <source>Time zone</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="403"/>
         <source>The time zone of the clock, the guide and recordings. The clock follows at once.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="344"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="406"/>
         <source>Connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="345"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="407"/>
         <source>Network setup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="349"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="411"/>
         <source>Telnet and FTP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="350"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="412"/>
         <source>Lets programs on your computer copy files to the box or give it commands, for example a channel list editor. The user name is root, with your box password. That password travels unprotected on your home network, so turn this off when you do not need it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="358"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="421"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="424"/>
         <source>Recordings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="359"/>
-        <source>Your recordings, in the receiver&apos;s own list. A recording you pick plays in its player; stop it to come back here.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="360"/>
-        <source>Timers</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="361"/>
-        <source>Planned recordings and reminders, in the receiver&apos;s own timer list.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="362"/>
-        <source>Media player</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="363"/>
-        <source>Plays videos, music and pictures from a USB stick or hard disk. Live TV stops while a file plays and comes back afterwards.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="376"/>
-        <source>Plugins and CI</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
-        <source>Store</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="382"/>
-        <source>Your feeds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="383"/>
-        <source>Add feeds of Enigma2 plugins that you trust. Their plugins show in Apps &gt; Store &gt; Plugins, marked “Not checked by us”. They can never replace system parts.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="387"/>
-        <source>Power</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="388"/>
-        <source>Sleep timer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="389"/>
-        <source>Puts the box in standby after this time, also while you watch. A message comes a minute before. It goes off when the box goes to standby another way.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="390"/>
-        <source>Standby</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="391"/>
-        <source>The box goes to standby now, like the Power button.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="392"/>
-        <source>Restart interface</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="393"/>
-        <source>Starts this interface again. Live TV keeps playing. Useful when something looks wrong.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="394"/>
-        <source>Restart Enigma2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="395"/>
-        <source>Restarts the receiver&apos;s TV software. Live TV stops for about a minute. Not while a recording runs or is about to start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="396"/>
-        <source>Restart the box</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="397"/>
-        <source>Switches the receiver off and on again. It takes a few minutes. Not while a recording runs or is about to start.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="400"/>
-        <source>Start another image</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="401"/>
-        <source>For a box with more than one image. Choose one in the receiver&apos;s own list, and the box restarts with it. To come back, choose %1 in the other image&apos;s multiboot menu. Careful: the yellow button there deletes an image.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="402"/>
-        <source>Setup and updates</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="407"/>
-        <source>Shows the %1 versions on this box and installs newer ones. Only updates signed by %1: its own parts and the Enigma2 parts it tested.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="414"/>
-        <source>Update notice</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="415"/>
-        <source>A small message slides in at the top of live TV for a few seconds when a new version is ready, at most three times for each update. When this is off, only the bell on Home tells you.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="416"/>
-        <source>Advanced</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="416"/>
-        <source>Enigma2 menu (advanced)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="417"/>
-        <source>Enigma2&apos;s own full menu, for every box setting not in this list yet. A few settings there are also here (resolution, language): this screen reads the box again when you come back.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="420"/>
-        <source>Saves the logs of %1 in one zip file for a bug report, on your USB stick or hard disk when one is plugged in. Passwords and logins are hidden.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="424"/>
-        <source>Made by</source>
+        <location filename="../qml/screens/SettingsScreen.qml" line="422"/>
+        <source>Your TV recordings, how far you watched them and the space left on the drive.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="425"/>
-        <source>%1 is made by %2. Thanks to the OpenPLi and Enigma2 community, whose work it is built on.</source>
+        <source>Your recordings, in the receiver&apos;s own list. A recording you pick plays in its player; stop it to come back here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="427"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="430"/>
+        <source>Timers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="428"/>
+        <source>Planned recordings and reminders: see them, change them, turn them off or add one by hand.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="431"/>
+        <source>Planned recordings and reminders, in the receiver&apos;s own timer list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="432"/>
+        <source>Media player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="433"/>
+        <source>Plays videos, music and pictures from a USB stick or hard disk. Live TV stops while a file plays and comes back afterwards.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="446"/>
+        <source>Plugins and CI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="452"/>
+        <source>Store</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="452"/>
+        <source>Your feeds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="453"/>
+        <source>Add feeds of Enigma2 plugins that you trust. Their plugins show in Apps &gt; Store &gt; Plugins, marked “Not checked by us”. They can never replace system parts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="457"/>
+        <source>Power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="458"/>
+        <source>Sleep timer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="459"/>
+        <source>Puts the box in standby after this time, also while you watch. A message comes a minute before. It goes off when the box goes to standby another way.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="460"/>
+        <source>Standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="461"/>
+        <source>The box goes to standby now, like the Power button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="462"/>
+        <source>Restart interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="463"/>
+        <source>Starts this interface again. Live TV keeps playing. Useful when something looks wrong.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="464"/>
+        <source>Restart Enigma2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="465"/>
+        <source>Restarts the receiver&apos;s TV software. Live TV stops for about a minute. Not while a recording runs or is about to start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="466"/>
+        <source>Restart the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="467"/>
+        <source>Switches the receiver off and on again. It takes a few minutes. Not while a recording runs or is about to start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="470"/>
+        <source>Start another image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="471"/>
+        <source>For a box with more than one image. Choose one in the receiver&apos;s own list, and the box restarts with it. To come back, choose %1 in the other image&apos;s multiboot menu. Careful: the yellow button there deletes an image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="472"/>
+        <source>Setup and updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="477"/>
+        <source>Shows the %1 versions on this box and installs newer ones. Only updates signed by %1: its own parts and the Enigma2 parts it tested.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="484"/>
+        <source>Update notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="485"/>
+        <source>A small message slides in at the top of live TV for a few seconds when a new version is ready, at most three times for each update. When this is off, only the bell on Home tells you.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="486"/>
+        <source>Advanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="486"/>
+        <source>Enigma2 menu (advanced)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="487"/>
+        <source>Enigma2&apos;s own full menu, for every box setting not in this list yet. A few settings there are also here (resolution, language): this screen reads the box again when you come back.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="490"/>
+        <source>Saves the logs of %1 in one zip file for a bug report, on your USB stick or hard disk when one is plugged in. Passwords and logins are hidden.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="494"/>
+        <source>Made by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="495"/>
+        <source>%1 is made by %2. Thanks to the OpenPLi and Enigma2 community, whose work it is built on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="498"/>
         <source>The open-source parts of this box, their licences, and where the source code is published.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="555"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="625"/>
         <source>This needs a satellite chosen in Satellite &amp; tuner setup first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="557"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="627"/>
         <source>This screen could not open on the box. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="565"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="635"/>
         <source>Follow the programme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="206"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="565"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="566"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="253"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="635"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="636"/>
         <source>Automatic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="158"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="170"/>
         <source>Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="115"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="125"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="160"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="172"/>
         <source>Colour glass</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="121"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="168"/>
         <source>Full picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="305"/>
-        <source>How channels look in Home&apos;s rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the channel&apos;s colour. Dark is a quiet charcoal tile that shows its colour while selected.</source>
+        <location filename="../qml/screens/SettingsScreen.qml" line="364"/>
+        <source>How your apps look on the Apps screen, and what is behind them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="307"/>
-        <source>How apps look in Home&apos;s Apps row. Full picture gives each app a finished picture, as on the Apps screen. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the app&apos;s colour. Dark is a quiet charcoal tile that shows its colour while selected.</source>
+        <location filename="../qml/screens/SettingsScreen.qml" line="365"/>
+        <source>coloured tiles over the darkened TV picture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="567"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="366"/>
+        <source>glass tiles on a quiet, even background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="637"/>
         <source>Black bars at the sides</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="567"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="637"/>
         <source>Zoom (cuts top and bottom)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="638"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="640"/>
         <source>Stretch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="638"/>
         <source>Stretch the edges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="568"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="570"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="638"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="640"/>
         <source>Best fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="569"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="639"/>
         <source>Black bars top and bottom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="569"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="639"/>
         <source>Cut the sides</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="571"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="572"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="641"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="642"/>
         <source>Stereo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="571"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="572"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="641"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="642"/>
         <source>Passthrough to amplifier</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="588"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="658"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="597"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="667"/>
         <source>Connect to a box through the bridge to see its details.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="602"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="672"/>
         <source>Image: %1 %2, built %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="605"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="675"/>
         <source>Linux kernel: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="607"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="677"/>
         <source>Chip: %1, %2 cores</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="609"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="679"/>
         <source>Memory: %1 free of %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="611"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="681"/>
         <source>Internal flash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="612"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="682"/>
         <source>%1 free of %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="641"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="711"/>
         <source>Internet channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="643"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="713"/>
         <source>Nothing playing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="645"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="715"/>
         <source>Tuner %1: no signal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="646"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="716"/>
         <source>Tuner %1: quality %2 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="650"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="720"/>
         <source>The signal of the channel playing now, read from its tuner every second. It never changes channel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="652"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
         <source>The channel playing now comes from the internet, so there is no dish signal to show.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="654"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="724"/>
         <source>Tuner %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="655"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="725"/>
         <source>Locked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="655"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="725"/>
         <source>No signal: check the dish and the cable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="657"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="727"/>
         <source>Quality: %1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="659"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="729"/>
         <source>SNR: %1 dB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="690"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="760"/>
         <source>No dish settings needed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="692"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="762"/>
         <source>Tuner %1: found automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="694"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="764"/>
         <source>Not set up yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="697"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="767"/>
         <source>Tuner %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="699"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="769"/>
         <source>+%1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="713"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="783"/>
         <source>No channels yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="714"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="784"/>
         <source>%1 TV · %2 radio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="717"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="787"/>
         <source>One frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="719"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="789"/>
         <source>Favourites, bouquets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="792"/>
         <source>Chosen: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="722"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="792"/>
         <source>None chosen yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="749"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="819"/>
         <source>Never</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="757"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="827"/>
         <source>Satellite and terrestrial guide: not fetched yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="758"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="828"/>
         <source>Satellite and terrestrial guide: %1, %2 programmes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="759"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="829"/>
         <source>Satellite and terrestrial guide: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="761"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="831"/>
         <source>Choose guide sources first, or this part stays empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="763"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="833"/>
         <source>It is being fetched now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="767"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="837"/>
         <source>Internet channels: no provider added.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="769"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="839"/>
         <source>Internet channels: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="770"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
         <source>Internet channels: not fetched yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="772"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="842"/>
         <source>Internet channels are being updated now.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="777"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="847"/>
         <source>When the daily update runs. Choose a time when the box is usually in standby; ‹ › moves it by half an hour.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="779"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="849"/>
         <source>EPG Import still uses %1 until you change the time here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="852"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="914"/>
         <source>Get more…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="878"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="154"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="166"/>
+        <source>Plain colours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="88"/>
+        <source>Calm</source>
+        <comment>Apps screen style</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="88"/>
+        <source>Live TV</source>
+        <comment>Apps screen style</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="942"/>
         <source>%1 kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="878"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="942"/>
         <source>None kept</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="886"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="950"/>
         <source>Updating…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="892"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="956"/>
         <source>Press OK again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="895"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="959"/>
         <source>%1 min, until %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="924"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="988"/>
         <source>Theme style is back to the skin&apos;s own.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1073"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1139"/>
         <source>Choose guide sources or add an internet TV provider first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1077"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1143"/>
         <source>The guide is being updated. It takes a few minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1082"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1148"/>
         <source>The sleep timer needs the connection to the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1091"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1157"/>
         <source>Standby needs the connection to the box. Try again in a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>Original</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>Arabic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>English</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1122"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
         <source>French</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>German</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>Italian</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>Spanish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>Turkish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1123"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
         <source>Dutch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1194"/>
         <source>Portuguese</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1194"/>
         <source>Polish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1194"/>
         <source>Russian</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1198"/>
         <source>Africa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1198"/>
         <source>America</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1198"/>
         <source>Antarctica</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1128"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1198"/>
         <source>Arctic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1199"/>
         <source>Asia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1199"/>
         <source>Atlantic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1199"/>
         <source>Australia</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1129"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1199"/>
         <source>Europe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1130"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1200"/>
         <source>Indian Ocean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1130"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1200"/>
         <source>Pacific</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1148"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1218"/>
         <source>The interface can restart itself only on the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="182"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1037"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1044"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1053"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1058"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1068"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1075"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1150"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="229"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1103"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1110"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1119"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1124"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1134"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1141"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1220"/>
         <source>This needs the connection to the box.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1152"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1222"/>
         <source>The box restarts. The picture comes back in a few minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1153"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1223"/>
         <source>Enigma2 restarts. The picture comes back in about a minute.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1190"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1260"/>
         <source>A recording is running. Try again when it has finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1191"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1261"/>
         <source>A recording starts in the next few minutes. Try again afterwards.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="556"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1192"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="626"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1262"/>
         <source>An update is being installed. Try again when it has finished.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1193"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1263"/>
         <source>The box did not restart (%1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1827"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1924"/>
         <source>Opens Enigma2&apos;s own screen. Exit brings you back here.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1860"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1957"/>
         <source>opens Enigma2&apos;s own screen · Exit brings you back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="661"/>
         <source>Network %1 (%2): %3</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5726,388 +6355,472 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="47"/>
-        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Broadcast shows a large channel number, the transponder and signal bars. More styles are in Apps &gt; Store.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="56"/>
-        <source>On a dark square</source>
+        <source>the essentials, compact</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="58"/>
-        <source>On a graphite card</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="60"/>
-        <source>On a terracotta card</source>
+        <location filename="../qml/screens/SettingsScreen.qml" line="66"/>
+        <source>larger, programme inside</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/screens/SettingsScreen.qml" line="67"/>
+        <source>programme beside it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="71"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="83"/>
+        <source>one calm colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="97"/>
+        <source>On a dark square</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="99"/>
+        <source>On a graphite card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="101"/>
+        <source>On a terracotta card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="108"/>
         <source>Skin default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Blue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Teal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Violet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Rose</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Amber</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="72"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="113"/>
         <source>Green</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="114"/>
         <source>Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="114"/>
         <source>Soft</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="73"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="114"/>
         <source>Square</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="74"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="115"/>
         <source>Large</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="74"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="115"/>
         <source>Extra large</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
         <source>Lift and glow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
         <source>Ring only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="75"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="116"/>
         <source>Ring and grow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="76"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="117"/>
         <source>Calm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="77"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="118"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="77"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="118"/>
         <source>Strong</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="78"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="119"/>
         <source>Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="78"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="119"/>
         <source>Solid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="81"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="122"/>
         <source>Medium</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="92"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="133"/>
         <source>Text would be hard to read with that choice and this skin, so it was not used.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="105"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
         <source>Apps only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="105"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="146"/>
         <source>Favourites and Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="106"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="147"/>
         <source>Recently watched and Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="106"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="147"/>
         <source>Favourites and Recently watched</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="144"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="191"/>
         <source>Satellite, scan, channel lists, guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="154"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="201"/>
         <source>Sleep timer, restart, updates, Enigma2 menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="155"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="202"/>
         <source>Sleep timer, standby and restarts, updates, the first-start setup and the box&apos;s own full menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="276"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="324"/>
         <source>Opens the receiver&apos;s EPG Import list. Choose the guide sources for your satellites or region with OK, then save with Green. %1 never chooses sources for you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="303"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="335"/>
+        <source>What plays your internet channels. A player you pick for one channel (Green while you watch it) goes first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="336"/>
+        <source>GStreamer, then exteplayer3 if a channel does not start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="337"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="338"/>
+        <source>for every channel, no switching</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="340"/>
+        <source>Whether a channel keeps the player that worked for it, or the one you picked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
+        <source>kept, also after a restart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="342"/>
+        <source>every channel starts with the setting above</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="356"/>
         <source>Which rows Home shows under the programme: two of Favourites, Recently watched and Apps, or one of them alone. Apps shows the apps you add to Home from Apps (Yellow).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="346"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="358"/>
+        <source>How channels look in Home&apos;s rows. The channels stay the same, only their look changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="361"/>
+        <source>How apps look in Home&apos;s Apps row. The apps stay the same, only their look changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="408"/>
         <source>Wired and Wi-Fi settings, in the receiver&apos;s own network screen. While the network restarts, the box is offline for a moment.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="633"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="661"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="703"/>
         <source>Wi-Fi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="591"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="661"/>
         <source>wired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="618"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="688"/>
         <source>Running for: %1 d %2 h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="623"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="693"/>
         <source>The box&apos;s network connections as it reports them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="632"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="702"/>
         <source>Not connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="633"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="703"/>
         <source>Wired</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="822"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="871"/>
+        <source>recommended, the best balance of sharpness and smooth movement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="872"/>
+        <source>sharper text; menus move a little less smoothly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="873"/>
+        <source>finer detail, but large letters can show small steps on this box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="874"/>
+        <source>finer detail; menus move a little less smoothly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="875"/>
+        <source>the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/SettingsScreen.qml" line="884"/>
         <source>Your TV does not tell the box which sizes it can show, so all are offered. 2160p needs a 4K TV.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="825"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="887"/>
         <source>Skipped because your TV showed nothing: %1. They are offered again after the box restarts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="832"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="872"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="880"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="882"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1672"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="341"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="894"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="936"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="940"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="944"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="946"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1742"/>
         <source>On</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="76"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="832"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="847"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="872"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="876"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="880"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="882"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="896"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="117"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="342"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="894"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="909"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="936"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="940"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="944"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="946"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="960"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="902"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="902"/>
         <source>Sand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="840"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="902"/>
         <source>Midnight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="844"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="906"/>
         <source>%1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="866"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="930"/>
         <source>Not set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="905"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="969"/>
         <source>%1 (saved %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="932"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="996"/>
         <source>Only one skin is installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="996"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1062"/>
         <source>Saved. It takes effect the next time the interface starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1088"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1154"/>
         <source>This screen opens only with a box connected through the bridge.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1180"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1250"/>
         <source>This box is in test mode, nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1182"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1252"/>
         <source>Choose a box password first, in System &gt; Run setup again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1184"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1254"/>
         <source>Telnet and FTP did not start.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1184"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1254"/>
         <source>Telnet and FTP are still on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1185"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1255"/>
         <source>Restart the box and check again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1227"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1297"/>
         <source>Saved. Fake data is on in config.local.json, so the box is used once it is off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1228"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1298"/>
         <source>Saved. Close the app and start it again to connect to %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1242"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1312"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1357"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1243"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1278"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1279"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1313"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1348"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1349"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1423"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1493"/>
         <source>Inside</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/screens/SettingsScreen.qml" line="1510"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1580"/>
         <source>and %n more</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>and %n more</numerusform>
+            <numerusform>and %n more</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1789"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1886"/>
         <source>Type the numbers with the digit keys. Left and Right move between parts, Up and Down count. OK saves, Back cancels.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1309"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1243"/>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1309"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1313"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1357"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1239"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1309"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1241"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1311"/>
         <source>Change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="1287"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="1357"/>
         <source>Return</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="313"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="375"/>
         <source>Channel list layout</source>
         <translation>Channel list layout</translation>
     </message>
@@ -6122,7 +6835,7 @@
         <translation>Side column</translation>
     </message>
     <message>
-        <location filename="../qml/screens/SettingsScreen.qml" line="314"/>
+        <location filename="../qml/screens/SettingsScreen.qml" line="376"/>
         <source>Show bouquets and groups across the top or in a side column.</source>
         <translation>Show bouquets and groups across the top or in a side column.</translation>
     </message>
@@ -6130,26 +6843,6 @@
         <location filename="../qml/components/Session.qml" line="151"/>
         <source>Unified</source>
         <translation>Unified</translation>
-    </message>
-    <message>
-        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card.</source>
-        <translation type="vanished">Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card.</translation>
-    </message>
-    <message>
-        <source>Cinematic</source>
-        <translation type="vanished">Cinematic</translation>
-    </message>
-    <message>
-        <source>Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Cinematic adds top and bottom gradients with live receiver information.</source>
-        <translation type="vanished">Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Cinematic adds top and bottom gradients with live receiver information.</translation>
-    </message>
-    <message>
-        <source>Slate</source>
-        <translation type="vanished">Slate</translation>
-    </message>
-    <message>
-        <source>Slate recreates the native Terracotta infobar with four cards and a reception strip.</source>
-        <translation type="vanished">Slate recreates the native Terracotta infobar with four cards and a reception strip.</translation>
     </message>
 </context>
 <context>
@@ -7216,116 +7909,6 @@
     </message>
 </context>
 <context>
-    <name>SlateInfobar</name>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="25"/>
-        <source>Reconnecting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="26"/>
-        <source>Starting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="36"/>
-        <source>DOLBY</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="37"/>
-        <source>SUB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="38"/>
-        <source>TXT</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="39"/>
-        <source>CRYPT</source>
-        <translation>CRYPT</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="104"/>
-        <source>IPTV</source>
-        <translation>IPTV</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="123"/>
-        <source>No channel</source>
-        <translation>No channel</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="142"/>
-        <source>Now</source>
-        <translation>Now</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="163"/>
-        <source>%1 min left</source>
-        <translation>%1 min left</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="173"/>
-        <source>Live television</source>
-        <translation>Live television</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="184"/>
-        <source>No programme guide for this channel</source>
-        <translation>No programme guide for this channel</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="222"/>
-        <source>Next</source>
-        <translation>Next</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="230"/>
-        <source>Not announced</source>
-        <translation>Not announced</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="238"/>
-        <source>No upcoming programme in the guide</source>
-        <translation>No upcoming programme in the guide</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="245"/>
-        <source>Later</source>
-        <translation>Later</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateInfobar.qml" line="23"/>
-        <source>Stopped</source>
-        <translation>Stopped</translation>
-    </message>
-    <message>
-        <source>Playing</source>
-        <translation type="vanished">Playing</translation>
-    </message>
-</context>
-<context>
-    <name>SlateTopStrip</name>
-    <message>
-        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="12"/>
-        <source>IPTV</source>
-        <translation>IPTV</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="43"/>
-        <source>SNR %1%</source>
-        <translation>SNR %1%</translation>
-    </message>
-    <message>
-        <location filename="../styles/infobar/slate/SlateTopStrip.qml" line="51"/>
-        <source>Signal %1%</source>
-        <translation>Signal %1%</translation>
-    </message>
-</context>
-<context>
     <name>SoftwareUpdate</name>
     <message>
         <location filename="../qml/screens/SoftwareUpdate.qml" line="382"/>
@@ -7375,9 +7958,9 @@
     <message numerus="yes">
         <location filename="../qml/screens/SoftwareUpdate.qml" line="78"/>
         <source>%n part(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n part</numerusform>
+            <numerusform>%n parts</numerusform>
         </translation>
     </message>
     <message>
@@ -7908,6 +8491,923 @@
     </message>
 </context>
 <context>
+    <name>TimerBook</name>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="93"/>
+        <source>Today</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="95"/>
+        <source>Tomorrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="97"/>
+        <source>Yesterday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="107"/>
+        <source>Once</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="109"/>
+        <source>Every day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="111"/>
+        <source>Mon–Fri</source>
+        <comment>every weekday</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="116"/>
+        <source>Every %1</source>
+        <comment>a day of the week</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="116"/>
+        <source>, </source>
+        <comment>between days</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="120"/>
+        <source>Timer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/TimerBook.qml" line="125"/>
+        <source>%n day(s)</source>
+        <translation>
+            <numerusform>%n day</numerusform>
+            <numerusform>%n days</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="130"/>
+        <source>%1 min</source>
+        <translation type="unfinished">%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="130"/>
+        <source>%1 h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="130"/>
+        <source>%1 h %2 min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="135"/>
+        <source>Starting: waiting for the stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="136"/>
+        <source>The stream sends nothing. The box keeps trying.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="137"/>
+        <source>The stream broke off. The box opens it again; what was recorded is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="138"/>
+        <source>Another device is using your IPTV account. The box keeps trying.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="139"/>
+        <source>Other recordings use all connections of this IPTV account.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="140"/>
+        <source>Your provider says this IPTV account has expired.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="141"/>
+        <source>The IPTV provider refuses the login.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="142"/>
+        <source>The drive is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="143"/>
+        <source>The drive does not answer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="144"/>
+        <source>The IPTV account or this channel is no longer on the box.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="145"/>
+        <source>The ServiceApp plugin replaces Enigma2&apos;s own player, and it cannot record.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="146"/>
+        <source>The box could not start it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="153"/>
+        <location filename="../qml/components/TimerBook.qml" line="161"/>
+        <source>Not recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="155"/>
+        <source>On now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="155"/>
+        <source>Recording, ends in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="156"/>
+        <source>Turned off: nothing happens</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="157"/>
+        <source>Finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="157"/>
+        <source>Nothing was recorded: the box could not start it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="160"/>
+        <source>Not recording: no drive is connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="161"/>
+        <source>Not recording yet: the box keeps trying</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="162"/>
+        <source>Starts in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="162"/>
+        <source>Starts now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="169"/>
+        <source>TB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="170"/>
+        <source>GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="171"/>
+        <source>MB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="179"/>
+        <source>No drive connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="181"/>
+        <source>Network drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerBook.qml" line="182"/>
+        <source>%1 free, about %2 of HD</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TimerWindow</name>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="151"/>
+        <source>No reminders for IPTV channels yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="152"/>
+        <source>At that time the box would open your IPTV account by itself. Many providers allow only one connection, and it may be in use somewhere else. Reminders work for satellite, cable and terrestrial channels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="151"/>
+        <source>This internet channel cannot be recorded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="153"/>
+        <source>It is an internet channel in Enigma2&apos;s own lists. Channels of your accounts in Apps › IPTV can be recorded, and satellite, cable and terrestrial channels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="156"/>
+        <source>IPTV cannot be recorded now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="157"/>
+        <source>The ServiceApp plugin replaces Enigma2&apos;s own player, and it cannot record. Turn that off in ServiceApp&apos;s settings, then try again. Nothing was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="160"/>
+        <source>No drive connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="161"/>
+        <source>A recording needs a USB stick or a hard disk. Connect one to the box and try again. Nothing was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="164"/>
+        <source>This time is over</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="165"/>
+        <source>Choose a programme or a time that is still to come.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="168"/>
+        <source>This programme has already started</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="169"/>
+        <source>Press OK on it in the Guide to watch it, or Red to record the rest of it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="172"/>
+        <source>No programme here</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="173"/>
+        <source>A reminder needs a programme from the guide. You can also add one by hand in Settings › Recordings &amp; media › Timers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="176"/>
+        <source>Already in your timers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="177"/>
+        <source>Another timer records this channel at that time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="180"/>
+        <source>A recording is running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="181"/>
+        <source>It cannot be turned off or replaced while it records. Stop it first in Timers. Nothing was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="184"/>
+        <source>It is no longer recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="185"/>
+        <location filename="../qml/components/TimerWindow.qml" line="189"/>
+        <source>Nothing was changed. Look at the list of timers again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="188"/>
+        <source>This timer has just changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="192"/>
+        <source>This channel is not in your channel lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="193"/>
+        <source>Only channels from the box&apos;s own lists can be recorded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="196"/>
+        <source>No channel to choose from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="197"/>
+        <source>Watch a satellite, cable or terrestrial channel first, then add the timer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="200"/>
+        <source>No tuner for this channel at that time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="201"/>
+        <source>The box cannot receive this channel then. Nothing was saved or changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="204"/>
+        <source>The list of timers is full</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="205"/>
+        <source>Delete some old ones first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="209"/>
+        <source>No answer from the box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="210"/>
+        <source>Recording needs the connection to the box. Try again in a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="211"/>
+        <source>Look at the list of timers to see what was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="214"/>
+        <source>That did not work</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="215"/>
+        <source>The box refused it. Look at the list of timers to see what is saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="276"/>
+        <source>Deleted: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="277"/>
+        <source>Stopped. What was recorded so far is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="278"/>
+        <source>Turned on: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="278"/>
+        <location filename="../qml/components/TimerWindow.qml" line="286"/>
+        <source>Turned off: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="279"/>
+        <source>Saved: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="280"/>
+        <source>Reminder set: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="281"/>
+        <source>Not recording yet: the box tries again until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="282"/>
+        <source>Recording now, until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="282"/>
+        <source>Starting the recording, until %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="284"/>
+        <source>Will be recorded: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="300"/>
+        <source>Ends</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="301"/>
+        <source>next day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="301"/>
+        <source>%1 min late</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="306"/>
+        <source>What it does</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="306"/>
+        <location filename="../qml/components/TimerWindow.qml" line="358"/>
+        <location filename="../qml/components/TimerWindow.qml" line="650"/>
+        <source>Remind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="306"/>
+        <location filename="../qml/components/TimerWindow.qml" line="358"/>
+        <location filename="../qml/components/TimerWindow.qml" line="650"/>
+        <source>Record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="307"/>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="310"/>
+        <source>Day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="311"/>
+        <source>Switches at</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="311"/>
+        <source>Starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="312"/>
+        <source>when it starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="312"/>
+        <source>right away</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="313"/>
+        <source>%1 min early</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="316"/>
+        <source>Repeat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="318"/>
+        <source>If the box is in standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="318"/>
+        <source>Wake up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="318"/>
+        <source>Stay in standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="332"/>
+        <location filename="../qml/components/TimerWindow.qml" line="341"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="334"/>
+        <source>Stop and delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="334"/>
+        <location filename="../qml/components/TimerWindow.qml" line="353"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="334"/>
+        <location filename="../qml/components/TimerWindow.qml" line="336"/>
+        <location filename="../qml/components/TimerWindow.qml" line="347"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="336"/>
+        <source>Stop watching and record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="339"/>
+        <source>Change nothing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="342"/>
+        <source>Keep the other one</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="343"/>
+        <source>Remind me instead</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="343"/>
+        <source>Record this one instead</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="349"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="351"/>
+        <source>Stop recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="357"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="357"/>
+        <source>Save anyway</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/TimerWindow.qml" line="519"/>
+        <source>Your account allows %n connection(s). Stop watching and record?</source>
+        <translation>
+            <numerusform>Your account allows %n connection. Stop watching and record?</numerusform>
+            <numerusform>Your account allows %n connections. Stop watching and record?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="520"/>
+        <source>Not enough tuners at that time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="520"/>
+        <source>Not enough connections at that time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="521"/>
+        <source>Delete this timer?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="522"/>
+        <source>New timer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="527"/>
+        <source>No guide data for this channel: two hours from now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="532"/>
+        <source>The recording stops now. What was recorded so far is kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="533"/>
+        <source>It repeats: all its coming days are deleted too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="533"/>
+        <source>Only this timer is deleted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="535"/>
+        <source>Watching and recording count together. The channel you are watching is closed; satellite, cable and terrestrial channels can still be watched. Nothing has been saved yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/TimerWindow.qml" line="537"/>
+        <source>Your IPTV account allows %n connection(s) at the same time.</source>
+        <translation>
+            <numerusform>Your IPTV account allows %n connection at the same time.</numerusform>
+            <numerusform>Your IPTV account allows %n connections at the same time.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="539"/>
+        <source>Press OK on the one to turn off for this, or change nothing. Nothing has been saved or changed yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="540"/>
+        <source>The other one is recording now. Nothing has been saved or changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="541"/>
+        <source>That is not enough for both. Nothing has been saved or changed yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="545"/>
+        <source>There is no free tuner. Press OK on the one to turn off for this, or change nothing. Nothing has been saved or changed yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="546"/>
+        <source>The other one is recording now, and there is no free tuner. Nothing has been saved or changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="547"/>
+        <source>There is no free tuner for both. Nothing has been saved or changed yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="550"/>
+        <source>Left and Right change the time by 5 minutes, or type it with the number keys.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="552"/>
+        <source>Left and Right choose the channel, Ch+ and Ch− jump by ten. List: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="555"/>
+        <source>At %1 the TV switches to %2 by itself, whatever you are watching.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="559"/>
+        <source>Space for recordings: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="562"/>
+        <source>It needs the one connection of your IPTV account: no other channel of the account can be watched meanwhile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/components/TimerWindow.qml" line="563"/>
+        <source>It uses one of the %n connection(s) of your IPTV account.</source>
+        <translation>
+            <numerusform>It uses the one connection of your IPTV account.</numerusform>
+            <numerusform>It uses one of the %n connections of your IPTV account.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="566"/>
+        <source>Space for recordings: %1. If no tuner is free at that time, live TV switches to this channel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="567"/>
+        <source>If no tuner is free at that time, live TV switches to this channel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="576"/>
+        <source>No drive is connected. A recording needs a USB stick or a hard disk. Connect one to the box and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="578"/>
+        <source>No drive is connected. A recording needs a USB stick or a hard disk. You can save this timer now, but nothing is recorded unless a drive is connected before %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="582"/>
+        <source>This recording is longer (%1) than the space left. It stops when the drive is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="584"/>
+        <source>This drive (FAT) holds at most 4 GB per file, about 1 hour of HD. A longer recording may stop there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="803"/>
+        <source>Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TimerWindow.qml" line="803"/>
+        <source>OK: turn off</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Timers</name>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="23"/>
+        <source>Recording now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="23"/>
+        <source>Coming up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="23"/>
+        <source>Turned off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="23"/>
+        <source>Finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="68"/>
+        <source>Settings › Recordings &amp; media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="69"/>
+        <source>Timers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="73"/>
+        <source>Change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="75"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="77"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="79"/>
+        <source>Turn on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="79"/>
+        <source>Turn off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="80"/>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="80"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="97"/>
+        <source>No timers yet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="97"/>
+        <source>Loading…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="109"/>
+        <source>In the Guide, press Red on a programme to record it, or Green to be reminded. Green here adds a timer by hand.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="225"/>
+        <source>Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="340"/>
+        <source>IPTV</source>
+        <translation type="unfinished">IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="23"/>
+        <location filename="../qml/screens/Timers.qml" line="225"/>
+        <location filename="../qml/screens/Timers.qml" line="226"/>
+        <source>Not recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="225"/>
+        <source>Starting…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="226"/>
+        <source>Nothing recorded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="227"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="229"/>
+        <source>Reminder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="284"/>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="284"/>
+        <source>When</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="285"/>
+        <source>Repeat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="288"/>
+        <source>Space for recordings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="289"/>
+        <source>If the box is in standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="289"/>
+        <source>Wake up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/screens/Timers.qml" line="289"/>
+        <source>Stay in standby</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>TrackPanel</name>
     <message>
         <location filename="../qml/components/TrackPanel.qml" line="22"/>
@@ -7988,6 +9488,59 @@
     <message>
         <location filename="../qml/components/TrackPanel.qml" line="301"/>
         <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TuneText</name>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="10"/>
+        <source>IPTV</source>
+        <translation type="unfinished">IPTV</translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="11"/>
+        <source>Closed for a recording: your IPTV account has no connection left. You can watch satellite, cable or terrestrial channels.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="12"/>
+        <source>It was closed for a recording. Choose the channel again to watch it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="20"/>
+        <source>No free tuner: %1 is being recorded.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="21"/>
+        <source>No free tuner: several recordings are running.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="22"/>
+        <source>No free tuner for this channel right now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="23"/>
+        <source>No tuner of this box is set up for this channel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="24"/>
+        <source>This channel is no longer on air here. A new channel search may help.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="25"/>
+        <source>This channel sends no picture right now.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/TuneText.qml" line="26"/>
+        <source>No signal for this channel.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8132,38 +9685,38 @@
 <context>
     <name>Watch</name>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="62"/>
+        <location filename="../qml/screens/Watch.qml" line="64"/>
         <source>This is the first channel of the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="64"/>
+        <location filename="../qml/screens/Watch.qml" line="66"/>
         <source>Open the channel list to pick a list first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="129"/>
+        <location filename="../qml/screens/Watch.qml" line="134"/>
         <source>The connection dropped. Reconnecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="142"/>
+        <location filename="../qml/screens/Watch.qml" line="147"/>
         <source>Open the channel list to pick a bouquet first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="262"/>
-        <location filename="../qml/screens/Watch.qml" line="280"/>
+        <location filename="../qml/screens/Watch.qml" line="269"/>
+        <location filename="../qml/screens/Watch.qml" line="287"/>
         <source>There is no channel %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="305"/>
+        <location filename="../qml/screens/Watch.qml" line="312"/>
         <source>IPTV channels play on the box only. The PC shows no picture.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/screens/Watch.qml" line="306"/>
+        <location filename="../qml/screens/Watch.qml" line="313"/>
         <source>No live picture on the PC for this channel.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -77,6 +77,7 @@ SHARED = [
     ("KEY_SUBTITLE", "Key_Subtitle", ""),
     ("KEY_PLAY", "Key_MediaPlay", ""),
     ("KEY_PLAYPAUSE", "Key_MediaTogglePlayPause", ""),   # the remote's Pause button
+    ("KEY_PAUSE", "Key_MediaPause", ""),
     ("KEY_STOP", "Key_MediaStop", ""),
     ("KEY_RECORD", "Key_MediaRecord", ""),
     ("KEY_REWIND", "Key_AudioRewind", ""),

@@ -21,6 +21,7 @@ import threading
 import time
 import unicodedata
 from array import array
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from . import iptv_fetch, iptv_xtream, profiles
 from .iptv_m3u import MAX_NAME, STREAM_SCHEMES, _clean
@@ -43,10 +44,19 @@ FREE_RESERVE = 500 * 1024 * 1024  # box memory left free
 HARD_RESERVE = 64 * 1024 * 1024
 LIMITED_FILES = 3  # LISTS_FILE, M3U_FILE and STAGE_FILE, each with its own size_limit()
 MAX_ACCOUNTS = 20
+MAX_CONNECTIONS = 10  # what the user may say for a playlist
 MAX_LOGIN = 200
 MAX_SOURCE = 2048
 DEFAULT_PROFILE = profiles.DEFAULT
 KINDS = ("m3u", "xtream")
+
+
+def connections(kind, reported, own):
+	"""SECURITY-CRITICAL: how many streams of one account may be open together, watching and recording: what the
+	provider reports, or less when the user says so. A playlist reports nothing: 1, or the user's own number."""
+	if kind == "xtream":
+		return max(1, min(reported or 1, own or reported or 1))
+	return max(1, min(own or reported or 1, MAX_CONNECTIONS))
 
 
 class StoreError(Exception):
@@ -155,7 +165,7 @@ CREATE TABLE IF NOT EXISTS accounts (
 	server TEXT, username TEXT, password TEXT, source TEXT,
 	max_connections INTEGER NOT NULL DEFAULT 1, created INTEGER, refreshed INTEGER,
 	status TEXT NOT NULL DEFAULT '', epg_url TEXT NOT NULL DEFAULT '', epg_source TEXT, guide_days INTEGER,
-	insecure INTEGER NOT NULL DEFAULT 0);
+	insecure INTEGER NOT NULL DEFAULT 0, own_connections INTEGER);
 CREATE TABLE IF NOT EXISTS guide_matches (
 	account_id INTEGER NOT NULL, channel_key TEXT NOT NULL, guide_id TEXT NOT NULL,
 	PRIMARY KEY (account_id, channel_key));
@@ -241,6 +251,8 @@ class Store(object):
 			self._db.execute("ALTER TABLE accounts ADD COLUMN guide_days INTEGER")  # files from bridge 0.22
 		if "insecure" not in columns:
 			self._db.execute("ALTER TABLE accounts ADD COLUMN insecure INTEGER NOT NULL DEFAULT 0")  # files from bridge 0.46
+		if "own_connections" not in columns:
+			self._db.execute("ALTER TABLE accounts ADD COLUMN own_connections INTEGER")  # files from bridge 0.75
 		self._attach("lists", self.lists_path)
 		self._attach("m3u", self.m3u_path)
 		self._db.executescript(_SCHEMA_EPG)
@@ -354,6 +366,10 @@ class Store(object):
 		with self._tx() as db:
 			if db.execute("SELECT COUNT(*) FROM accounts").fetchone()[0] >= MAX_ACCOUNTS:
 				raise StoreError("too many accounts")
+			# twice the same subscription would count its connections twice (SECURITY-CRITICAL: the connection rule)
+			if db.execute("SELECT 1 FROM accounts WHERE kind = ? AND server IS ? AND username IS ? AND password IS ? AND source IS ?",
+					(kind, server, username, password, source)).fetchone():
+				raise StoreError("account already there")
 			cur = db.execute("INSERT INTO accounts (name, kind, server, username, password, source, epg_source, created,"
 				" insecure) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (name, kind, server, username, password, source, epg,
 				int(time.time()), 1 if insecure else 0))
@@ -366,19 +382,22 @@ class Store(object):
 		with self._lock:
 			rows = self._db.execute("SELECT id, name, kind, server, password, source, max_connections, created,"
 				" refreshed, status, COALESCE(epg_source, '') || epg_url, epg_source IS NOT NULL AND epg_source != '',"
-				" guide_days, insecure FROM accounts ORDER BY id").fetchall()
+				" guide_days, insecure, own_connections FROM accounts ORDER BY id").fetchall()
 			counts = dict((r[0], r[1:]) for r in self._db.execute(
 				"SELECT account_id, COUNT(*), COUNT(DISTINCT group_name) FROM lists.channels GROUP BY account_id"
 				" UNION ALL SELECT account_id, COUNT(*), COUNT(DISTINCT group_name) FROM m3u.channels GROUP BY account_id"))
 		result = []
-		for (aid, name, kind, server, password, source, max_cons, created, refreshed, status, epg, own_epg, days, insecure) in rows:
+		for (aid, name, kind, server, password, source, max_cons, created, refreshed, status, epg, own_epg, days, insecure, own) in rows:
 			channels, groups = counts.get(aid, (0, 0))
 			result.append({
 				"id": aid, "name": name, "kind": kind,
 				"server": server if kind == "xtream" else None,  # normalized: never holds a login
 				"hasPassword": bool(password),
 				"source": None if kind == "xtream" else ("file" if source.startswith(MEDIA_ROOT + "/") else "link"),
-				"maxConnections": max_cons, "created": created, "refreshed": refreshed,
+				# maxConnections: what counts (watching and recording together); connectionsMax: what the user may choose
+				"maxConnections": connections(kind, max_cons, own),
+				"connectionsMax": max(1, max_cons) if kind == "xtream" else MAX_CONNECTIONS,
+				"created": created, "refreshed": refreshed,
 				"status": status, "hasEpgLink": bool(epg), "channels": channels, "groups": groups,
 				"needsRefresh": channels == 0,
 				# the user's own guide link is never sent back, only whether there is one
@@ -392,13 +411,69 @@ class Store(object):
 		"""Bridge only (refresh, playback): the account's secrets. Never send this to the UI or a log."""
 		with self._lock:
 			row = self._db.execute("SELECT kind, server, username, password, source, epg_source, epg_url, max_connections,"
-				" status, insecure FROM accounts WHERE id = ?", (account_id,)).fetchone()
+				" status, insecure, own_connections FROM accounts WHERE id = ?", (account_id,)).fetchone()
 		if not row:
 			raise StoreError("no such account")
 		info = dict(zip(("kind", "server", "username", "password", "source", "epgSource", "epgUrl", "maxConnections",
-			"status", "insecure"), row))
+			"status", "insecure", "own"), row))
+		info["maxConnections"] = connections(info["kind"], info["maxConnections"], info.pop("own"))
 		info["insecure"] = bool(info["insecure"])
 		return info
+
+	def account_created(self, account_id):
+		"""When the account was added, None when it is not there: a removed account's number can be given again."""
+		with self._lock:
+			row = self._db.execute("SELECT created FROM accounts WHERE id = ?", (account_id,)).fetchone()
+		return (row[0] or 0) if row else None
+
+	def account_of_link(self, link):
+		"""Bridge only: the account a stream link belongs to (it uses one of its connections), or None. By the login in
+		it on the same server; a playlist without one in its address: by the exact link. Never log the link."""
+		try:
+			parts = urlsplit(link)
+			host = (parts.hostname or "").lower()
+		except ValueError:
+			return None
+		if not host:
+			return None
+		words = set(unquote(p) for p in parts.path.split("/")) | set(v for _, v in parse_qsl(parts.query))
+		with self._lock:
+			rows = self._db.execute("SELECT id, kind, server, username, password, source FROM accounts ORDER BY id").fetchall()
+		for account_id, kind, server, user, password, source in rows:
+			try:
+				home = urlsplit(server if kind == "xtream" else source)
+				if (home.hostname or "").lower() != host:
+					continue
+			except ValueError:
+				continue
+			if kind == "m3u":
+				query = dict(parse_qsl(home.query))
+				user, password = query.get("username"), query.get("password")
+			if user and password and user in words and password in words:
+				return account_id
+		with self._lock:
+			row = self._db.execute("SELECT account_id FROM m3u.channels WHERE url = ? ORDER BY account_id LIMIT 1", (link,)).fetchone()
+		return row[0] if row else None
+
+	def set_connections(self, account_id, number):
+		"""SECURITY-CRITICAL: the user's own number of connections, never more than an Xtream provider reports."""
+		with self._tx() as db:
+			self._check_account(db, account_id)
+			kind, reported = db.execute("SELECT kind, max_connections FROM accounts WHERE id = ?", (account_id,)).fetchone()
+			if not 1 <= number <= (max(1, reported) if kind == "xtream" else MAX_CONNECTIONS):
+				raise StoreError("bad number of connections")
+			own = None if kind == "xtream" and number >= reported else number   # follows the provider then
+			db.execute("UPDATE accounts SET own_connections = ? WHERE id = ?", (own, account_id))
+		log.info("account %d: up to %d connections", account_id, number)
+
+	def lower_connections(self, account_id, reported):
+		"""The provider allows fewer than it said at the last refresh: from now on. -> True when that changed what counts.
+		More is only taken over by a refresh."""
+		before = self.login(account_id)["maxConnections"]
+		with self._tx() as db:
+			db.execute("UPDATE accounts SET max_connections = ? WHERE id = ? AND kind = 'xtream' AND max_connections > ?",
+				(reported, account_id, reported))
+		return self.login(account_id)["maxConnections"] < before
 
 	def remove_account(self, account_id):
 		with self._tx() as db:

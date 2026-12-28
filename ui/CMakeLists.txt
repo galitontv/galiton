@@ -20,7 +20,7 @@ qt_add_executable(nonameos
     src/dev/TestScreens.cpp
 )
 
-set_source_files_properties(qml/design/Tokens.qml qml/components/Session.qml qml/components/Notifications.qml qml/components/IconCache.qml PROPERTIES
+set_source_files_properties(qml/design/Tokens.qml qml/components/Session.qml qml/components/Notifications.qml qml/components/IconCache.qml qml/components/TimerBook.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE
 )
 
@@ -56,6 +56,13 @@ qt_add_qml_module(nonameos
         qml/components/Session.qml
         qml/components/Notifications.qml
         qml/components/IconCache.qml
+        qml/components/TimerBook.qml
+        qml/components/TimerMark.qml
+        qml/components/TimerToast.qml
+        qml/components/TuneText.qml
+        qml/components/TimerWindow.qml
+        qml/components/RecordingWindow.qml
+        qml/components/RecordingAsk.qml
         qml/components/NotificationBell.qml
         qml/components/UpdateNotice.qml
         qml/components/NotificationsPanel.qml
@@ -121,6 +128,8 @@ qt_add_qml_module(nonameos
         qml/screens/Apps.qml
         qml/screens/IptvApp.qml
         qml/screens/BoxHealth.qml
+        qml/screens/Timers.qml
+        qml/screens/Recordings.qml
     SOURCES
         src/design/JsonFile.h
         src/design/JsonFile.cpp
@@ -149,6 +158,8 @@ qt_add_qml_module(nonameos
         src/backend/FakeBackend.h
         src/backend/FakeBackend.cpp
         src/backend/FakePlugins.cpp
+        src/backend/FakeTimers.cpp
+        src/backend/FakeRecordings.cpp
         src/backend/FakeIptv.h
         src/backend/FakeIptv.cpp
         src/backend/OpenWebifBackend.h

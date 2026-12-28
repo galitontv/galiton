@@ -228,6 +228,8 @@ void BridgeClient::request(const QString &type, const QVariantMap &params, const
     }
     const int id = m_nextId++;
     QVariantMap msg = params;
+    if (params.contains(QStringLiteral("id")) || params.contains(QStringLiteral("type")))
+        qCWarning(lcBackend) << "Request" << type << "uses a name of the message itself: it is replaced";
     msg.insert(QStringLiteral("type"), type);
     msg.insert(QStringLiteral("id"), id);
     m_pending.insert(id, onReply);

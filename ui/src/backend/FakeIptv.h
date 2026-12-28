@@ -40,7 +40,9 @@ public:
         m_favoriteOrder.clear();
         m_matches.clear();
         m_appliedMatches.clear();
+        recording.clear();
         for (Account &a : m_accounts) {
+            a.connections = 0;
             a.ownGuideLink = false;
             a.guideDays = 0;
         }
@@ -56,6 +58,11 @@ public:
         m_remember = true;
         m_channelPlayers.clear();
     }
+    // The pretend recordings that run, by account (FakeTimers): they count against its connections
+    QHash<int, QVariantList> recording;
+    int connections(int account) const;
+    int playingAccount() const { return m_playing.first; }
+    QString channelName(int account, const QString &key) const;
     // A satellite channel replaced the IPTV stream
     void stopPlaying() { m_playing = qMakePair(0, QString()); }
     // What the pretend box plays, as the bridge's "current" answers it ({} = no IPTV channel)
@@ -69,6 +76,7 @@ private:
         int id = 0;
         QString name, kind, server, source, status, failError;
         int maxConnections = 1;
+        int connections = 0;           // the viewer's own number (0 = none)
         qint64 created = 0, refreshed = 0;
         bool hasEpgLink = false;
         bool ownGuideLink = false;

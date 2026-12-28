@@ -37,6 +37,9 @@ Item {
     // programme and progress inside the tile); app tiles "classic" or "flat" (Flat launcher)
     readonly property bool piconLeft: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "picon"
     readonly property bool flatApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "flat"
+    // "Title inside" (owner, 26 Dec): a larger 16:9 tile with the programme and its progress in it; our own apps
+    // show their symbol alone then, their name is under the tile
+    readonly property bool titleInside: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "title"
     // "Liquid glass" (owner, 13 Dec): the Broadcast infobar's glass card (FocusShine.GlassCard) behind logos and picons
     readonly property bool glassChannels: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "glass"
     readonly property bool glassApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "glass"
@@ -47,14 +50,18 @@ Item {
     readonly property bool darkApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "dark"
     // "Full picture" (owner, 22 Dec): the finished tiles, as the Apps screen always shows them
     readonly property bool fullApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "art"
+    // "Plain colours" (owner, 26 Dec): the Apps screen's tiles, the selected one in a stronger colour; channels
+    // get the same calm colour under their picon or name
+    readonly property bool plainChannels: (Settings.revision >= 0 ? Settings.value("homeChannelTiles", "classic") : "classic") === "plain"
+    readonly property bool plainApps: (Settings.revision >= 0 ? Settings.value("homeAppTiles", "classic") : "classic") === "plain"
     // Channel and app tiles always share one height (owner, 5 Dec): taller with the picon-on-the-left tiles,
-    // which hold their text inside; those are also wider
-    readonly property int tileHeight: piconLeft ? (big ? 210 : 136) : (big ? 180 : 108)
-    readonly property int tileWidth: !apps && piconLeft ? (big ? 560 : 400) : (big ? 400 : 240)
-    // Progress line and one line of text under a tile (app names, classic channel tiles)
-    readonly property int lineRoom: Tokens.spaceXS + 6 + Tokens.spaceXS + Math.ceil(lineMetrics.height)
+    // which hold their text inside; those are also wider. Only the "Title inside" tiles leave the app tiles as they are
+    readonly property int tileHeight: !apps && titleInside ? (big ? 236 : 168) : piconLeft ? (big ? 210 : 136) : (big ? 180 : 108)
+    readonly property int tileWidth: !apps && titleInside ? (big ? 420 : 300) : !apps && piconLeft ? (big ? 560 : 400) : (big ? 400 : 240)
+    // Progress line (inside the tile with "Plain colours") and one line of text under a tile (app names, classic channel tiles)
+    readonly property int lineRoom: (!apps && plainChannels ? 0 : Tokens.spaceXS + 6) + Tokens.spaceXS + Math.ceil(lineMetrics.height)
     // Same sum as the cards' heights, worked out without a card (the row may be empty)
-    readonly property int rowHeight: Tokens.spaceS + tileHeight + (apps || !piconLeft ? lineRoom : 0)
+    readonly property int rowHeight: Tokens.spaceS + tileHeight + (apps || !(piconLeft || titleInside) ? lineRoom : 0)
     height: heading.height + Tokens.spaceXS + rowHeight
 
     Text {
@@ -111,9 +118,11 @@ Item {
             glassEdge: block.glassChannels
             glowEdge: block.glowChannels || block.darkChannels
             darkTile: block.darkChannels
+            plain: block.plainChannels
             now: block.now
             big: block.big
             piconLeft: block.piconLeft
+            titleInside: block.titleInside
             tileWidth: block.tileWidth
             tileHeight: block.tileHeight
         }
@@ -124,9 +133,11 @@ Item {
             glassEdge: block.glassApps
             glowEdge: block.glowApps || block.darkApps
             darkTile: block.darkApps
-            fullArt: block.fullApps
+            fullArt: block.fullApps || block.plainApps
+            plain: block.plainApps
             big: block.big
             flat: block.flatApps
+            symbolOnly: block.titleInside
             tileHeight: block.tileHeight
             app: block.cards[index] || ({})
             moving: focused && list.moving

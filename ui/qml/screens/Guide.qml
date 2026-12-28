@@ -355,14 +355,14 @@ FocusScope {
             font.weight: Tokens.weightLight
             lineHeight: 1.1
         }
-        // Colour keys; Record and Remind come later and say so when pressed.
+        // Colour keys (Record and Remind need the box's timers)
         Row {
             anchors.left: parent.left
             spacing: Tokens.spaceL
             Repeater {
                 model: [
-                    { color: Tokens.keyRed, label: qsTr("Record"), ready: false },
-                    { color: Tokens.keyGreen, label: qsTr("Remind"), ready: false },
+                    { color: Tokens.keyRed, label: qsTr("Record"), ready: TimerBook.loaded },
+                    { color: Tokens.keyGreen, label: qsTr("Remind"), ready: TimerBook.loaded },
                     { color: Tokens.keyYellow, label: qsTr("Lists"), ready: true },
                     { color: Tokens.keyBlue, label: qsTr("+1 day"), ready: true },
                 ]
@@ -547,6 +547,8 @@ FocusScope {
                             readonly property bool focused: line.index === guide.row
                                                             && guide.focusedProgramme.start === modelData.start
                             readonly property bool onNow: modelData.start <= guide.now && guide.now < modelData.end
+                            // The programme has a timer: a small mark in the corner
+                            readonly property var timer: TimerBook.forProgramme(line.modelData.ref, modelData.start, modelData.end)
                             // 4 px gap between neighbours.
                             width: Math.max(0, grid.xOf(modelData.end) - grid.xOf(modelData.start) - 4)
                             x: grid.placeX(modelData.start, width + 4)
@@ -554,10 +556,21 @@ FocusScope {
                             radius: Tokens.radiusM
                             visible: width > 0
                             color: focused ? Tokens.focusRing : onNow ? Tokens.surface2 : Tokens.surfaceSolid
+                            TimerMark {
+                                id: timerMark
+                                visible: block.timer !== null && block.width > 80
+                                anchors.right: parent.right
+                                anchors.rightMargin: 14
+                                anchors.top: parent.top
+                                anchors.topMargin: 12
+                                size: 26
+                                remind: visible && block.timer.kind === "remind"
+                                tone: !remind ? Tokens.rec : block.focused ? Tokens.background : Tokens.accentHi
+                            }
                             Column {
                                 anchors.fill: parent
                                 anchors.leftMargin: Tokens.spaceM
-                                anchors.rightMargin: Tokens.spaceM
+                                anchors.rightMargin: timerMark.visible ? 52 : Tokens.spaceM
                                 anchors.topMargin: Tokens.spaceXS
                                 Text {
                                     anchors.left: parent.left
@@ -735,8 +748,18 @@ FocusScope {
         interval: 5000
     }
 
+    // Record and Remind: asks, and shows the box's answer
+    TimerWindow { id: timerWindow }
+    property alias timerWindow: timerWindow   // the screen tour checks it
+
     Keys.onPressed: (event) => {
         const action = Remote.action(event.key)
+        if (timerWindow.handle(action)) {
+            event.accepted = true
+            return
+        }
+        if (timerWindow.shown)
+            return   // Power and volume go to Main
         if (pickerOpen) {
             if (action === "up" || action === "down")
                 picker.currentIndex = Math.max(0, Math.min(pickerLists.length - 1, picker.currentIndex + (action === "up" ? -1 : 1)))
@@ -772,10 +795,11 @@ FocusScope {
                 Backend.zap(focusedChannel.ref)
                 openScreen("Watch")
             } else if (p.start !== undefined && p.start > now) {
-                showNotice(qsTr("%1 is not available yet.").arg(qsTr("Remind")))
+                timerWindow.openProgramme("remind", focusedChannel, p)
             }
         } else if (action === "red" || action === "green") {
-            showNotice(qsTr("%1 is not available yet.").arg(action === "red" ? qsTr("Record") : qsTr("Remind")))
+            if (focusedChannel.ref)
+                timerWindow.openProgramme(action === "red" ? "record" : "remind", focusedChannel, focusedProgramme)
         } else if (action === "guide") {
             // already here
         } else {

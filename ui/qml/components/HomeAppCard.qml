@@ -20,6 +20,8 @@ Item {
     property bool darkTile: false   // with glowEdge: the "Dark" style
     property bool glowEdge: false   // "Colour glass": no edge light
     property bool fullArt: false   // "Full picture": the finished tile (AppFace)
+    property bool plain: false     // with fullArt, "Plain colours": quiet tiles as on the Apps screen, no edge light
+    property bool symbolOnly: false   // IPTV and Box health: the symbol without the name (it is under the tile)
     readonly property int tileWidth: big ? 400 : 240
     property int tileHeight: big ? 180 : 108
     readonly property int liftRoom: Tokens.spaceS
@@ -47,6 +49,8 @@ Item {
             glowCard: card.glowEdge
             darkCard: card.darkTile
             fullArt: card.fullArt
+            quiet: card.plain
+            symbolOnly: card.symbolOnly
             lit: card.focused
             plateLook: card.flat ? "flat" : ""
             largeLogo: card.flat
@@ -62,7 +66,7 @@ Item {
         // Classic: the liquid glass edge light over the tile (owner, 13 Dec); calmer on the dark backlit tiles
         Loader {
             anchors.fill: parent
-            active: !card.glassEdge && !card.glowEdge && !card.flat
+            active: !card.glassEdge && !card.glowEdge && !card.flat && !card.plain
             sourceComponent: Component {
                 FocusShine.GlassRim { radius: Tokens.radiusM; calm: Tokens.homeTileLook === "backlit" }
             }

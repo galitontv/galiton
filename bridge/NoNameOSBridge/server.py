@@ -13,7 +13,7 @@ from .auth import token_ok
 from .log import get_logger
 
 PORT = 8765
-VERSION = "0.75.0"
+VERSION = "0.76.0"
 AUTH_TIMEOUT = 5
 MAX_HEADER = 8 * 1024
 MAX_FRAME = 512 * 1024  # 200 internet-stream references can pass 64 KB
@@ -34,6 +34,10 @@ CRLF = bytes([13, 10])
 # Power (power.py, bridge 0.31.0): the sleep timer like keys; restarting Enigma2 or the box only the owner.
 # Programme guide (guide_settings.py, bridge 0.43.0): changing the daily update or "Update now" only the owner.
 # My apps (apps.py, bridge 0.33.0): opening a plugin like handover; the plugin list and icons are reads.
+# Timers (timers.py): adding, changing, deleting only the owner; the list is a read (no links in it). Leaving out one
+# recording (takeover.py, timerSkip) too.
+# Recordings (recordings.py): the list and the guide text of one are reads (no paths, no links in them); playing one
+# (recordings_play.py), deleting, restoring, erasing and stopping one (recordings_delete.py) only the owner.
 # Store (store.py, bridge 0.39.1): listing, installing and removing style packages only the owner.
 # Plugins and user feeds (plugins.py): adding, changing, removing and checking feeds, installing and
 # removing plugins only the owner; the plugin list and status are reads.
@@ -44,7 +48,8 @@ STRICT_OWNER = ("handoverRedraw", "securitySet", "updateCheck", "updateInstall",
 	"storeList", "storeInstall", "storeRemove", "storePreview",
 	"iptvAccountAdd", "iptvAccountRemove", "iptvRefresh", "iptvAccountSet", "iptvPlay", "iptvStop",
 	"iptvPlayerSet", "iptvChannelPlayer", "iptvPlayerReset",
-	"guideSettingSet", "guideUpdateNow",
+	"guideSettingSet", "guideUpdateNow", "recordingPlay", "recordingDelete", "recordingRestore", "recordingErase", "recordingStop",
+	"timerAdd", "timerChange", "timerDelete", "timerStop", "timerTurn", "timerSkip",
 	"pluginsFeedAdd", "pluginsFeedSet", "pluginsFeedRemove", "pluginsCheck", "pluginsInstall", "pluginsRemove")
 _GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 

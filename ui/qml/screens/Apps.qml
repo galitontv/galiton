@@ -7,7 +7,8 @@ import NoNameOS
 // Watch) and Home's "Apps". OK opens an app, plugin or module (its Enigma2 screen), uses a skin. Yellow opens
 // the Options sidebar (mockup board D): Open, Add to Home / Remove from Home. "On Home" apps are the favourite
 // apps of Home's apps row.
-// Everything this box has, as tiles in a grid, over darkened live TV (ScreenFrame "dimmed", Tokens.liveDim).
+// Everything this box has, as tiles in a grid, over darkened live TV (ScreenFrame "dimmed", Tokens.liveDim),
+// or on two plain tones (Settings "appsScreen": "classic" = "Live TV" / "solid" = "Calm").
 // DECISIONS "Apps screen: My apps and one Store" (mockup page B): the sidebar lists what is on the box, then
 // one Store entry; no name appears twice.
 // - My apps: All, NoNameOS apps, Enigma2 plugins, Infobars (key "looks"), Modules
@@ -898,11 +899,47 @@ FocusScope {
     readonly property int pinnedCount: Settings.revision >= 0 && pinRevision >= 0
         ? ourItems.filter(r => isOn(r)).length + pluginItems.filter(r => isOn(r)).length : 0
 
+    // Settings > Interface > Apps screen, per profile. Both have the quiet tiles and the pin
+    readonly property bool solid: (Settings.revision >= 0 ? Settings.value("appsScreen", "classic") : "classic") === "solid"
+    // "Calm" ("solid"): two plain tones (owner, 26 Dec; docs/mockups/apps-background-1.png): the sidebar is a surface of its own, from top
+    // to bottom; the tiles sit on the darker one. Nothing shows through.
+    readonly property int gridLeft: Tokens.safeX + (searching ? searchPanel.width : rail.width) + Tokens.spaceXL   // the tiles' and the title's edge
+    readonly property color barColour: Qt.tint(Tokens.background, Tokens.withAlpha(Tokens.surfaceSolid, 0.85))
+    Rectangle {
+        visible: page.solid
+        anchors.left: railPanel.right
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        color: Qt.tint(Tokens.background, Tokens.withAlpha(Tokens.surfaceSolid, 0.5))
+    }
+    Rectangle {
+        id: railPanel
+        visible: page.solid
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        width: page.gridLeft - Tokens.spaceL
+        color: Qt.tint(Tokens.surfaceSolid, Tokens.withAlpha(Tokens.surface2, 0.5))
+    }
+    Text {   // over the tiles, on the logo's line
+        id: pageTitle
+        visible: page.solid
+        anchors.left: parent.left
+        anchors.leftMargin: page.gridLeft
+        y: Tokens.safeY + (frame.body.y - Tokens.safeY - Tokens.spaceL - Tokens.spaceS - height) / 2
+        text: qsTr("Apps")
+        color: Tokens.textPrimary
+        font.family: Tokens.fontFamily
+        font.pixelSize: Tokens.textSubtitle
+        font.weight: Tokens.weightSemibold
+    }
+
     ScreenFrame {
         id: frame
         anchors.fill: parent
-        title: qsTr("Apps")
-        background: "dimmed"
+        title: page.solid ? "" : qsTr("Apps")   // "Calm" draws its background and title above
+        background: page.solid ? "none" : "dimmed"
         status: page.optionsOpen ? "" : qsTr("%n app(s) · %1 on Home", "", page.ourItems.length + page.pluginItems.length).arg(page.pinnedCount)
         hints: []
 
@@ -924,6 +961,7 @@ FocusScope {
                     leftPadding: Tokens.spaceM
                     rightPadding: Tokens.spaceM
                     height: 40
+                    bottomPadding: 14   // the selected row's frame would cover the tails of Arabic letters
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignLeft
                     elide: Text.ElideRight
@@ -970,8 +1008,8 @@ FocusScope {
                                 anchors.fill: parent
                                 radius: Tokens.radiusM
                                 visible: cat.selected
-                                color: Tokens.surface2
-                                border.width: cat.focused ? 0 : 1
+                                color: page.solid ? Qt.hsla(Tokens.accent.hslHue, 0.36, 0.3, 1) : Tokens.surface2   // solid: as bright as the tiles (AppFace.quietColour)
+                                border.width: cat.focused || page.solid ? 0 : 1
                                 border.color: Qt.rgba(Tokens.accentHi.r, Tokens.accentHi.g, Tokens.accentHi.b, 0.35)
                             }
                             // The category's icon (icons never mirror, so a plain Item places it)
@@ -985,7 +1023,7 @@ FocusScope {
                                 AppIcon {
                                     anchors.fill: parent
                                     kind: cat.icon
-                                    tone: cat.selected ? Tokens.accentHi : Tokens.textSecondary
+                                    tone: !cat.selected ? Tokens.textSecondary : page.solid ? Tokens.textPrimary : Tokens.accentHi
                                 }
                             }
                             Text {
@@ -1010,7 +1048,7 @@ FocusScope {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: cat.store ? 0 : implicitWidth
                                 text: String(cat.modelData.count)
-                                color: cat.selected ? Tokens.accentHi : Tokens.textSecondary
+                                color: !cat.selected ? Tokens.textSecondary : page.solid ? Tokens.textPrimary : Tokens.accentHi
                                 font.family: Tokens.fontFamily
                                 font.pixelSize: Tokens.textBody
                             }
@@ -1042,17 +1080,22 @@ FocusScope {
                 readonly property int pad: 24
                 readonly property real tileWidth: (width - 2 * pad - (page.columns - 1) * 36) / page.columns
                 readonly property real smallTileWidth: (width - 2 * pad - (page.pluginColumns - 1) * 36) / page.pluginColumns
+                readonly property int glassTileHeight: Math.round(smallTileWidth * 0.54)   // "Calm": clear glass, the name is in the tile
                 readonly property int smallTileHeight: Math.round(smallTileWidth * 0.45)   // Home's small app tile (240 x 108): the same shape
 
                 delegate: Item {
                     id: lineItem
                     required property var modelData
                     required property int index
+                    // Our apps and the plugins need no line under their name, unless one is switched off
+                    readonly property bool nameOnly: modelData.kind === "tiles" && Settings.revision >= 0
+                        && modelData.items.every(row => (row.kind === "app" || row.kind === "plugin") && !page.isDisabled(row))
                     width: ListView.view.width   // ListView puts delegates at x 0: the side room is inside (grid.pad)
                     height: modelData.kind === "header" ? 64 + (index > 0 ? Tokens.spaceM : 0)
                           : modelData.kind === "tiles" && modelData.items[0] && modelData.items[0].kind === "infobar" ? 120 + 12 + 30 + 28
                           : modelData.kind === "tiles" && modelData.items[0] && page.smallKind(modelData.items[0].kind)
-                            ? grid.smallTileHeight + 12 + 34 + 30 + 34
+                            ? (lineItem.nameOnly && page.solid ? grid.glassTileHeight + 12 + 28
+                               : grid.smallTileHeight + 12 + 34 + 30 + 34 - (lineItem.nameOnly ? 26 : 0))
                           : modelData.kind === "tiles" ? 150 + 12 + 34 + 30 + 34
                           : modelData.kind === "chips" ? 96
                           : modelData.kind === "filters" ? 84
@@ -1545,6 +1588,7 @@ FocusScope {
                                 readonly property bool on: Settings.revision >= 0 && page.pinRevision >= 0 && page.isOn(modelData)
                                 readonly property bool disabled: Settings.revision >= 0 && page.isDisabled(modelData)
                                 readonly property bool dimmed: disabled
+                                readonly property bool pinned: on && !disabled && (modelData.kind === "app" || modelData.kind === "plugin")
                                 // An infobar style is a banner the width of the grid (InfobarBanner)
                                 readonly property bool banner: modelData.kind === "infobar"
                                 readonly property bool more: modelData.kind === "more"
@@ -1556,6 +1600,7 @@ FocusScope {
                                                                  || (modelData.kind === "app" && ["iptv", "health"].indexOf(modelData.icon) >= 0)
                                 // My apps tiles (our apps, skins, modules too): the same size, each its own design (owner, 8 Dec)
                                 readonly property bool small: page.smallKind(modelData.kind)
+                                readonly property bool clearGlass: page.solid && homeTile && lineItem.nameOnly   // "Calm" only (owner, 27 Dec)
                                 width: banner ? (grid.width - 2 * grid.pad - 48 - 36) / 2   // two per line, room for the focus growth
                                      : small ? grid.smallTileWidth : grid.tileWidth
                                 height: (small ? grid.smallTileHeight : 150) + 12 + 34 + 30
@@ -1564,8 +1609,9 @@ FocusScope {
                                 Focusable {
                                     id: lift
                                     width: parent.width
-                                    height: tile.banner ? 120 : tile.small ? grid.smallTileHeight : 150
+                                    height: tile.banner ? 120 : tile.clearGlass ? grid.glassTileHeight : tile.small ? grid.smallTileHeight : 150
                                     focused: tile.focused
+                                    showRing: !tile.clearGlass
                                     radius: tile.flat ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
                                     focusScale: tile.homeTile ? 1.06 : Tokens.focusScale
                                     opacity: tile.dimmed && !tile.focused ? 0.55 : 1
@@ -1603,7 +1649,10 @@ FocusScope {
                                         item: tile.banner || tile.more ? ({}) : tile.modelData.kind === "fplugin"
                                               ? ({ kind: "plugin", title: tile.modelData.title }) : tile.modelData
                                         colorIndex: plugins.colorIndex(tile.modelData.title || "", Tokens.logoColors.length)
-                                        fullArt: !tile.flat   // always Full picture, whatever Home's style says (owner, 22 Dec)
+                                        fullArt: !tile.flat
+                                        quiet: tile.homeTile   // plain colours, the selected one stronger (owner, 26 Dec)
+                                        clearGlass: tile.clearGlass
+                                        lit: tile.focused
                                         homeFinish: tile.flat || (tile.homeTile && tile.modelData.kind === "plugin")   // our apps draw their own background
                                         plateLook: tile.flat ? "flat" : ""
                                         largeLogo: tile.flat
@@ -1620,11 +1669,69 @@ FocusScope {
                                             item.inUse = Qt.binding(() => tile.on && Session.storeJob(tile.modelData.key || "") === "")
                                         }
                                     }
+                                    // On Home: a small pin in the corner instead of the words under every tile
+                                    // (owner, 26 Dec); the bottom bar says it for the selected one
+                                    Rectangle {
+                                        visible: tile.pinned
+                                        anchors.top: parent.top
+                                        anchors.right: parent.right
+                                        anchors.margins: 8
+                                        width: 28
+                                        height: 28
+                                        radius: 14
+                                        color: Tokens.withAlpha(Tokens.background, tile.clearGlass ? 0 : 0.55)
+                                        opacity: tile.clearGlass ? 0.5 : 1
+                                        AppIcon {
+                                            anchors.centerIn: parent
+                                            width: 18
+                                            height: 18
+                                            kind: "pin"
+                                            tone: Tokens.textPrimary
+                                        }
+                                    }
                                     // The shine of the focused tile: one, only while focused, never animated
                                     FocusShine {
                                         anchors.fill: parent
                                         radius: tile.flat ? Tokens.radiusS : tile.homeTile ? Tokens.radiusM : Tokens.radiusL
-                                        active: tile.focused
+                                        active: tile.focused && !tile.clearGlass
+                                    }
+                                    // Clear glass, the selected tile: a thin accent frame, light from above, a spark on the lower edge
+                                    Loader {
+                                        anchors.fill: parent
+                                        active: tile.focused && tile.clearGlass
+                                        sourceComponent: Item {
+                                            Rectangle {
+                                                anchors.fill: parent
+                                                radius: Tokens.radiusM
+                                                border.width: 2
+                                                border.color: Tokens.accentHi
+                                                gradient: Gradient {
+                                                    GradientStop { position: 0; color: Tokens.withAlpha(Tokens.accent, 0.3) }
+                                                    GradientStop { position: 0.55; color: Tokens.withAlpha(Tokens.accent, 0) }
+                                                }
+                                            }
+                                            RectangularShadow {
+                                                anchors.horizontalCenter: parent.horizontalCenter
+                                                y: parent.height - 3
+                                                width: parent.width * 0.34
+                                                height: 4
+                                                radius: 2
+                                                blur: 30
+                                                color: Tokens.withAlpha(Tokens.accentHi, 0.9)
+                                            }
+                                            Rectangle {
+                                                anchors.horizontalCenter: parent.horizontalCenter
+                                                y: parent.height - 3
+                                                width: parent.width * 0.66
+                                                height: 3
+                                                gradient: Gradient {
+                                                    orientation: Gradient.Horizontal
+                                                    GradientStop { position: 0; color: Tokens.withAlpha(Tokens.accentHi, 0) }
+                                                    GradientStop { position: 0.5; color: Tokens.textPrimary }
+                                                    GradientStop { position: 1; color: Tokens.withAlpha(Tokens.accentHi, 0) }
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                                 Text {
@@ -1638,7 +1745,7 @@ FocusScope {
                                     // "Get more in the Store" and module names on two lines (owner, 8 Dec)
                                     wrapMode: tile.more || tile.modelData.kind === "module" ? Text.Wrap : Text.NoWrap
                                     maximumLineCount: tile.more || tile.modelData.kind === "module" ? 2 : 1
-                                    visible: !tile.banner   // the banner shows its name
+                                    visible: !tile.banner && !tile.clearGlass   // the banner and the glass tile show their name
                                     text: tile.modelData.title || ""
                                     color: tile.focused ? Tokens.textPrimary : Qt.lighter(Tokens.textSecondary, 1.2)
                                     font.family: Tokens.fontFamily
@@ -1651,7 +1758,7 @@ FocusScope {
                                     anchors.topMargin: tile.banner ? (tile.focused ? 12 + Tokens.spaceXS : 12) : 2
                                     spacing: Tokens.spaceXS
                                     // a banner in use says so with its corner badge
-                                    visible: stateLabel.text !== "" && !(tile.banner && tile.on && Session.storeJob(tile.modelData.key || "") === "")
+                                    visible: stateLabel.text !== "" && !tile.pinned && !(tile.banner && tile.on && Session.storeJob(tile.modelData.key || "") === "")
                                     TickMark {
                                         anchors.verticalCenter: parent.verticalCenter
                                         visible: tile.on && !tile.disabled
@@ -1690,11 +1797,11 @@ FocusScope {
     Rectangle {
         id: details
         visible: page.installMode === ""   // the install dialog has its own keys line
-        anchors.left: parent.left
+        anchors.left: parent.left   // the whole width, under the sidebar too (owner, 26 Dec)
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: 108
-        color: Qt.rgba(Tokens.surfaceSolid.r, Tokens.surfaceSolid.g, Tokens.surfaceSolid.b, 0.94)
+        color: page.solid ? page.barColour : Qt.rgba(Tokens.surfaceSolid.r, Tokens.surfaceSolid.g, Tokens.surfaceSolid.b, 0.94)
         readonly property var item: page.current
         readonly property bool hasItem: !page.inRail && item.kind !== undefined
         readonly property bool chip: hasItem && item.kind === "chip"
@@ -1716,6 +1823,8 @@ FocusScope {
             width: 104
             height: full ? 47 : 64   // a full picture keeps its tile's shape
             fullArt: !homeFinish
+            quiet: true   // as its tile
+            clearGlass: page.solid
             radius: Tokens.radiusS
             iconSize: 34
             item: !details.hasItem ? ({}) : details.item.kind === "fplugin" ? ({ kind: "plugin", title: details.item.title }) : details.item
@@ -1811,6 +1920,8 @@ FocusScope {
                 width: 300
                 height: full ? 135 : 180
                 fullArt: true
+                quiet: true
+                clearGlass: page.solid
                 iconSize: 78
                 item: sidebar.item
                 colorIndex: plugins.colorIndex(sidebar.item.title || "", Tokens.logoColors.length)

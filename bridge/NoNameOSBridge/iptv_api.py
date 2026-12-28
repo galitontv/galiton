@@ -15,7 +15,7 @@ import sqlite3
 import threading
 import time
 
-from . import iptv_daily, iptv_e2guide, iptv_epg, iptv_fetch, iptv_m3u, iptv_picons, iptv_play, iptv_store, iptv_xtream, profiles, resume
+from . import iptv_daily, iptv_e2guide, iptv_epg, iptv_fetch, iptv_m3u, iptv_picons, iptv_play, iptv_record, iptv_store, iptv_xtream, profiles, resume
 from .log import get_logger
 
 log = get_logger("iptv")
@@ -140,6 +140,7 @@ def _the_player():
 				serviceapp=iptv_play.serviceapp_installed(),  # else GStreamer only, with a warning
 				choices=iptv_play.Choices(_main_store().flash_dir))
 		_player.on_open = _watch_start
+		_player.recording = lambda account: len(iptv_record.holders(account))
 	return _player
 
 
@@ -308,8 +309,13 @@ def account_set(msg):
 	insecure (accept the provider's certificate as it is). Only the UI holding the remote (a guide link
 	makes the box connect to a typed address)."""
 	account = _account(msg)
-	if "epg" not in msg and "guideDays" not in msg and "insecure" not in msg:
+	if "epg" not in msg and "guideDays" not in msg and "insecure" not in msg and "connections" not in msg:
 		raise BadRequest("nothing to change")
+	if "connections" in msg:   # SECURITY-CRITICAL: how many streams may be open together
+		number = msg["connections"]
+		if not isinstance(number, int) or isinstance(number, bool):
+			raise BadRequest("bad number of connections")
+		_main_store().set_connections(account, number)
 	if "insecure" in msg and not isinstance(msg["insecure"], bool):
 		raise BadRequest("bad insecure")
 	epg = iptv_store.Store.KEEP
@@ -409,6 +415,8 @@ def account_remove(msg):
 	with _lock:
 		if _state["job"] == account:
 			return {"error": "busy"}
+	if iptv_record.holders(account):
+		return {"error": "recording now"}  # its timers stay; what is still to come cannot record then ("gone")
 	if _player is not None and _player.current and _player.current[0] == account:
 		_player.stop()  # its stream goes with it
 	_main_store().remove_account(account)
@@ -461,13 +469,43 @@ def play(msg):
 	if info is None:
 		store.login(account)  # "no such account" first
 		raise BadRequest("no such channel")
+	busy = iptv_record.refusal(account)   # SECURITY-CRITICAL: the recordings that use its connections
+	if busy:
+		log.info("account %d: play refused, recordings use its connections", account)
+		return busy   # the UI offers to stop one; what plays stays
 	reply = _the_player().play(account, key, info["name"], purpose)
 	resume.note_iptv(account, key)  # the last channel, played again after a reboot (never the link)
 	return reply
 
 
+def watching():
+	"""(account, key) of our stream on the main picture, also one that waits for its reconnect, or None."""
+	return _player.playing() if _player is not None else None
+
+
+def close_for_recording(account):
+	"""SECURITY-CRITICAL (iptv_record.py): a recording of this account needs the connection: our stream closes first,
+	and the UIs are told why. -> False when none of ours is open on it."""
+	found = watching()
+	if found is None or found[0] != account:
+		return False
+	_player.stop()
+	if _broadcast:
+		_broadcast({"type": "event", "event": "iptvEnded", "account": found[0], "key": found[1], "why": "recording"})
+	return True
+
+
+def set_aside():
+	"""A recording is about to play (recordings_play.py): our stream is closed first. -> (account, key) to give
+	to play_last afterwards, or None when none of ours plays."""
+	found = _player.playing() if _player is not None else None
+	if _player is not None:
+		_player.stop()   # also one that waits for its reconnect
+	return found
+
+
 def play_last(account, key):
-	"""SECURITY-CRITICAL: resume.py at start. The same checks as iptvPlay (account exists and is not
+	"""SECURITY-CRITICAL: resume.py at start, and after a recording. The same checks as iptvPlay (account exists and is not
 	expired, connection limit, channel still in the list). -> None when it plays, or a short reason."""
 	try:
 		store = _main_store()

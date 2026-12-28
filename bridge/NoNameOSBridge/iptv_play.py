@@ -59,7 +59,7 @@ RECONNECT_GAP_S = 30
 VDEC_FILE = "/proc/msp/vdec00"
 STALL_S = 10
 _PICTURES = re.compile(r"VFMW->VPSS\s+AcquireFrame\(Try/OK\)\s*:\s*\d+/(\d+)")
-PURPOSES = ("main",)  # PiP or recording would be new purposes, each counted against the limit
+PURPOSES = ("main",)  # PiP would be a new purpose, counted against the limit; recordings: Player.recording
 
 
 def picture_count(path=VDEC_FILE):
@@ -295,6 +295,7 @@ class Player(object):
 		self.events = {}  # (account, key) -> [(clock time, what, player)], the last MAX_EVENTS; never a link or a name
 		self.on_open = None  # called after every stream that opened (iptv_api: the start check timer)
 		self.end_why = "end"  # why the last stream we closed went: "end" (it ended) or "start" (it never played)
+		self.recording = lambda account: 0  # connections held by recordings (iptv_record.py): they count too
 
 	def _limit(self, account):
 		limit = self.store.login(account).get("maxConnections") or 1
@@ -374,6 +375,9 @@ class Player(object):
 		if held >= self._limit(account):
 			log.warning("account %d: connection limit reached", account)
 			raise PlayError("connection limit for this account")
+		if held + self.recording(account) >= self._limit(account):
+			log.info("account %d: play refused, recordings use its connections", account)
+			raise PlayError("recording")
 		url = self.store.stream_target(account, key)  # the only place the link is read; "no such channel"
 		if _player is None:
 			player, switch = self._first(account, key)

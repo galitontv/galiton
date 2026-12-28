@@ -13,6 +13,8 @@ Window {
 
     property bool showGuides: false
     property alias updateNotice: updateNotice   // the screen tour checks it
+    property alias recordingAsk: recordingAsk   // the same
+    readonly property alias tuneMessage: tuneText.text
     // Screen shown now: a file name from qml/screens without ".qml".
     property string screenName: startScreen()
     // Apps and Settings are prepared once in the background a few seconds after the start, so opening them the
@@ -204,8 +206,19 @@ Window {
             anchors.topMargin: Tokens.safeY + 90   // under the clock, where screens leave room
             text: Backend.unreachable
                   ? qsTr("Cannot reach the box. Check that it is switched on and connected to the network. Trying again…")
-                  : liveVideo.problem
+                  : liveVideo.problem || (tuneText.shown ? tuneText.text : "")
             opacity: shell.opacity
+        }
+
+        // On live TV and Home as long as it is true; anywhere else for a moment, so it never covers a page
+        TuneText {
+            id: tuneText
+            readonly property bool shown: ["Watch", "Home"].includes(window.screenName) || (window.screenName !== "Setup" && tuneTimer.running)
+            onTextChanged: if (text) tuneTimer.restart()
+        }
+        Timer {
+            id: tuneTimer
+            interval: 10000
         }
 
         // Result of the export key, for a few seconds (Settings shows its own).
@@ -221,6 +234,29 @@ Window {
         Timer {
             id: exportTimer
             interval: 8000
+        }
+
+        // A recording or a reminder has just started (bridge "timerStarted"): a small line instead of Enigma2's box
+        TimerToast {
+            id: timerNotice
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: Tokens.safeY
+            opacity: shell.opacity
+            Connections {
+                target: Backend
+                function onTimerStarted(kind, name, channel) {
+                    timerNotice.show(kind === "remind" ? qsTr("Reminder: switched to %1").arg(TimerBook.own(channel)) + (name && name !== channel ? "\n" + TimerBook.own(name) : "")
+                                                       : qsTr("Recording started") + "\n" + TimerBook.own(name || channel), kind === "remind")
+                }
+                // Enigma2 needed the tuner; and an IPTV recording that gets no data
+                function onTvSwitched(name, channel) {
+                    timerNotice.show(qsTr("The TV switched to %1 for a recording").arg(TimerBook.own(channel)) + "\n" + TimerBook.own(name || channel), false)
+                }
+                function onRecordingProblem(why, name, channel) {
+                    timerNotice.show(qsTr("Not recording: %1").arg(TimerBook.own(name || channel)) + "\n" + TimerBook.problemText(why), false)
+                }
+            }
         }
 
         // Sleep timer: a minute before the box goes to standby (bridge "sleepTimerSoon")
@@ -291,6 +327,7 @@ Window {
             id: updateNotice
             quiet: window.screenName === "Watch" && !!screen.item && screen.item.pictureOnly === true && !Backend.unreachable
                    && !handover.active && !handoverStuck.active && !sharpnessKeep.active && !pictureSafety.active && !standbyLayer.active
+                   && !recordingAsk.active
             opacity: shell.opacity
         }
 
@@ -376,6 +413,15 @@ Window {
             id: pictureSafety
             anchors.fill: parent
             onActiveChanged: active ? forceActiveFocus() : shell.forceActiveFocus()
+        }
+
+        // An IPTV channel that recordings leave no room for, and the word before a recording takes the TV
+        RecordingAsk {
+            id: recordingAsk
+            anchors.fill: parent
+            onActiveChanged: active ? forceActiveFocus() : (handover.active ? handover : handoverStuck.active ? handoverStuck
+                                                            : pictureSafety.active ? pictureSafety : shell).forceActiveFocus()
+            onSay: (text) => timerNotice.show(text, false)
         }
 
         StandbyLayer {

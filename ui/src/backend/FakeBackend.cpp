@@ -109,6 +109,7 @@ FakeBackend::FakeBackend(bool large, QObject *parent)
     });
 
     m_current = favourites.first();
+    makeTimers();
     qCInfo(lcBackend) << "FakeBackend ready:" << m_bouquets.size() << "bouquets,"
                       << m_channels.size() << "channels";
 }
@@ -362,6 +363,8 @@ void FakeBackend::endHandover()
     qCInfo(lcBackend) << "Handover ended, back from" << m_handover;
     if (m_handover == QLatin1String("scan") || m_handover == QLatin1String("manualscan"))
         m_scanned = true;   // the scan step then shows channels found
+    if (m_handover == QLatin1String("player"))
+        m_stoppedAt[m_playedRecording] += 600;   // ten minutes watched
     m_handover.clear();
     emit handoverChanged();
 }

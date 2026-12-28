@@ -44,7 +44,48 @@ FocusScope {
         const found = Styles.revision >= 0 ? Styles.find("infobar", style) : ({})
         if (found.id && !found.builtin && Session.styleText(found.descriptions) !== "")
             return Session.styleText(found.descriptions)
-        return qsTr("Minimal keeps the familiar compact information. Detailed adds picture and reception information. Unified groups channel, programme and reception information in one card. Broadcast shows a large channel number, the transponder and signal bars. More styles are in Apps > Store.")
+        return qsTr("What the infobar shows when you change channel. More styles are in Apps > Store.")
+    }
+    // Help as a short introduction, then the options with a few words each (owner, 27 Dec): [{ name, text }].
+    // The help panel shows the names in bold, the one in use in the accent colour.
+    function infobarStyleOptions(style) {
+        const found = Styles.revision >= 0 ? Styles.find("infobar", style) : ({})
+        if (infobarMore || (found.id && !found.builtin))   // a store style describes itself
+            return []
+        const words = {
+            minimal: qsTr("the essentials, compact"),
+            detailed: qsTr("adds picture and reception details"),
+            unified: qsTr("everything in one card"),
+            broadcast: qsTr("large channel number, transponder, signal bars")
+        }
+        return infobarStyles.filter(id => words[id]).map(id => ({ name: infobarStyleName(id), text: words[id] }))
+    }
+    function homeChannelTilesOptions() {
+        const words = {
+            classic: qsTr("logo on the tile, programme below"),
+            title: qsTr("larger, programme inside"),
+            picon: qsTr("programme beside it"),
+            glass: qsTr("see-through with a light edge"),
+            glow: qsTr("glass with the channel's colour"),
+            dark: qsTr("charcoal, in colour when selected"),
+            plain: qsTr("one calm colour")
+        }
+        return homeChannelTileChoices.map(id => ({ name: homeChannelTilesName(id), text: words[id] }))
+    }
+    function homeAppTilesOptions() {
+        const words = {
+            classic: qsTr("logo on a tile in the app's colour"),
+            art: qsTr("a finished picture for each app"),
+            flat: qsTr("one flat colour, larger logo"),
+            glass: qsTr("see-through with a light edge"),
+            glow: qsTr("glass with the app's colour"),
+            dark: qsTr("charcoal, in colour when selected"),
+            plain: qsTr("one calm colour")
+        }
+        return homeAppTileChoices.map(id => ({ name: homeAppTilesName(id), text: words[id] }))
+    }
+    function appsScreenName(style) {
+        return style === "solid" ? qsTr("Calm", "Apps screen style") : qsTr("Live TV", "Apps screen style")
     }
     readonly property var logoStyles: ["plain", "white", "plate", "dark", "graphite", "terracotta"]
     function logoStyleName(style) {
@@ -107,16 +148,22 @@ FocusScope {
     }
     // Home's tile styles (DECISIONS "Home channel tiles with the picon on the left"), per profile
     // "glass" (owner, 13 Dec): the Broadcast infobar's liquid glass card (FocusShine.GlassCard)
-    readonly property var homeChannelTileChoices: ["classic", "picon", "glass", "glow", "dark"]
+    readonly property var homeChannelTileChoices: ["classic", "title", "picon", "glass", "glow", "dark", "plain"]
     function homeChannelTilesName(style) {
+        if (style === "plain")
+            return qsTr("Plain colours")
+        if (style === "title")
+            return qsTr("Title inside")
         if (style === "dark")
             return qsTr("Dark")
         if (style === "glow")
             return qsTr("Colour glass")
         return style === "picon" ? qsTr("Picon on the left") : style === "glass" ? qsTr("Liquid glass") : qsTr("Classic")
     }
-    readonly property var homeAppTileChoices: ["classic", "art", "flat", "glass", "glow", "dark"]
+    readonly property var homeAppTileChoices: ["classic", "art", "flat", "glass", "glow", "dark", "plain"]
     function homeAppTilesName(style) {
+        if (style === "plain")
+            return qsTr("Plain colours")
         if (style === "art")
             return qsTr("Full picture")
         if (style === "dark")
@@ -214,7 +261,8 @@ FocusScope {
                         help: resolutionHelp(av) })
             if (sharpnessOffered)
                 list.push({ cat: "picture", group: picture, kind: "choice", key: "uiResolution", label: qsTr("Interface sharpness"),
-                            help: sharpnessHelp() })
+                            help: qsTr("How sharp menus and text look on a 4K TV. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself."),
+                            options: sharpnessOptions() })
             list.push({ cat: "picture", group: picture, kind: "choice", key: "videorate", label: qsTr("Refresh rate"),
                         help: qsTr("50 Hz suits European channels, 60 Hz American ones. \"Follow the programme\" switches with each channel. Also confirmed with OK.") })
             if (av.aspect)
@@ -284,9 +332,14 @@ FocusScope {
         if (playerOffered) {
             const iptv = qsTr("IPTV playback")
             list.push({ cat: "channels", group: iptv, kind: "choice", key: "iptvPlayerMode", label: qsTr("Player"),
-                        help: qsTr("Automatic plays each internet channel with GStreamer and switches once to exteplayer3 when the channel does not start. Pick one player to use it for every channel, without switching. A player you pick for one channel (Green while you watch it) goes first.") })
+                        help: qsTr("What plays your internet channels. A player you pick for one channel (Green while you watch it) goes first."),
+                        options: [{ name: playerModeName("auto"), text: qsTr("GStreamer, then exteplayer3 if a channel does not start") },
+                                  { name: playerModeName("gst"), text: qsTr("for every channel, no switching") },
+                                  { name: playerModeName("exte"), text: qsTr("for every channel, no switching") }] })
             list.push({ cat: "channels", group: iptv, kind: "choice", key: "iptvRemember", label: qsTr("Remember per channel"),
-                        help: qsTr("On: a channel keeps the player that worked for it, or the one you picked, also after a restart. Off: every channel starts with the setting above.") })
+                        help: qsTr("Whether a channel keeps the player that worked for it, or the one you picked."),
+                        options: [{ name: qsTr("On"), text: qsTr("kept, also after a restart") },
+                                  { name: qsTr("Off"), text: qsTr("every channel starts with the setting above") }] })
             list.push({ cat: "channels", group: iptv, kind: "action", key: "iptvPlayersReset", confirm: true, label: qsTr("Reset all channels"),
                         help: qsTr("Every channel goes back to the setting above. The players kept for channels are forgotten.") })
         }
@@ -302,14 +355,23 @@ FocusScope {
         list.push({ cat: "interface", kind: "choice", key: "homeRows", label: qsTr("Home rows"),
                     help: qsTr("Which rows Home shows under the programme: two of Favourites, Recently watched and Apps, or one of them alone. Apps shows the apps you add to Home from Apps (Yellow).") })
         list.push({ cat: "interface", kind: "choice", key: "homeChannelTiles", label: qsTr("Home channel tiles"),
-                    help: qsTr("How channels look in Home's rows. Classic shows the logo or name on the tile with the programme under it. Picon on the left puts the logo on the left and the name, programme and progress inside the tile. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the channel's colour. Dark is a quiet charcoal tile that shows its colour while selected.") })
+                    help: qsTr("How channels look in Home's rows. The channels stay the same, only their look changes."),
+                    options: homeChannelTilesOptions() })
         list.push({ cat: "interface", kind: "choice", key: "homeAppTiles", label: qsTr("Home app tiles"),
-                    help: qsTr("How apps look in Home's Apps row. Full picture gives each app a finished picture, as on the Apps screen. Flat launcher gives each app one flat colour and a larger logo. Liquid glass puts the logo on a see-through glass tile with a light edge. Colour glass adds a soft light in the app's colour. Dark is a quiet charcoal tile that shows its colour while selected.") })
+                    help: qsTr("How apps look in Home's Apps row. The apps stay the same, only their look changes."),
+                    options: homeAppTilesOptions() })
+        list.push({ cat: "interface", kind: "choice", key: "appsScreen", label: qsTr("Apps screen"),
+                    help: qsTr("How your apps look on the Apps screen, and what is behind them."),
+                    options: [{ name: appsScreenName("classic"), text: qsTr("coloured tiles over the darkened TV picture") },
+                              { name: appsScreenName("solid"), text: qsTr("glass tiles on a quiet, even background") }] })
         list.push({ cat: "interface", kind: "choice", key: "infobarStyle", label: qsTr("Infobar style"),
-                    help: infobarStyleHelp(Settings.value("infobarStyle", "broadcast")) })
+                    help: infobarStyleHelp(Settings.value("infobarStyle", "broadcast")),
+                    options: infobarStyleOptions(Settings.value("infobarStyle", "broadcast")) })
         if (Language.rtl)   // only Arabic mirrors the infobar
             list.push({ cat: "interface", kind: "choice", key: "infobarDirection", label: qsTr("Infobar direction"),
-                        help: qsTr("Follow the language mirrors the infobar for Arabic. Left to right keeps the picon on the left and the titles reading from the left, which suits guides written in Latin letters. The labels stay in Arabic.") })
+                        help: qsTr("Where the picon and the titles of the infobar start. The labels stay in Arabic."),
+                        options: [{ name: qsTr("Follow the language"), text: qsTr("mirrored for Arabic") },
+                                  { name: qsTr("Left to right"), text: qsTr("picon on the left, for guides in Latin letters") }] })
         list.push({ cat: "interface", kind: "choice", key: "channelListLayout", label: qsTr("Channel list layout"),
                     help: qsTr("Show bouquets and groups across the top or in a side column.") })
         list.push({ cat: "interface", kind: "choice", key: "infobarTimeout", label: qsTr("Hide infobar after"),
@@ -353,12 +415,20 @@ FocusScope {
             list.push({ cat: "network", kind: "address", key: "boxHost", label: qsTr("Box address"),
                         help: qsTr("The network address of your receiver, for example 192.168.1.50. Your box password stays in config.local.json.") })
 
-        // Recordings & media: Enigma2's movie list (a recording picked plays in its own player), timer list
-        // and media player (bridge 0.30.0)
-        list.push({ cat: "media", kind: "enigma2", key: "handover", screen: "recordings", label: qsTr("Recordings"),
-                    help: qsTr("Your recordings, in the receiver's own list. A recording you pick plays in its player; stop it to come back here.") })
-        list.push({ cat: "media", kind: "enigma2", key: "handover", screen: "timers", label: qsTr("Timers"),
-                    help: qsTr("Planned recordings and reminders, in the receiver's own timer list.") })
+        // Recordings & media: our own Recordings and Timers screens; Enigma2's lists only with an older bridge
+        // that has neither (owner, 26 Dec). The media player is Enigma2's (bridge 0.30.0)
+        if (TimerBook.loaded)
+            list.push({ cat: "media", kind: "action", key: "recordings", label: qsTr("Recordings"),
+                        help: qsTr("Your TV recordings, how far you watched them and the space left on the drive.") })
+        else
+            list.push({ cat: "media", kind: "enigma2", key: "handover", screen: "recordings", label: qsTr("Recordings"),
+                        help: qsTr("Your recordings, in the receiver's own list. A recording you pick plays in its player; stop it to come back here.") })
+        if (TimerBook.loaded)
+            list.push({ cat: "media", kind: "action", key: "timers", label: qsTr("Timers"),
+                        help: qsTr("Planned recordings and reminders: see them, change them, turn them off or add one by hand.") })
+        else
+            list.push({ cat: "media", kind: "enigma2", key: "handover", screen: "timers", label: qsTr("Timers"),
+                        help: qsTr("Planned recordings and reminders, in the receiver's own timer list.") })
         list.push({ cat: "media", kind: "enigma2", key: "handover", screen: "mediaplayer", label: qsTr("Media player"),
                     help: qsTr("Plays videos, music and pictures from a USB stick or hard disk. Live TV stops while a file plays and comes back afterwards.") })
 
@@ -785,7 +855,7 @@ FocusScope {
     property int part: -1
     property bool freshPart: true   // the next digit starts the part again
 
-    // Interface sharpness help (owner, 11 Dec): one line per size this box offers, Standard recommended.
+    // Interface sharpness (owner, 11 Dec): one line per size this box offers, Standard recommended.
     // On the Trio (patched driver) High gets its known small steps; elsewhere only the speed note.
     // Sharpest at 2160p needs 50 Hz and the box offers 50 Hz for this picture size
     function sharpestNeeds50Hz() {
@@ -796,23 +866,15 @@ FocusScope {
         return !!m && (m.rates || []).indexOf("50Hz") >= 0
     }
 
-    function sharpnessHelp() {
-        const lines = [qsTr("How sharp menus and text look on a 4K TV. Choose with ‹ ›, then press OK: the interface restarts in a few seconds and asks you to keep it. Without an answer it goes back to Standard by itself.")]
-        for (const mode of uiResolution.choices) {
-            const name = Session.sharpnessName(mode)
-            if (mode === "fhd")
-                lines.push(qsTr("%1: recommended, the best balance of sharpness and smooth movement.").arg(name))
-            else if (mode === "s1620")
-                lines.push(qsTr("%1: sharper text; menus move a little less smoothly.").arg(name))
-            else if (mode === "wqhd" && uiResolution.driverPatched)
-                lines.push(qsTr("%1: finer detail, but large letters can show small steps on this box.").arg(name))
-            else if (mode === "wqhd")
-                lines.push(qsTr("%1: finer detail; menus move a little less smoothly.").arg(name))
-            else if (mode === "s2160")
-                lines.push(qsTr("%1: the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz.").arg(name))
+    function sharpnessOptions() {
+        const words = {
+            fhd: qsTr("recommended, the best balance of sharpness and smooth movement"),
+            s1620: qsTr("sharper text; menus move a little less smoothly"),
+            wqhd: uiResolution.driverPatched ? qsTr("finer detail, but large letters can show small steps on this box")
+                                             : qsTr("finer detail; menus move a little less smoothly"),
+            s2160: qsTr("the most detail; moving menus are clearly less smooth. Uses 50 Hz: choosing it switches the picture to 50 Hz")
         }
-        // Intro, a blank line, then one line per choice (French needs the room).
-        return lines[0] + "\n\n" + lines.slice(1).join("\n")
+        return uiResolution.choices.filter(mode => words[mode]).map(mode => ({ name: Session.sharpnessName(mode), text: words[mode] }))
     }
 
     // Resolution help: what the box knows about the TV, and which sizes are skipped after the TV showed nothing.
@@ -860,6 +922,8 @@ FocusScope {
             return homeChannelTilesName(Settings.value("homeChannelTiles", "classic"))
         if (row.key === "homeAppTiles")
             return homeAppTilesName(Settings.value("homeAppTiles", "classic"))
+        if (row.key === "appsScreen")
+            return appsScreenName(Settings.value("appsScreen", "classic"))
         if (row.key === "uiResolution")
             return Session.sharpnessName(sharpnessPicked || uiResolution.mode)
         if (row.key === "boxHost")
@@ -965,6 +1029,8 @@ FocusScope {
         } else if (row.key === "homeChannelTiles") {
             const index = homeChannelTileChoices.indexOf(Settings.value("homeChannelTiles", "classic"))
             Settings.setValue("homeChannelTiles", homeChannelTileChoices[(Math.max(0, index) + step + homeChannelTileChoices.length) % homeChannelTileChoices.length])
+        } else if (row.key === "appsScreen") {
+            Settings.setValue("appsScreen", Settings.value("appsScreen", "classic") === "solid" ? "classic" : "solid")
         } else if (row.key === "infobarDirection") {
             Settings.setValue("infobarDirection", Settings.value("infobarDirection", "language") === "ltr" ? "language" : "ltr")
         } else if (row.key === "homeAppTiles") {
@@ -1102,6 +1168,10 @@ FocusScope {
             openFromPage("SoftwareUpdate")
         } else if (row.key === "licenses" && step === 0) {
             openFromPage("Licenses")
+        } else if (row.key === "recordings" && step === 0) {
+            openFromPage("Recordings")
+        } else if (row.key === "timers" && step === 0) {
+            openFromPage("Timers")
         } else if (row.key === "feeds" && step === 0) {
             openFromPage("Feeds")
         } else if (row.key === "profile" && step === 0) {
@@ -1738,6 +1808,9 @@ FocusScope {
         // ---- Help for the row in focus, on a dark plate so it stays readable over a bright picture ----
         Rectangle {
             id: helpPanel
+            objectName: "settingsHelp"
+            readonly property int optionCount: optionList.count
+            readonly property bool cut: help.height + 2 * Tokens.spaceXL > height
             visible: page.category !== "" && (page.helpRow.label || "") !== ""
             anchors.left: list.right
             anchors.leftMargin: Tokens.spaceL
@@ -1781,6 +1854,30 @@ FocusScope {
                     font.pixelSize: page.helpRow.key === "receiver" || page.helpRow.key === "connection" ? Tokens.textSmall : Tokens.textBody
                     wrapMode: Text.WordWrap
                     lineHeight: 1.25
+                }
+                // The options of a choice row: its name in bold (the one in use in the accent colour), then a few words
+                Column {
+                    width: parent.width
+                    visible: optionList.count > 0
+                    spacing: Tokens.spaceS
+                    Repeater {
+                        id: optionList
+                        model: page.helpRow.options || []
+                        Text {
+                            required property var modelData
+                            readonly property bool chosen: modelData.name === page.valueText(page.helpRow)
+                            width: parent.width
+                            horizontalAlignment: Text.AlignLeft
+                            textFormat: Text.StyledText
+                            // A Latin name first ("GStreamer") must not turn an Arabic line around
+                            text: (Language.rtl ? "\u200F" : "") + "<font color=\"" + (chosen ? Tokens.accentHi : Tokens.textPrimary) + "\"><b>" + modelData.name + "</b></font> – " + modelData.text
+                            color: Tokens.textSecondary
+                            font.family: Tokens.fontFamily
+                            font.pixelSize: Tokens.textBody
+                            wrapMode: Text.WordWrap
+                            lineHeight: 1.15
+                        }
+                    }
                 }
                 Text {
                     width: parent.width

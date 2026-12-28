@@ -206,6 +206,26 @@ QVariantMap FakeIptv::playerStatus() const
     return reply;
 }
 
+// The bridge's iptv_store.connections: never more than the provider reports; an M3U list has 1 unless the viewer says
+int FakeIptv::connections(int account) const
+{
+    for (const Account &a : m_accounts)
+        if (a.id == account)
+            return a.kind == QLatin1String("m3u") ? qMax(1, a.connections)
+                                                  : a.connections > 0 ? qMin(a.connections, a.maxConnections) : a.maxConnections;
+    return 1;
+}
+
+QString FakeIptv::channelName(int account, const QString &key) const
+{
+    for (const Account &a : m_accounts)
+        if (a.id == account)
+            for (const Channel &c : a.channels)
+                if (c.key == key)
+                    return c.name;
+    return {};
+}
+
 QVariantMap FakeIptv::accountMap(const Account &a) const
 {
     QSet<QString> groups;
@@ -216,7 +236,8 @@ QVariantMap FakeIptv::accountMap(const Account &a) const
         { QStringLiteral("server"), a.kind == QLatin1String("xtream") ? QVariant(a.server) : QVariant() },
         { QStringLiteral("hasPassword"), a.kind == QLatin1String("xtream") },
         { QStringLiteral("source"), a.kind == QLatin1String("xtream") ? QVariant() : QVariant(a.source) },
-        { QStringLiteral("maxConnections"), a.maxConnections }, { QStringLiteral("created"), a.created },
+        { QStringLiteral("maxConnections"), connections(a.id) },
+        { QStringLiteral("connectionsMax"), a.kind == QLatin1String("m3u") ? 10 : a.maxConnections }, { QStringLiteral("created"), a.created },
         { QStringLiteral("refreshed"), a.refreshed }, { QStringLiteral("status"), a.status },
         { QStringLiteral("hasEpgLink"), a.hasEpgLink }, { QStringLiteral("channels"), int(a.channels.size()) },
         { QStringLiteral("groups"), int(groups.size()) }, { QStringLiteral("needsRefresh"), a.channels.isEmpty() },
@@ -536,6 +557,9 @@ QVariantMap FakeIptv::handle(const QString &type, const QVariantMap &params)
             return error(QStringLiteral("account expired"));
         if (a->id == 1 && index % 13 == 7)
             return error(QStringLiteral("connection limit for this account"));
+        if (recording.value(a->id).size() >= connections(a->id))   // refused before anything stops
+            return { { QStringLiteral("type"), QStringLiteral("error") }, { QStringLiteral("error"), QStringLiteral("recording") },
+                     { QStringLiteral("connections"), connections(a->id) }, { QStringLiteral("recordings"), recording.value(a->id) } };
         m_playing = qMakePair(0, QString());   // the old stream is closed before the new one opens
         if (!a->failError.isEmpty())
             return error(QStringLiteral("the stream could not be started"));
@@ -572,8 +596,10 @@ QVariantMap FakeIptv::handle(const QString &type, const QVariantMap &params)
         if (!a)
             return error(QStringLiteral("no such account"));
         if (!params.contains(QStringLiteral("epg")) && !params.contains(QStringLiteral("guideDays"))
-            && !params.contains(QStringLiteral("insecure")))
+            && !params.contains(QStringLiteral("insecure")) && !params.contains(QStringLiteral("connections")))
             return error(QStringLiteral("nothing to change"));
+        if (params.contains(QStringLiteral("connections")))
+            a->connections = qBound(1, params.value(QStringLiteral("connections")).toInt(), 10);
         if (params.contains(QStringLiteral("insecure")))
             a->insecure = params.value(QStringLiteral("insecure")).toBool();
         if (params.contains(QStringLiteral("guideDays"))) {

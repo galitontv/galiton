@@ -855,6 +855,16 @@ Item {
         page.openCategory(id, page.rows.findIndex(wanted))
         infobarCheck(wanted(page.focusedRow), "settings: row focused in " + id)
     }
+    // A row whose help is a short introduction and a list of its options (owner, 27 Dec): the list is there and fits
+    // (checked after the picture, once the panel is laid out)
+    function optionHelpSteps(id, key, options, name) {
+        return [
+            () => { settingsRow(id, r => r.key === key); shot(name) },
+            () => { const panel = findNamed(screenLoader.item, "settingsHelp")
+                    infobarCheck(panel.optionCount === options && !panel.cut, "settings: option list of " + key + ", " + panel.optionCount + (panel.cut ? ", cut off" : ""))
+                    next() }
+        ]
+    }
     // A restart row of the System page: focus it, OK asks, OK again does it
     function restartRow(key) {
         screenLoader.item.openCategory("system", screenLoader.item.rows.findIndex(r => r.key === key))
@@ -939,11 +949,19 @@ Item {
             // Profile (Interface page, first row, DECISIONS "Profiles"): OK opens the name and icon page,
             // Down twice reaches Save, Save returns to the Interface page
             () => { settingsAt("interface"); shot("20s5-settings-interface") },
-            () => { press(Array(5).fill("down")); press([Language.rtl ? "left" : "right"]); shot("20s5a-settings-infobar-detailed") },
+            () => { settingsRow("interface", r => r.key === "infobarStyle"); press([Language.rtl ? "left" : "right"]); shot("20s5a-settings-infobar-detailed") },
             () => { Settings.setValue("infobarStyle", "minimal"); settingsAt("interface"); next() },
             () => { press(["ok"]); shot("20a-settings-profile-screen", 1200) },
             () => { press(["down", "down"]); shot("20a1-settings-profile-save-focused") },
             () => { press(["ok"]); shot("20a2-settings-after-profile-save", 1200) },
+            // Option lists in the help panel (owner, 27 Dec)
+            ...optionHelpSteps("interface", "homeChannelTiles", 7, "20v1-settings-help-channel-tiles"),
+            ...optionHelpSteps("interface", "homeAppTiles", 7, "20v2-settings-help-app-tiles"),
+            ...optionHelpSteps("interface", "appsScreen", 2, "20v3-settings-help-apps-screen"),
+            ...optionHelpSteps("interface", "infobarStyle", 4, "20v4-settings-help-infobar-style"),
+            ...optionHelpSteps("channels", "iptvPlayerMode", 3, "20v5-settings-help-player"),
+            ...optionHelpSteps("channels", "iptvRemember", 2, "20v6-settings-help-remember"),
+            ...(language === "ar" ? optionHelpSteps("interface", "infobarDirection", 2, "20v7-settings-help-direction") : []),
             // Picture & sound (fake data): the sections, then a resolution preview with its keep dialog
             () => { settingsAt("picture"); shot("20b-settings-picture") },
             () => { press(["right"]); shot("20c-settings-keep-picture", 1500) },
@@ -957,7 +975,8 @@ Item {
             // Round, Soft, Square; Text: Skin default, Large, Extra large; Focus: Skin default, Lift and glow,
             // Ring only, Ring and grow; Animations: Skin default, Calm, Off; Shade: Skin default, Light,
             // Medium, Strong; Panels: Skin default, Clear, Medium, Solid
-            () => { settingsAt("interface"); const p = screenLoader.item; p.openCategory("interface", p.rows.findIndex(r => r.styleSetting === "accent")); styleCheck(screenLoader.item.focusedRow.styleSetting === "accent", "first style row"); shot("20t-settings-theme-style") },
+            () => { Skin.setStyle({}); Settings.setValue("themeStyle", {})   // also after a run that stopped halfway
+                    settingsAt("interface"); const p = screenLoader.item; p.openCategory("interface", p.rows.findIndex(r => r.styleSetting === "accent")); styleCheck(screenLoader.item.focusedRow.styleSetting === "accent", "first style row"); shot("20t-settings-theme-style") },
             () => { press([styleForward(), styleForward()]); styleCheck(Skin.style.accent === "teal", "accent teal"); shot("20t1-style-accent-teal") },
             () => { press(["down", styleForward(), styleForward(), styleForward()]); styleCheck(Skin.style.corners === "square", "square"); shot("20t2-style-corners-square") },
             () => { press(["down", styleForward(), styleForward()]); styleCheck(Skin.style.textSize === "xlarge", "extra large"); shot("20t3-style-text-extra-large") },
@@ -979,9 +998,10 @@ Item {
             () => { settingsAt("network"); shot("20f-settings-network") },
             () => { press(Array(5).fill("down")); press(["ok"]); shot("20g-settings-network-address-editing") },
             () => { press(["back"]); next() },
-            // Recordings & media (bridge 0.30.0 screens): movie list, timers, media player
+            // Recordings & media: our Recordings and Timers, Enigma2's media player, no second way into its lists
             () => { settingsHome("media"); shot("20h-settings-home-media") },
-            () => { settingsAt("media"); press(["down"]); shot("20i-settings-media-timers") },
+            () => { settingsRow("media", r => r.screen === "mediaplayer")
+                    infobarCheck(!screenLoader.item.rows.some(r => r.screen === "recordings" || r.screen === "timers"), "settings: no old links to Enigma2's lists"); shot("20i-settings-media-player") },
             () => { settingsAt("network"); press(["down"]); shot("20j-settings-network-setup") },
             // Telnet and FTP: off on a new box, on with OK, refused without a box password, a server that did not follow
             () => { settingsRow("network", r => r.key === "telnetFtp"); infobarCheck(!Backend.security.telnetFtp, "telnet: off at first"); shot("20j1-settings-telnet-off") },
@@ -1340,10 +1360,19 @@ Item {
             () => { homeWith({ homeRows: "both", homeLayout: "side" })
                     press(["down", "down"]); shot("37k-home-tiles-picon-side-layout", 1500) },
             () => { press([toMenu()]); shot("37l-home-tiles-picon-side-menu") },
+            // "Title inside": programme and progress in the tile, minutes left on the one in focus
+            () => { homeWith({ homeRows: "recentApps", homeLayout: "top", homeChannelTiles: "title", homeAppTiles: "classic" })
+                    press(["down"]); shot("37l1-home-tiles-title-recent-apps", 1500) },
+            () => { press(Array(3).fill(forward())); shot("37l2-home-tiles-title-moved", 1200) },
+            () => { homeWith({ homeRows: "both" }); press(["down"]); shot("37l3-home-tiles-title-both", 1500) },
+            () => { press(Array(3).fill(forward())); shot("37l4-home-tiles-title-long-name", 1200) },
+            () => { homeWith({ homeRows: "favourites" }); press(["down"]); shot("37l5-home-tiles-title-big", 1500) },
+            () => { homeWith({ homeRows: "both", homeLayout: "side" }); press(["down", "down"]); shot("37l6-home-tiles-title-side", 1500) },
             () => { Settings.setValue("homeLayout", "top"); Settings.setValue("homeChannelTiles", "classic"); Settings.setValue("homeAppTiles", "classic")
                     settingsAt("interface"); const p = screenLoader.item
                     p.openCategory("interface", p.rows.findIndex(r => r.key === "homeChannelTiles")); shot("37m-settings-home-channel-tiles-row") },
-            () => { press([forward()]); tileCheck(Settings.value("homeChannelTiles") === "picon", "channel tiles change with the arrow")
+            () => { press([forward()]); tileCheck(Settings.value("homeChannelTiles") === "title", "Title inside after Classic")
+                    press([forward()]); tileCheck(Settings.value("homeChannelTiles") === "picon", "channel tiles change with the arrow")
                     shot("37n-settings-home-channel-tiles-picon") },
             () => { press(["down", forward()]); tileCheck(Settings.value("homeAppTiles") === "art", "Full picture after Classic")
                     shot("37o0-settings-home-app-tiles-full-picture") },
@@ -1375,7 +1404,13 @@ Item {
             () => { press(Array(16).fill(forward())); shot("37v7-home-tiles-colour-glass-end", 1200) },
             () => { homeWith({ homeChannelTiles: "dark", homeAppTiles: "dark" }); press(["down", "down", forward(), forward()])
                     shot("37v8-home-tiles-dark", 1500) },
-            () => { homeWith({ homeChannelTiles: "picon", homeAppTiles: "art" }); press(["down", "down"])
+            () => { homeWith({ homeChannelTiles: "plain", homeAppTiles: "plain" }); press(["down", "down", forward()]); shot("37v8a-home-tiles-plain", 1500) },
+            () => { press(Array(16).fill(forward())); shot("37v8b-home-tiles-plain-end", 1200) },
+            () => { homeWith({ homeRows: "apps" }); press(["down"]); shot("37v8c-home-tiles-plain-big", 1500) },
+            () => { homeWith({ homeRows: "both" }); press(["down", forward()]); shot("37v8d-home-tiles-plain-channels", 1500) },
+            () => { press(["down"].concat(Array(3).fill(forward()))); shot("37v8e-home-tiles-plain-recent", 1200) },
+            () => { homeWith({ homeRows: "favourites" }); press(["down"]); shot("37v8f-home-tiles-plain-channels-big", 1500) },
+            () => { homeWith({ homeRows: "favApps", homeChannelTiles: "picon", homeAppTiles: "art" }); press(["down", "down"])
                     shot("37v9-home-tiles-full-picture-picon-left", 1500) },
             () => { homeWith({ homeAppTiles: "flat" }); press(["down", "down"].concat(Array(16).fill(forward())))
                     shot("37v10-home-tiles-flat-end", 1500) },
@@ -1387,7 +1422,7 @@ Item {
                     tileCheck(Settings.value("homeChannelTiles") === "glass", "Liquid glass after Picon on the left")
                     shot("37w-settings-home-channel-tiles-glass") },
             () => { press(["down", forward()]); tileCheck(Settings.value("homeAppTiles") === "glass", "app tiles Liquid glass after Flat launcher")
-                    press([forward(), forward(), forward()]); tileCheck(Settings.value("homeAppTiles") === "classic", "back to Classic after Dark"); next() },
+                    press(Array(4).fill(forward())); tileCheck(Settings.value("homeAppTiles") === "classic", "back to Classic after Plain colours"); next() },
             () => { open("SettingsScreen"); Settings.setValue("logoStyle", "plain"); Settings.setValue("homeChannelTiles", "classic")
                     Settings.setValue("homeAppTiles", "classic"); resetPins(); Settings.setValue("homeRows", "both")
                     Settings.setValue("recentChannels", savedRecent); zapFavourite(1); next() },
@@ -1769,6 +1804,18 @@ Item {
             () => { open("Watch"); press(["blue"]); shot("40-apps-from-watch-blue", 1500) },
             () => { press(["blue"]); shot("40a-apps-blue-closes", 1200) },
             () => { open("Apps"); shot("40s-apps-installed", 1500) },
+            // Settings > Interface > Apps screen: the second style, "Calm"
+            () => { settingsAt("interface"); const p = screenLoader.item
+                    p.openCategory("interface", p.rows.findIndex(r => r.key === "appsScreen")); press([forward()])
+                    infobarCheck(Settings.value("appsScreen") === "solid", "apps: Calm after Live TV"); shot("40s1-settings-apps-screen-solid") },
+            () => { open("Apps"); shot("40s2-apps-solid", 1500) },
+            () => { press(Array(12).fill("down")); shot("40s3-apps-solid-bottom", 1200) },
+            () => { open("Apps"); press([backward()]); shot("40s4-apps-solid-sidebar", 1200) },
+            () => { press(Array(5).fill("down")); shot("40s5-apps-solid-store", 1500) },
+            () => { open("Apps"); press(["down", "yellow"]); shot("40s6-apps-solid-options", 1200) },
+            () => { settingsAt("interface"); const p = screenLoader.item
+                    p.openCategory("interface", p.rows.findIndex(r => r.key === "appsScreen")); press([forward()])
+                    infobarCheck(Settings.value("appsScreen") === "classic", "apps: back to Classic"); open("Apps"); next() },
             // The count follows the language's plural forms (a user, 22 Dec: "11 تطبيقات" was wrong)
             () => { const count = n => qsTranslate("Apps", "%n app(s) · %1 on Home", "", n).split(" · ")[0]
                     const want = { en: { 0: "0 apps", 1: "1 app", 2: "2 apps", 11: "11 apps" },
@@ -1969,6 +2016,473 @@ Item {
         ]
     }
 
+    // Record, Remind and Timers (NONAMEOS_SHOTS_PART=timers, or timers-en / -fr / -ar)
+    function timerCheck(ok, message) {
+        if (!ok) {
+            log("CHECK FAILED timers: " + Language.code + " " + message)
+            Qt.exit(1)
+        }
+    }
+    function timerScenario(name) {
+        if (Backend.setTimerScenario)
+            Backend.setTimerScenario(name)
+    }
+    function timerSteps(language) {
+        const page = () => screenLoader.item
+        const ids = () => TimerBook.all.map(t => t.id + t.state).join()
+        let before = ""
+        return [
+            // The list: groups, details, hard names, midnight
+            () => { Language.setLanguage(language); timerScenario(""); settingsRow("media", r => r.key === "timers"); shot("95-timers-settings-row") },
+            () => { press(["ok"]); wait(600) },
+            () => { timerCheck(win.screenName === "Timers", "OK in Settings opens our Timers screen"); shot("95a-timers-list") },
+            () => { before = ids(); timerCheck(page().rows.length === 7, "seven timers"); timerCheck(page().current.state === "running", "the running one first")
+                    press(["down"]); shot("95b-timers-next") },
+            () => { press(["down", "down"]); shot("95c-timers-arabic-midnight") },
+            () => { press(["down"]); shot("95d-timers-long-name") },
+            () => { press(["down"]); timerCheck(page().current.state === "off", "turned off after the coming ones"); shot("95e-timers-off") },
+            () => { press(["down", "down", "down"]); timerCheck(page().current.state === "done", "finished last"); shot("95f-timers-done") },
+            () => { timerCheck(ids() === before, "looking changes nothing"); press(["back"]); wait(600) },
+            () => { timerCheck(win.screenName === "SettingsScreen", "Back returns to Settings"); shot("95g-timers-back-in-settings") },
+            // 100 timers, none, no drive, a small FAT stick, a network drive, a recording that did not start
+            () => { timerScenario("hundred"); open("Timers"); press(Array(9).fill("channelDown")); shot("95h-timers-hundred") },
+            () => { timerCheck(page().rows.length === 100, "all hundred listed"); timerCheck(page().keptIndex === 54, "Ch- jumps six at a time")
+                    before = page().current.id; Backend.loadTimers(); wait(300) },
+            () => { timerCheck(page().current.id === before, "the same timer keeps the focus when the list is read again")
+                    timerScenario("empty"); shot("95i-timers-empty") },
+            () => { timerScenario("noDrive"); open("Timers"); press(["down"]); shot("95j-timers-no-drive") },
+            () => { timerScenario("fat"); open("Timers"); press(["down"]); shot("95k-timers-small-stick") },
+            () => { timerScenario("driveFull"); open("Timers"); press(["down"]); shot("95ka-timers-drive-full") },
+            () => { timerScenario("network"); open("Timers"); press(["down"]); shot("95l-timers-network-drive") },
+            () => { timerScenario("late"); open("Timers"); shot("95m-timers-late") },
+            () => { press(Array(6).fill("down")); timerCheck(page().current.state === "done" && page().current.late, "a finished one that never started"); shot("95n-timers-nothing-recorded") },
+            () => { timerScenario(""); open("Home"); next() },
+        ].concat(timerWindowSteps(language))
+    }
+
+    // Recording IPTV channels, and the word before a recording takes the TV (NONAMEOS_SHOTS_PART=iptvrec, or iptvrec-en / -fr / -ar)
+    function iptvRecordSteps(language) {
+        const w = () => screenLoader.item.timerWindow, q = () => win.recordingAsk
+        const key = forward => (Language.rtl ? forward ? "left" : "right" : forward ? "right" : "left")
+        const watchIptv = () => Session.playIptv({ account: 1, key: "x103", ref: "iptv:1:x103" }, "all", "", 2)
+        const later = { title: "The Lighthouse Keeper", start: Math.floor(Date.now() / 1000) + 4000, end: Math.floor(Date.now() / 1000) + 7600 }
+        const arabic = "برنامج وثائقي طويل عن تاريخ الملاحة في البحر الأبيض المتوسط وأساطيرها القديمة"
+        const long = "The Extraordinarily Long Title Of A Documentary Series About Trains, Part 14: Across The Mountains At Night"
+        let count = 0
+        return [
+            // Record in the IPTV guide, nothing of the account being watched
+            () => { Language.setLanguage(language); Backend.setIptvScenario("clearMarks"); Backend.setIptvScenario(""); Backend.iptvStop(); zapFavourite(1)
+                    timerScenario("empty"); guideList({ account: 1, filter: "all" }); wait(1800) },
+            () => { press(["red"]); shot("90a-iptv-record") },
+            () => { timerCheck(w().shown && w().mode === "edit" && w().iptv, "IPTV: the Record window"); press(["ok"]); shot("90b-iptv-record-starting", 500) },
+            () => { timerCheck(TimerBook.all.length === 1 && TimerBook.isIptv(TimerBook.all[0].ref) && TimerBook.all[0].channel !== "", "IPTV timer saved")
+                    press(["green"]); wait(400) },
+            () => { timerCheck(w().mode === "message", "no reminders for IPTV"); press(["ok"]); open("Timers"); shot("90c-timers-iptv-starting") },
+            () => { press(["green"]); wait(500) },
+            () => { timerCheck(w().byHand && !w().iptv, "by hand on satellite: satellite channels"); press(["back"]); next() },
+            // One connection, and it is being watched
+            () => { timerScenario("empty"); watchIptv(); wait(1200) },
+            () => { open("Home"); wait(1200) },
+            () => { press([key(true), "ok"]); wait(500) },
+            () => { timerCheck(w().shown && w().iptv, "Home: Record on an IPTV channel"); press(["ok"]); shot("90d-iptv-stop-watching") },
+            () => { timerCheck(w().mode === "connection" && w().button === "keep", "asked first, Cancel in focus"); press(["ok"]); wait(400) },
+            () => { timerCheck(!w().shown && TimerBook.all.length === 0 && Backend.iptvPlaying.state === "playing", "Cancel changes nothing"); press(["ok"]); wait(400) },
+            () => { press(["ok"]); wait(400) },
+            () => { press([key(false), "ok"]); wait(600) },
+            () => { timerCheck(!w().shown && TimerBook.all.length === 1 && Backend.iptvPlaying.why === "recording", "the stream is closed, the recording saved"); shot("90e-iptv-home-recording", 300) },
+            () => { open("Watch"); shot("90f-iptv-closed-for-recording", 6000) },
+            () => { timerScenario("empty"); wait(400) },
+            () => { shot("90g-iptv-recording-ended", 6000) },
+            // By hand while an IPTV channel plays: the channels around it, then the satellite list
+            () => { watchIptv(); wait(1200) },
+            () => { open("Timers"); wait(1200) },
+            () => { press(["green"]); shot("90h-iptv-by-hand") },
+            () => { timerCheck(w().iptv && w().draft.ref === "iptv:1:x103" && !w().rows.some(r => r.key === "kind"), "by hand: the IPTV channel being watched")
+                    press([key(false)]); timerCheck(w().draft.ref === "iptv:1:x102", "the one before it"); press(Array(9).fill("channelDown")); wait(300) },
+            () => { timerCheck(!w().iptv && w().rows.some(r => r.key === "kind"), "after them the satellite list")
+                    timerCheck((w().rows[w().focusRow] || {}).key === "channel", "the channel row keeps the focus"); press(["back"]); next() },
+            // A recording holds the connection: another channel is refused
+            () => { zapFavourite(1); timerScenario("iptvBusy"); open("Watch"); wait(800) },
+            () => { watchIptv(); shot("91a-iptv-refused", 1200) },
+            () => { timerCheck(q().active && q().items.length === 1, "refused: who records"); press(["ok"]); wait(400) },
+            () => { timerCheck(!q().active && TimerBook.all[0].state === "running" && Backend.iptvPlaying.key === undefined, "Cancel in focus: the recording goes on"); watchIptv(); wait(600) },
+            () => { press([key(false), "ok"]); wait(1200) },
+            () => { timerCheck(!q().active && TimerBook.all.length === 1 && Backend.iptvPlaying.key === "x103", "stopped, then the channel plays"); shot("91b-iptv-plays-after-stop", 300) },
+            () => { const t = TimerBook.all[0]
+                    Backend.iptvRefused({ connections: 2, recordings: [Object.assign({}, t, { name: long, ref: "iptv:1:x101", channel: "News 24" }), Object.assign({}, t, { name: arabic, ref: "iptv:1:x102", channel: "قناة الأفلام الوثائقية الطويلة جداً" })] },
+                                        { account: 1, key: "x103", name: "Sport 4 HD" })
+                    shot("91c-iptv-refused-two") },
+            () => { press(["back"]); timerCheck(!q().active, "Back is Cancel"); next() },
+            // It is due and waits for its connection: cancelled, not stopped, then the channel plays
+            () => { Backend.iptvStop(); timerScenario("iptvTaken"); wait(500) },
+            () => { watchIptv(); shot("91c1-iptv-refused-waiting", 1200) },
+            () => { timerCheck(q().active && q().items.length === 1, "refused: who waits"); press([key(false), "ok"]); wait(600) },
+            () => { timerCheck(!q().active && TimerBook.all.find(t => t.name === "Evening Film").state === "off" && Backend.iptvPlaying.key === "x103", "cancelled, still in the list, and the channel plays")
+                    shot("91c2-iptv-plays-after-cancel", 300) },
+            () => { const t = TimerBook.all[0]
+                    Backend.iptvRefused({ connections: 2, recordings: [Object.assign({}, t, { state: "running", name: long, ref: "iptv:1:x101", channel: "News 24" }), Object.assign({}, t, { state: "prepared", name: arabic, ref: "iptv:1:x102", channel: "قناة الأفلام الوثائقية الطويلة جداً" })] },
+                                        { account: 1, key: "x103", name: "Sport 4 HD" })
+                    shot("91c3-iptv-refused-one-waits") },
+            () => { press(["back"]); next() },
+            // Two recordings of one account at the same time
+            () => { Backend.iptvStop(); timerScenario("iptvLater"); guideList({ account: 1, filter: "all" }); wait(1500) },
+            () => { w().openProgramme("record", { ref: "iptv:1:x105", name: "Arena Sport 5" }, later); press(["ok"]); shot("91d-iptv-overlap") },
+            () => { timerCheck(w().mode === "conflict" && w().connections === 1, "overlap: explained"); press([key(true), "ok"]); wait(500) },
+            () => { timerCheck(!w().shown && TimerBook.all.find(t => t.name === "Evening Film").state === "off", "this one instead"); w().openProgramme("record", { ref: "iptv:2:m1", name: "Two" }, later); press(["ok"]); wait(500) },
+            () => { timerCheck(!w().shown, "another account: no conflict"); next() },
+            // Every reason why nothing is recorded
+            () => { timerScenario("iptvWhy"); open("Timers"); shot("92a-iptv-why") },
+            () => { press(["down", "down"]); shot("92b-iptv-why-silent") },
+            () => { press(["down", "down"]); shot("92c-iptv-why-taken") },
+            () => { press(["down", "down", "down", "down", "down", "down", "down"]); shot("92d-iptv-why-player") },
+            () => { open("Watch"); wait(6000) },
+            () => { Backend.recordingProblem("taken", arabic, "قناة الأفلام"); shot("92e-notice-not-recording") },
+            () => { Backend.recordingProblem("expired", "Evening News and Weather", "Nova One HD"); shot("92f-notice-expired") },
+            // The word before a recording takes the TV
+            () => { timerScenario("iptvLater"); zapFavourite(1); open("Watch"); wait(6000) },
+            () => { count = TimerBook.all.length; Backend.recordingSoon({ timer: Object.assign({}, TimerBook.all[1], { name: long }), seconds: 62, changes: "channel" }); shot("93a-warning-tv") },
+            () => { timerCheck(q().active && q().over, "a minute before: told"); press(["channelUp"]); timerCheck(q().active, "it keeps the keys"); press(["ok"]); timerCheck(!q().active, "OK closes it"); next() },
+            // Two that start together: one after the other, and only while there is time
+            () => { Backend.recordingSoon({ timer: TimerBook.all[1], seconds: 62, changes: "channel" }); Backend.recordingSoon({ timer: Object.assign({}, TimerBook.all[1], { name: long }), seconds: 40, changes: "channel" })
+                    Backend.recordingSoon({ timer: TimerBook.all[1], seconds: 4, changes: "channel" })
+                    timerCheck(q().timer.name === "The Lighthouse Keeper" && q().later.length === 2, "the first stays"); press(["ok"]); wait(300) },
+            () => { timerCheck(q().active && q().timer.name === long, "then the second"); press(["ok"]); timerCheck(!q().active && q().later.length === 0, "the third is too late"); next() },
+            () => { Backend.recordingSoon({ timer: Object.assign({}, TimerBook.all[0], { name: arabic, channel: "قناة الأفلام الوثائقية الطويلة جداً", repeated: 31 }), seconds: 62, changes: "stream" }); shot("93b-warning-stream") },
+            () => { press([key(true)]); shot("93c-warning-cancel-in-focus", 300) },
+            () => { press(["ok"]); shot("93d-warning-cancelled", 700) },
+            () => { timerCheck(TimerBook.all.length === count && TimerBook.all.find(t => t.name === "Evening Film").state === "off", "cancelled, still in the list")
+                    Backend.recordingSoon({ timer: TimerBook.all[1], seconds: 5, changes: "channel" }); wait(5600) },
+            () => { timerCheck(!q().active, "no answer: it goes by itself"); Backend.tvSwitched("The Lighthouse Keeper", "Arena Sport 2"); shot("93e-notice-switched") },
+            // How many connections: a playlist (own number), and a provider's limit
+            () => { open("IptvApp"); wait(900) },
+            () => { screenLoader.item.guideAccount = 2; screenLoader.item.mode = "guide"; wait(900) },
+            () => { screenLoader.item.guideItem.place = "connections"; press([key(true), key(true), key(true)]); shot("94a-iptv-connections") },
+            () => { timerCheck(Backend.iptvAccount(2).maxConnections === 2, "one step at a time, as the box answers"); press([key(false)]); wait(500) },
+            () => { screenLoader.item.guideAccount = 1; shot("94b-iptv-connections-provider") },
+            () => { press([key(true)]); wait(400) },
+            () => { timerCheck(Backend.iptvAccount(1).maxConnections === Backend.iptvAccount(1).connectionsMax, "never above the provider's limit")
+                    Backend.setIptvScenario("clearMarks"); timerScenario(""); zapFavourite(1); open("Home"); next() },
+        ]
+    }
+
+    // A channel that does not come: no free tuner and its sisters (NONAMEOS_SHOTS_PART=tuner, or tuner-en / -fr / -ar)
+    function tunerSteps(language) {
+        const one = [{ channel: "Nova One HD", name: "Evening News and Weather" }]
+        const long = [{ channel: "قناة الأفلام الوثائقية الطويلة جداً عالية الدقة", name: "سهرة" }]
+        const told = (problem) => { if (Backend.setTuneScenario) Backend.setTuneScenario(problem) }
+        const shown = (words) => timerCheck((win.tuneMessage !== "") === words, words ? "the reason is told" : "nothing is told")
+        return [
+            () => { Language.setLanguage(language); zapFavourite(1); open("Watch"); wait(1200) },
+            () => { told({ why: "noTuner", channel: "Arena Sport 2", recordings: one, kept: true }); shown(true); shot("89a-no-tuner-kept") },
+            () => { told({ why: "noTuner", channel: "The Extraordinarily Long Channel Name Of A Documentary Channel HD", recordings: long }); shot("89b-no-tuner-long") },
+            () => { told({ why: "noTuner", channel: "Arena Sport 2", recordings: one.concat(long) }); open("Home"); shot("89c-no-tuner-two-home") },
+            () => { told({ why: "noTuner", channel: "Arena Sport 2", recordings: [] }); open("ChannelList"); shot("89d-no-tuner-unknown-list") },
+            () => { told({ why: "gone", channel: "Arena Sport 2" }); open("Guide"); shot("89e-gone-guide") },
+            () => { told({ why: "noSignal", channel: "Arena Sport 2" }); open("Watch"); shot("89f-no-signal") },
+            () => { told({ why: "notSetUp", channel: "Arena Sport 2" }); shot("89g-not-set-up") },
+            () => { told({ why: "noData", channel: "Arena Sport 2" }); shot("89h-no-data") },
+            // Told for a few seconds only while the old picture goes on
+            () => { told({ why: "noTuner", channel: "Arena Sport 2", recordings: one, kept: true }); wait(8600) },
+            () => { shown(false); told({}); next() },
+        ]
+    }
+
+    // Recordings (NONAMEOS_SHOTS_PART=recordings, or recordings-en / -fr / -ar)
+    function recordingCheck(ok, message) {
+        if (!ok) {
+            log("CHECK FAILED recordings: " + Language.code + " " + message)
+            Qt.exit(1)
+        }
+    }
+    function recordingScenario(name) {
+        if (Backend.setRecordingScenario)
+            Backend.setRecordingScenario(name)
+    }
+    function recordingSteps(language) {
+        const page = () => screenLoader.item
+        const w = () => screenLoader.item.window
+        const key = forward => (Language.rtl ? forward ? "left" : "right" : forward ? "right" : "left")
+        const inside = item => { const a = item.mapToItem(page(), 0, 0); return a.y >= 0 && a.y + item.height <= 1000 }
+        let before = ""
+        return [
+            // The two ways in, and back again
+            () => { Language.setLanguage(language); recordingScenario(""); Settings.setValue("recordingsSort", "newest")
+                    settingsRow("media", r => r.key === "recordings"); shot("96-recordings-settings-row") },
+            () => { press(["ok"]); wait(900) },
+            () => { recordingCheck(win.screenName === "Recordings" && page().fromSettings, "OK in Settings opens our Recordings screen"); shot("96a-recordings-from-settings") },
+            () => { press(["back"]); wait(600) },
+            () => { recordingCheck(win.screenName === "SettingsScreen", "Back returns to Settings"); next() },
+            () => { open("Home"); wait(600) },
+            () => { page().openPage({ label: "Recordings", screen: "Recordings" }); wait(900) },
+            () => { recordingCheck(win.screenName === "Recordings" && !page().fromSettings, "Home opens it"); press(["back"]); wait(600) },
+            () => { recordingCheck(win.screenName === "Home", "Back returns to Home"); next() },
+            // The list: groups, details, hard names, no channel, no length, last year
+            () => { open("Recordings"); wait(900) },
+            () => { recordingCheck(page().rows.length === 7, "seven recordings"); recordingCheck(page().current.until > 0, "the running one first"); shot("96b-recordings-list") },
+            () => { press(["down"]); shot("96c-recordings-story", 1200) },
+            () => { recordingCheck(inside(page().driveCard), "the drive stays on the screen under a long text"); next() },
+            () => { press(["down"]); shot("96d-recordings-arabic") },
+            () => { press(["down"]); shot("96e-recordings-long-name", 1200) },
+            () => { recordingCheck(inside(page().driveCard), "the drive stays on the screen under a long title"); press(["down", "down"]); shot("96f-recordings-watched") },
+            () => { recordingCheck(page().watched(page().current) === 1, "watched to the end"); press(["down", "down"]); shot("96g-recordings-no-channel") },
+            () => { recordingCheck(page().watched(page().current) === -1, "length not known"); before = page().current.id
+                    // By title and back: the same one stays in focus, the choice is kept in the profile
+                    press(["yellow"]); wait(300) },
+            () => { recordingCheck(page().current.id === before && page().rows[0].r.until > 0 && page().rows[1].g === 3, "by title, same recording in focus"); shot("96h-recordings-by-title") },
+            () => { recordingCheck(Settings.value("recordingsSort", "") === "title", "the order is saved"); open("Recordings"); wait(600) },
+            () => { recordingCheck(page().sort === "title", "the order is kept"); press(["yellow", "down"]); before = page().current.id; Backend.loadRecordings(true); wait(500) },
+            () => { recordingCheck(page().current.id === before, "the same recording keeps the focus when the list is read again"); next() },
+            // One recording: where it was left, both buttons, Enigma2's player and back to the same one
+            () => { recordingScenario(""); open("Recordings"); wait(900) },
+            () => { press(["ok"]); shot("96s-recordings-details-live") },
+            () => { recordingCheck(w().shown && w().buttons.map(b => b.key).join() === "start,ask", "the running one: Play, stop or delete"); press(["back"]); wait(200) },
+            () => { recordingCheck(!w().shown && win.screenName === "Recordings", "Back closes the window only"); press(["down"]); wait(600) },
+            () => { before = page().current.id; press(["ok"]); shot("96t-recordings-details", 600) },
+            () => { recordingCheck(w().buttons.length === 3 && w().button === "continue", "Continue in focus"); press([key(true)]); shot("96u-recordings-details-start") },
+            () => { press([key(false), "ok"]); wait(600) },
+            () => { recordingCheck(Backend.handoverScreen === "player" && !w().shown, "Enigma2's player has the screen"); press(["back"]); wait(900) },
+            () => { recordingCheck(win.screenName === "Recordings" && page().current.id === before && page().current.position === 2050, "back on the same one, ten minutes further"); shot("96v-recordings-played") },
+            () => { press(["play"]); wait(600) },
+            () => { recordingCheck(Backend.handoverScreen === "player", "Play plays at once"); press(["back"]); wait(900) },
+            () => { recordingCheck(page().current.position === 2650, "from where it was left"); press(["ok", key(true), "ok"]); wait(600) },
+            () => { press(["back"]); wait(900) },
+            () => { recordingCheck(page().current.position === 600, "from the start"); press(["down", "ok"]); shot("96w-recordings-details-arabic", 600) },
+            () => { press(["back", "down", "ok"]); shot("96x-recordings-details-long-name", 600) },
+            () => { press(["back", "down", "down", "ok"]); shot("96y-recordings-details-watched", 600) },
+            () => { recordingCheck(w().buttons.length === 2 && w().button === "start", "watched to the end: from the start"); press(["back", "down", "ok"]); shot("96y1-recordings-details-no-channel", 600) },
+            () => { recordingCheck(w().button === "continue", "length not known: can continue"); press(["back"]); next() },
+            // Delete: asked, Keep in focus; into Recently deleted and back; the focus stays near
+            () => { recordingScenario(""); open("Recordings"); wait(900) },
+            () => { press(["down"]); before = page().current.id; press(["red"]); shot("96A-recordings-delete-asks") },
+            () => { recordingCheck(w().shown && w().button === "close" && w().question !== "", "Red asks, Keep in focus"); press(["ok"]); wait(500) },
+            () => { recordingCheck(!w().shown && page().rows.length === 7, "Keep keeps it"); press(["ok", key(true), key(true), "ok"]); wait(300) },
+            () => { recordingCheck(w().question !== "" && w().button === "close", "Delete in the details asks too"); press([key(true), "ok"]); wait(100) },
+            () => { recordingCheck(w().waiting, "waits for the drive"); shot("96B-recordings-deleted", 900) },
+            () => { recordingCheck(!w().shown && page().rows.length === 6 && page().keptIndex === 1 && page().toast.running, "deleted, the next one in focus"); press(["blue"]); shot("96C-recently-deleted", 600) },
+            () => { recordingCheck(page().trash && page().rows.length === 4 && page().current.id === before, "the newest deleted one first"); press(["down", "down"]); shot("96D-recently-deleted-days") },
+            () => { press(["down"]); shot("96E-recently-deleted-last-day") },
+            () => { recordingCheck(page().daysLeft(page().current) === 1 && inside(page().driveCard), "one day left"); press(["yellow", "play", "up", "up", "up", "ok"]); wait(900) },
+            () => { recordingCheck(page().rows.length === 3 && page().toast.running, "restored"); shot("96F-recently-deleted-restored") },
+            () => { press(["red"]); shot("96G-recently-deleted-erase-asks") },
+            () => { recordingCheck(w().shown && w().button === "close", "for good: asked, Keep in focus"); press(["back"]); recordingCheck(!w().shown && page().trash, "Back closes the question only")
+                    press(["red", key(true), "ok"]); wait(900) },
+            () => { recordingCheck(page().rows.length === 2, "erased"); press(["red", key(true), "ok"]); wait(900) },
+            () => { press(["red", key(true), "ok"]); wait(900) },
+            () => { recordingCheck(page().rows.length === 0 && page().empty === "noDeleted", "nothing left there"); shot("96H-recently-deleted-empty") },
+            () => { press(["ok"]); wait(400) },
+            () => { recordingCheck(!page().trash && page().rows.length === 7 && page().rows.some(row => row.r.id === before), "back in the recordings, all seven"); next() },
+            // One that is running
+            () => { press(Array(7).fill("up").concat(["red"])); shot("96I-recordings-delete-live") },
+            () => { recordingCheck(w().buttons.length === 3 && w().button === "close", "running: three choices, Keep recording in focus"); press([key(true), "ok"]); shot("96J-recordings-stopped", 900) },
+            () => { recordingCheck(!w().shown && page().rows.length === 7 && page().rows.every(row => row.r.until === 0), "stopped, the file is kept"); recordingScenario(""); open("Recordings"); wait(900) },
+            () => { press(["ok", key(true), "ok", key(true), key(true), "ok"]); wait(900) },
+            () => { recordingCheck(page().rows.length === 6 && page().box.deleted.length === 4, "stopped and deleted"); next() },
+            // Little space, and what can go wrong
+            () => { recordingScenario("full"); open("Recordings"); wait(900) },
+            () => { press(["red"]); shot("96Q-recordings-delete-live-little-space") },
+            () => { press(["back", "down", "red"]); shot("96K-recordings-delete-little-space") },
+            () => { press(["back", "blue"]); shot("96L-recently-deleted-little-space", 600) },
+            // Not one free byte: no room for Recently deleted either, so it asks again
+            () => { press(["back"]); recordingScenario("driveFull"); open("Recordings"); wait(900) },
+            () => { press(["down", "red", key(true), "ok"]); shot("96Ka-recordings-delete-drive-full", 900) },
+            () => { recordingCheck(w().shown && w().button === "close" && w().buttons.length === 2 && page().rows.length === 7, "drive full: asked again, Keep in focus")
+                    press([key(true), "ok"]); wait(900) },
+            () => { recordingCheck(!w().shown && page().rows.length === 6 && page().box.deleted.length === 0, "drive full: deleted for good"); recordingScenario("failed"); open("Recordings"); wait(900) },
+            () => { press(["down", "red", key(true), "ok"]); shot("96M-recordings-delete-failed", 900) },
+            () => { recordingCheck(w().problem !== "" && w().button === "close" && page().rows.length === 7, "refused: told, still there"); press(["ok", "blue", "ok"]); shot("96N-recently-deleted-restore-failed", 900) },
+            () => { recordingCheck(w().shown && w().problem !== "", "not restored: told"); press(["ok", "back"]); press(Array(7).fill("up").concat(["red", key(true), key(true), "ok"])); shot("96O-recordings-not-stopped", 900) },
+            () => { recordingScenario("noPlay"); open("Recordings"); wait(900) },
+            () => { press(["down", "red", key(true), "ok"]); recordingCheck(w().problem !== "" && !w().waiting, "not sent: told"); press(["ok"]); recordingScenario("hangs"); open("Recordings"); wait(900) },
+            () => { press(["down", "red", key(true), "ok"]); wait(20500) },
+            () => { recordingCheck(w().problem !== "" && !page().pending, "no answer for 20 s: told"); shot("96P-recordings-delete-slow") },
+            () => { press(["ok"]); recordingCheck(!w().shown, "Close closes"); next() },
+            // It cannot be played: why
+            () => { recordingScenario("gone"); open("Recordings"); wait(900) },
+            () => { press(["down", "ok", "ok"]); shot("96z-recordings-play-gone", 900) },
+            () => { recordingCheck(w().shown && w().problem !== "" && w().button === "close", "gone: told"); press(["ok"]); wait(300) },
+            () => { recordingCheck(!w().shown, "Close closes"); recordingScenario("busy"); open("Recordings"); wait(900) },
+            () => { press(["down", "play"]); shot("96z1-recordings-play-busy", 900) },
+            () => { recordingCheck(w().shown && w().problem !== "" && w().button === "continue" && !w().waiting, "busy: told, can try again"); recordingScenario("noPlay"); press(["ok"]); shot("96z2-recordings-play-failed", 900) },
+            () => { recordingScenario("noReply"); press(["ok"]); shot("96z3-recordings-play-no-answer", 900) },
+            () => { press(["back"]); next() },
+            // 500 of many, a nearly full stick, a network drive, a second drive that does not answer
+            () => { recordingScenario("many"); open("Recordings"); wait(900) },
+            () => { press(Array(9).fill("channelDown")); recordingCheck(page().rows.length === 500 && page().keptIndex === 54, "Ch- jumps six at a time"); shot("96i-recordings-many") },
+            () => { press(Array(90).fill("channelDown")); shot("96j-recordings-many-end", 1200) },
+            () => { recordingScenario("full"); open("Recordings"); shot("96k-recordings-little-space", 1200) },
+            () => { recordingScenario("network"); open("Recordings"); shot("96l-recordings-network", 1200) },
+            () => { recordingScenario("silent"); open("Recordings"); shot("96m-recordings-one-drive-silent", 1200) },
+            // IPTV channels: one begins just now, one sends nothing
+            () => { recordingScenario("noData"); open("Recordings"); wait(900) },
+            () => { recordingCheck(page().rows.length === 9 && page().rows[0].r.problem === "starting" && page().rows[2].r.problem === "silent" && page().rows[2].first, "the one that records nothing has its own heading")
+                    shot("96m1-recordings-starting") },
+            () => { press(["down", "down"]); shot("96m2-recordings-no-data") },
+            () => { press(["ok"]); shot("96m3-recordings-no-data-details") },
+            () => { press(["back"]); next() },
+            // Nothing to list
+            () => { recordingScenario("empty"); open("Recordings"); shot("96n-recordings-empty", 1200) },
+            () => { press(["ok"]); wait(600) },
+            () => { recordingCheck(win.screenName === "Guide", "empty: OK opens the Guide"); recordingScenario("noDrive"); open("Recordings"); shot("96o-recordings-no-drive", 1200) },
+            () => { recordingScenario("dead"); open("Recordings"); shot("96p-recordings-drive-silent", 1200) },
+            () => { recordingScenario("noAnswer"); open("Recordings"); shot("96q-recordings-no-answer", 1200) },
+            () => { Backend.setRecordingScenario(""); press(["ok"]); wait(600) },
+            () => { recordingCheck(page().rows.length === 0 || page().rows.length === 7, "looks again"); recordingScenario("loading"); open("Recordings"); shot("96r-recordings-loading", 600) },
+            () => { recordingScenario(""); open("Home"); next() },
+        ]
+    }
+
+    // The window over the Guide, Home and the Timers screen
+    function timerWindowSteps(language) {
+        const w = () => screenLoader.item.timerWindow
+        const g = () => screenLoader.item
+        const key = forward => (Language.rtl ? forward ? "left" : "right" : forward ? "right" : "left")
+        // The Guide on Favourites, on a row (0 = Nova One HD) and `later` programmes after the one on now
+        const at = (row, later) => { guideList({ id: "fav" }); press(Array(row).fill("down")); press(Array(later).fill(key(true))) }
+        const inList = name => TimerBook.all.filter(t => t.name === name)
+        let count = 0, title = ""
+        return [
+            // Record: the programme on now while another records, one later, its window, saved
+            () => { Language.setLanguage(language); timerScenario("empty"); at(0, 0); wait(1200) },
+            () => { press(["red"]); shot("96a-record-now") },
+            () => { timerCheck(w().shown && w().draft.kind === "record", "Red opens Record"); timerCheck(w().button === "save", "Record in focus")
+                    press(["volumeUp", "back"]); timerCheck(!w().shown, "Back closes"); timerCheck(TimerBook.all.length === 0, "Back saves nothing")
+                    press(Array(3).fill(key(true))); title = g().focusedProgramme.title; press(["red"]); wait(400) },
+            () => { timerCheck(w().draft.begin === w().programme.start - 180 && w().draft.end === w().programme.end + 300, "3 min before, 5 min after")
+                    press(["up", "up", "up", key(false)]); shot("96b-record-later-start-row") },
+            () => { timerCheck(w().draft.begin === w().programme.start - 480, "Left: five minutes earlier")
+                    press(["down", "digit2", "digit3"]); shot("96c-record-typing") },
+            () => { press(["digit7", "digit4", "digit5"]); timerCheck(TimerBook.clock(w().draft.end) === "23:45", "a typed end, 7 ignored")
+                    timerCheck(w().draft.end > w().draft.begin && w().draft.end - w().draft.begin <= 86400, "the end is after the start")
+                    press(["down", key(true), key(true)]); shot("96d-record-repeat") },
+            () => { timerCheck(w().draft.repeated === 31, "Mon-Fri"); press([key(false)]) // Every day: the programme may be on a Saturday
+                    timerCheck(w().draft.repeated === 127, "Every day"); press(["down", "ok"]); shot("96e-record-saved") },
+            () => { timerCheck(!w().shown && inList(title).length === 1 && inList(title)[0].repeated === 127, "saved")
+                    press(["red"]); shot("96f-record-already-a-timer") },
+            () => { timerCheck(w().shown && !!w().timer, "Red on it again opens the timer"); press(["down", "down", "down", "down", key(true), "ok"]); shot("96g-delete-asks") },
+            () => { timerCheck(w().mode === "delete" && w().button === "cancel", "Delete asks, Cancel in focus"); press([key(false), "ok"]); shot("96h-deleted") },
+            () => { timerCheck(TimerBook.all.length === 0, "deleted"); next() },
+            // Hard names, no guide data, an IPTV channel
+            () => { at(3, 1); wait(1200) },
+            () => { press(["red"]); shot("96i-record-arabic-name") },
+            () => { press(["back"]); at(2, 1); wait(1200) },
+            () => { press(["red"]); shot("96j-record-long-name") },
+            () => { press(["back"]); at(5, 0); wait(1200) },
+            () => { press(["red"]); shot("96k-record-no-guide-data") },
+            () => { timerCheck(w().shown && w().draft.end - w().draft.begin === 7200, "no guide data: two hours"); press(["back", "green"]); shot("96l-remind-no-guide-data") },
+            () => { press(["ok"]); Backend.setIptvScenario(""); guideList({ account: 1, filter: "all" }); wait(1500) },
+            () => { count = TimerBook.all.length; press(["red"]); shot("96m-record-iptv") },
+            () => { timerCheck(w().mode === "edit" && w().iptv, "IPTV: Record"); press(["back", "green"]); shot("96n-remind-iptv") },
+            () => { timerCheck(w().mode === "message", "no reminders for IPTV"); press(["ok"]); timerCheck(TimerBook.all.length === count, "nothing saved for IPTV"); next() },
+            // Two at once: the other one waits, records already, or two are in the way
+            () => { timerScenario(""); at(2, 4); wait(1200) },
+            () => { press(["red", "ok"]); shot("96o-conflict") },
+            () => { timerCheck(w().mode === "conflict" && w().button === "keep", "conflict, the other one kept unless asked")
+                    timerCheck(inList("The Lighthouse Keeper")[0].state === "waiting", "nothing changed yet"); press([key(true), "ok"]); shot("96p-conflict-this-one") },
+            () => { timerCheck(!w().shown && inList("The Lighthouse Keeper")[0].state === "off", "the other one is off, still in the list"); timerScenario(""); at(1, 0); wait(1200) },
+            () => { press(["red", "ok"]); shot("96q-conflict-recording") },
+            () => { timerCheck(w().mode === "conflict" && w().buttons.length === 1, "a running one is never given up"); press(["ok"])
+                    timerScenario("two"); at(2, 5); wait(1200) },
+            () => { press(["red", "up", "up"].concat(Array(6).fill(key(true)), ["ok", "ok"])); shot("96r-conflict-two") },
+            () => { timerCheck(w().severalInTheWay, "two in the way"); press(["up"]); shot("96s-conflict-two-pick") },
+            () => { press(["ok"]); wait(500) },
+            () => { timerCheck(w().mode === "conflict" && w().conflict.length === 1, "one left"); press(["back"]); wait(300) },
+            () => { timerCheck(inList("The Lighthouse Keeper")[0].state === "waiting", "Back: nothing was turned off"); next() },
+            // No drive, a small stick, refused, no answer in time
+            () => { timerScenario("noDrive"); at(0, 4); wait(1200) },
+            () => { press(["red"]); shot("96t-no-drive") },
+            () => { timerCheck(w().button === "cancel", "no drive: Cancel in focus"); press([key(false), "ok"]); wait(500) },
+            () => { timerCheck(!w().shown, "saved anyway"); at(0, 0); wait(1200) },
+            () => { timerScenario("noDrive"); press(["down", "red"]); shot("96u-no-drive-now") },
+            () => { timerCheck(w().buttons.length === 1, "no drive: record now is not offered"); press(["ok"]); timerScenario("fat"); at(2, 1); wait(1200) },
+            () => { press(["red", "up", "up", key(true), key(true), key(true), key(true), key(true), key(true)]); shot("96v-small-stick") },
+            () => { press(["back"]); timerScenario("refuse"); press(["red", "ok"]); shot("96w-refused") },
+            () => { timerCheck(w().mode === "message", "refused: told"); press(["ok"]); timerScenario("empty"); at(3, 2); wait(1200) },
+            // Remind: Green or OK on a programme still to come; not on the one on now
+            () => { press(["green"]); shot("97a-remind") },
+            () => { timerCheck(w().draft.kind === "remind" && w().draft.begin === w().programme.start, "Remind: when it starts")
+                    timerCheck(w().draft.wake === false, "stays in standby unless chosen"); press(["up", key(true)]); shot("97b-remind-wake") },
+            () => { timerCheck(w().draft.wake === true, "Wake up chosen"); press(["down", "ok"]); shot("97c-remind-saved") },
+            () => { timerCheck(TimerBook.all.length === 1 && TimerBook.all[0].kind === "remind" && TimerBook.all[0].wake, "reminder saved"); at(1, 1); wait(1200) },
+            () => { press(["ok"]); shot("97d-remind-with-ok") },
+            () => { timerCheck(w().shown && w().remind, "OK on a programme to come: Remind"); press(["back"]); at(0, 0); wait(1200) },
+            () => { press(["green"]); shot("97e-remind-already-started") },
+            () => { timerCheck(w().mode === "message", "already started: told"); press(["ok"]); open("Watch"); wait(1200) },
+            // A timer starts: our own notice over live TV
+            () => { Backend.startFakeTimer("record", "المسلسل الرمضاني الطويل جداً: الحلقة 12 من الموسم الثالث", "Nova One HD"); shot("97f-notice-recording") },
+            () => { Backend.startFakeTimer("remind", "The Lighthouse Keeper", "Arena Sport 2"); shot("97g-notice-reminder") },
+            // Record on Home: the programme on now, no guide data, an IPTV channel, nothing playing
+            () => { Backend.setIptvScenario(""); Backend.iptvStop(); timerScenario("empty"); zapFavourite(1); open("Home"); wait(1500) },
+            () => { press([key(true)]); shot("98a-home-record-button") },
+            () => { press(["ok"]); shot("98b-home-record") },
+            () => { timerCheck(w().shown && w().draft.kind === "record" && w().programme !== null, "Home: Record opens for the programme on now")
+                    press(["ok"]); wait(600) },
+            () => { timerCheck(!w().shown && TimerBook.all.length === 1 && TimerBook.all[0].state === "running", "recording"); shot("98c-home-recording", 300) },
+            () => { press(["ok"]); shot("98d-home-recording-window") },
+            () => { timerCheck(!!w().timer && w().buttons.some(b => b.key === "stop"), "a running one can be stopped"); timerCheck(w().rows.length === 1, "running: only the end can change")
+                    press(["down", key(true), "ok"]); wait(600) },
+            () => { timerCheck(TimerBook.all.length === 0, "stopped"); shot("98e-home-stopped", 300) },
+            // The box cannot start it (no signal): said at once
+            () => { timerScenario("noSignal"); wait(4000) },
+            () => { press(["ok"]); wait(300) },
+            () => { press(["ok"]); shot("98e1-home-record-no-signal", 300) },
+            () => { timerCheck(!w().shown && TimerBook.all.length === 1 && TimerBook.all[0].late, "no signal: it waits"); timerScenario("empty"); wait(300) },
+            () => { zapFavourite(6); open("Home"); wait(1500) },
+            () => { press([key(true), "ok"]); shot("98f-home-record-no-guide-data") },
+            () => { timerCheck(w().shown && w().programme === null, "no guide data: two hours"); press(["back", key(false)]); wait(300) },
+            () => { timerCheck(!w().shown, "Back closes, Home has the keys again"); Session.playIptv({ account: 1, key: "x103", ref: "iptv:1:x103" }, "all", ""); wait(1500) },
+            () => { open("Home"); wait(1500) },
+            () => { press([key(true), "ok"]); shot("98g-home-record-iptv") },
+            () => { timerCheck(w().mode === "edit" && w().iptv, "Home: Record on IPTV"); press(["back"]); Backend.setIptvScenario("nothingPlays"); open("Home"); wait(1200) },
+            () => { press([key(true), "ok"]); shot("98h-home-nothing-playing") },
+            () => { timerCheck(!w().shown, "nothing playing: a line, no window"); Backend.setIptvScenario(""); zapFavourite(1); next() },
+            // The Timers screen's keys: change, off and on, delete, a conflict, a running one
+            () => { timerScenario(""); open("Timers"); wait(600); press(["down", "ok"]); },
+            () => { timerCheck(w().shown && w().timer.name === "The Lighthouse Keeper", "OK opens the timer in focus"); shot("99a-timers-change") },
+            () => { count = w().draft.begin; press([key(true)]); shot("99b-timers-change-day") },
+            () => { timerCheck(TimerBook.dayText(w().draft.begin) === TimerBook.dayText(count + 86400), "Day: one later"); press(["down", "digit0", "digit7", "digit1", "digit5"]); wait(300) },
+            () => { timerCheck(TimerBook.clock(w().draft.begin) === "07:15", "typed start"); timerCheck(w().draft.end - w().draft.begin === 4080, "a new start keeps the length")
+                    press(["ok", "ok"]); wait(600) },
+            () => { const t = inList("The Lighthouse Keeper")[0]; timerCheck(!w().shown && TimerBook.clock(t.begin) === "07:15", "saved")
+                    timerCheck(g().current.id === t.id, "the changed timer keeps the focus"); shot("99c-timers-changed", 300) },
+            () => { press(["yellow"]); wait(600) },
+            () => { timerCheck(inList("The Lighthouse Keeper")[0].state === "off", "Yellow turns off"); shot("99d-timers-turned-off", 300) },
+            () => { press(["yellow"]); wait(600) },
+            () => { timerCheck(inList("The Lighthouse Keeper")[0].state === "waiting", "Yellow turns on again"); press(["red"]); shot("99e-timers-delete") },
+            () => { count = TimerBook.all.length; press(["ok"]); wait(400) },
+            () => { timerCheck(TimerBook.all.length === count && !w().shown, "Cancel in focus: nothing deleted"); press(["red", key(false), "ok"]); wait(600) },
+            () => { timerCheck(TimerBook.all.length === count - 1 && inList("The Lighthouse Keeper").length === 0, "deleted, only this one"); press(Array(9).fill("up").concat(["yellow"])); shot("99f-timers-running-one") },
+            () => { timerCheck(w().shown && w().buttons.some(b => b.key === "stop"), "Yellow on a running one: its window"); press(["back"].concat(Array(9).fill("down"), ["ok"])); wait(300) },
+            () => { timerCheck(w().mode === "delete" && w().timer.state === "done", "a finished one can only be deleted"); press(["back"]); next() },
+            // By hand: what, channel, day over midnight, times, weekly
+            () => { press(["green"]); shot("99g-add-by-hand") },
+            () => { timerCheck(w().byHand && w().draft.ref === Backend.currentRef, "starts at the channel playing"); timerCheck(w().draft.begin > Date.now() / 1000 && w().rows.every(r => r.note === ""), "the next full hour, not right away"); press(["down", "channelDown"]); wait(200)
+                    press([key(false), key(false), key(false), key(false), key(false)]); shot("99h-add-channel") },
+            () => { press(["down", key(true), key(true), "down", "digit2", "digit3", "digit3", "digit0", "down", "digit0", "digit1", "digit1", "digit5"])
+                    press(["down", key(true), key(true), key(true)]); shot("99i-add-over-midnight") },
+            () => { timerCheck(TimerBook.clock(w().draft.begin) === "23:30" && w().draft.end - w().draft.begin === 6300, "23:30 to 01:15 the next day")
+                    timerCheck(w().draft.repeated === TimerBook.dayBit(new Date(w().draft.begin * 1000)), "every week on that day")
+                    press(["up", "up", "up", key(true)]); timerCheck(w().draft.repeated === TimerBook.dayBit(new Date(w().draft.begin * 1000)), "the weekly day follows the day")
+                    press(["up", "up", key(true)]); shot("99j-add-remind") },
+            () => { timerCheck(w().remind && w().rows.some(r => r.key === "wake"), "Remind by hand"); press([key(true)])
+                    timerCheck(!w().remind && w().draft.end - w().draft.begin === 3600, "back to Record"); count = TimerBook.all.length; press(["ok", "ok"]); shot("99k-added", 700) },
+            () => { timerCheck(!w().shown && TimerBook.all.length === count + 1, "added"); timerCheck(g().current.repeated !== 0 && TimerBook.clock(g().current.begin) === "23:30", "the new one has the focus"); next() },
+            // A programme that began before midnight and is on now: its end is "next day" only when it is tomorrow
+            () => { const now = Date.now() / 1000, end = now + 2400
+                    w().openProgramme("record", { ref: Backend.currentRef, name: "Late film" }, { title: "Late film", start: TimerBook.midnight(0) - 1800, end: end })
+                    timerCheck(w().soon && w().endsNextDay === (w().draft.end >= TimerBook.midnight(1)), "began yesterday, ends today: not next day"); shot("99k2-began-before-midnight") },
+            () => { press(["back"]); next() },
+            // Marks in the Guide: a recording, a reminder, both kinds in focus
+            () => { timerScenario("empty"); at(1, 1); wait(1200) },
+            () => { press(["red", "ok"]); wait(600) },
+            () => { press([key(true)]); press(["green", "ok"]); wait(600) },
+            () => { press(["down", "down", key(true), "green", "ok"]); wait(600) },
+            () => { press([key(false), key(false)]); shot("99l-guide-marks", 7000) },
+            () => { timerCheck(TimerBook.all.length === 3, "three timers"); press(["up", "up"]); shot("99m-guide-mark-in-focus") },
+            () => { timerScenario(""); next() },
+            () => { timerScenario(""); open("Home"); next() },
+        ]
+    }
+
     Component.onCompleted: {
         // "iptv-en", "iptv-fr", "iptv-ar": one language of the IPTV part
         steps = ["iptv-en", "iptv-fr", "iptv-ar"].includes(shotsPart) ? iptvSteps(shotsPart.slice(5))
@@ -1999,6 +2513,14 @@ Item {
               : shotsPart === "infobar-store" ? storeSteps("en").concat(storeSteps("fr"), storeSteps("ar"))
               : ["plugins-en", "plugins-fr", "plugins-ar"].includes(shotsPart) ? pluginSteps(shotsPart.slice(8))
               : ["guide-en", "guide-fr", "guide-ar"].includes(shotsPart) ? guideSteps(shotsPart.slice(6))
+              : ["timers-en", "timers-fr", "timers-ar"].includes(shotsPart) ? timerSteps(shotsPart.slice(7))
+              : ["recordings-en", "recordings-fr", "recordings-ar"].includes(shotsPart) ? recordingSteps(shotsPart.slice(11))
+              : ["tuner-en", "tuner-fr", "tuner-ar"].includes(shotsPart) ? tunerSteps(shotsPart.slice(6))
+              : ["iptvrec-en", "iptvrec-fr", "iptvrec-ar"].includes(shotsPart) ? iptvRecordSteps(shotsPart.slice(8))
+              : shotsPart === "iptvrec" ? iptvRecordSteps("en").concat(iptvRecordSteps("fr"), iptvRecordSteps("ar"))
+              : shotsPart === "tuner" ? tunerSteps("en").concat(tunerSteps("fr"), tunerSteps("ar"))
+              : shotsPart === "recordings" ? recordingSteps("en").concat(recordingSteps("fr"), recordingSteps("ar"))
+              : shotsPart === "timers" ? timerSteps("en").concat(timerSteps("fr"), timerSteps("ar"))
               : shotsPart === "guide" ? guideSteps("en").concat(guideSteps("fr"), guideSteps("ar"))
               : shotsPart === "plugins" ? pluginSteps("en").concat(pluginSteps("fr"), pluginSteps("ar"))
               : shotsPart === "infobar-broadcast" ? broadcastSteps("en").concat(broadcastSteps("fr"), broadcastSteps("ar"))

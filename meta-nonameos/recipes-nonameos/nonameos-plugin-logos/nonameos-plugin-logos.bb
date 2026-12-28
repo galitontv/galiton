@@ -8,6 +8,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/GPL-2.0-only;m
                     file://${COREBASE}/meta/files/common-licenses/GPL-2.0-or-later;md5=fed54355545ffd980b814dab4a3b312c \
                     file://${COREBASE}/meta/files/common-licenses/GPL-3.0-only;md5=c79ff39f19dfec6d293b95dea7b07891 \
                     file://${COREBASE}/meta/files/common-licenses/PD;md5=b3597d12946881e13cb3b548d1173851"
+# 1.2.1: our own see-through logo for Dream-Explorer (owner, 27 Dec)
 # 1.2.0: 114 more plugin tiles, logos 10 % see-through on the full tiles; SetPicon's sharp logo removed (TV
 #        channel logos, brands) (owner, 22 Dec)
 # 1.1.0: the plugin tile pack (22 Dec, DECISIONS "Plugin tile pictures: one pack")
@@ -15,7 +16,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/GPL-2.0-only;m
 #        brand logos and AudioSync left out: branding/plugin-logos/exclude.txt, README)
 # 1.0.1: licence label GPL-2.0-only (13 Dec)
 # 1.0.0: 7 plugins of the beta images (12 Dec; brand logos left out)
-PV = "1.2.0"
+PV = "1.2.1"
 
 require conf/nonameos-src.inc
 inherit externalsrc allarch python3native

@@ -145,7 +145,7 @@ FocusScope {
              : page.mode === "remove" || page.mode === "form" || page.mode === "guide" ? []
              : page.onSwitch ? [["OK", qsTr("On / off")], [qsTr("Back"), qsTr("Apps")]]
              : page.onAdd ? [["OK", qsTr("Add account")], [qsTr("Back"), qsTr("Apps")]]
-             : [["OK", qsTr("Refresh")], ["", qsTr("EPG and picons"), Tokens.keyGreen], ["", qsTr("Groups"), Tokens.keyYellow],
+             : [["OK", qsTr("Refresh")], ["", qsTr("Account settings"), Tokens.keyGreen], ["", qsTr("Groups"), Tokens.keyYellow],
                 ["", qsTr("Remove"), Tokens.keyRed], [qsTr("Back"), qsTr("Apps")]]
 
         Row {

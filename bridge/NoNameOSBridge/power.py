@@ -57,6 +57,16 @@ def _started(*args):
 		_broadcast({"type": "event", "event": "standbyStarted"})
 
 
+def _viewer_is_there():
+	# A box woken by a timer waits for one key press; without it Enigma2 goes back to standby when the
+	# recording starts, and may switch off after it. Our UI holds the remote, so that key never came.
+	try:
+		from RecordTimer import RecordTimerEntry
+		RecordTimerEntry.keypress()
+	except Exception as error:
+		log.warning("Enigma2 not told that someone woke the box: %s", error)
+
+
 def power(msg):
 	# {"standby": true|false} switches; without it, only tells the state
 	want = msg.get("standby")
@@ -67,6 +77,7 @@ def power(msg):
 		api.session.open(Screens.Standby.Standby)
 	elif want is False and _in_standby():
 		log.info("wake up requested")
+		_viewer_is_there()
 		Screens.Standby.inStandby.Power()
 	# the Standby screen starts on the next main loop turn, so report what was asked
 	return {"standby": want if want is not None else _in_standby()}

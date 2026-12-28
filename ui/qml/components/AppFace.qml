@@ -33,6 +33,21 @@ Rectangle {
     property bool darkCard: false   // "Dark": the GlowCard on near-black
     // "Full picture" (owner, 22 Dec): the finished tile, background and logo in one
     property bool fullArt: false
+    // Apps screen (owner, 26 Dec; docs/mockups/apps-calm-tiles-a.png): with fullArt, plain, muted tiles in the
+    // app's colour under their own logo instead of the finished picture; the selected tile (lit) only gets a stronger
+    // colour, as Home's channels do (owner: no finished picture in focus).
+    // A plugin whose picture is all there is (Dream-Explorer's photo) keeps it, a little darker while not selected.
+    property bool quiet: false
+    readonly property bool hushed: quiet && full
+    // The Apps screen's "Calm" style (owner's reference picture, 27 Dec), with quiet: every tile the same clear glass, the colour is only in the
+    // logo; the selected one is dark (its light: Apps.qml). The name stands in the tile, never under it.
+    property bool clearGlass: false
+    readonly property bool iconAndName: clearGlass && hushed && item.kind === "plugin" && !item.logo && !photo
+                                        && !!item.image && pic.status !== Image.Error
+    readonly property bool photo: finished && !item.logo
+    // One plain colour, equally bright on every tile (owner, 26 Dec: no gradient, brighter): only the hue is the app's
+    readonly property color quietColour: Qt.hsla(Math.max(0, hint.hslHue), Math.min(hint.hslSaturation, lit ? 0.5 : 0.36), lit ? 0.38 : 0.3, 1)
+    readonly property color hint: artwork ? (item.icon === "health" ? Tokens.ok : Tokens.accent) : glowColour
     // The glow's colour: the pack's, else the plugin's logo's, else its name's
     readonly property color glowColour: artwork ? litColour : item.glow ? item.glow
                                       : item.tint ? item.tint : Tokens.logoColors[colorIndex % Tokens.logoColors.length]
@@ -47,7 +62,7 @@ Rectangle {
     readonly property bool full: fullArt && (item.kind === "plugin" || artwork)
     readonly property bool finished: full && item.kind === "plugin" && !!item.tile && tileArt.status !== Image.Error
     // The pack's logo in every other style
-    readonly property bool packLogo: item.kind === "plugin" && !full && !!item.logo && logoArt.status !== Image.Error
+    readonly property bool packLogo: item.kind === "plugin" && (!full || hushed) && !!item.logo && logoArt.status !== Image.Error
     // Pictures are cut to the tile's shape once, at the screen's own pixels (AppIconImages)
     function shaped(url, w, h, corner) {
         const dpr = Screen.devicePixelRatio || 1
@@ -55,6 +70,7 @@ Rectangle {
     }
     // The automatic background's colour, as the picture store wants it ("rrggbb")
     readonly property string autoColour: String(glowColour).slice(-6)
+    property bool symbolOnly: false   // their symbol alone (Home, "Title inside" tiles)
     // Our apps (IPTV, Box health) have their own artwork (AppArt), which draws its own background
     readonly property bool artwork: item.kind === "app" && (item.icon === "iptv" || item.icon === "health")
     // A plugin card: glass background and the light layers (with or without its own logo)
@@ -132,7 +148,8 @@ Rectangle {
     Image {
         id: tileArt
         anchors.fill: parent
-        source: !face.full ? ""
+        visible: !face.hushed || face.photo
+        source: !face.full || (face.quiet && (face.artwork || !!face.item.logo)) ? ""   // quiet: read only when it is shown
               : face.shaped(face.artwork ? "image://appicon/app-" + face.item.icon : face.item.tile || "", face.width, face.height, face.radius)
         asynchronous: false
         cache: true
@@ -141,19 +158,31 @@ Rectangle {
     Loader {
         anchors.fill: parent
         active: face.full && face.item.kind === "plugin" && !face.finished
+        visible: !face.hushed
         sourceComponent: Image {
             source: face.shaped("image://appicon/auto-" + face.autoColour, face.width, face.height, face.radius)
             asynchronous: false
         }
     }
+    // The quiet tile, and the shade over a photo
+    Rectangle {
+        anchors.fill: parent
+        visible: face.hushed
+        radius: face.radius
+        border.width: 1
+        border.color: Tokens.line
+        color: face.photo ? Tokens.withAlpha(Tokens.background, face.lit ? 0 : 0.2)
+             : face.clearGlass ? (face.lit ? Tokens.withAlpha(Tokens.background, 0.6) : Tokens.withAlpha(Tokens.textPrimary, 0.09))
+             : face.quietColour
+    }
     // The pack's logo: the same place and size as in the finished tile, larger on "Flat launcher"
     Image {
         id: logoArt
         anchors.centerIn: parent
-        width: Math.round(face.width * (face.largeLogo ? 1.15 : 1))
-        height: Math.round(face.height * (face.largeLogo ? 1.15 : 1))
+        width: Math.round(face.width * (face.largeLogo || face.clearGlass ? 1.15 : 1))
+        height: face.clearGlass ? Math.round(width * 0.45) : Math.round(face.height * (face.largeLogo ? 1.15 : 1))
         visible: face.packLogo
-        source: face.item.kind === "plugin" && !face.full ? face.shaped(face.item.logo || "", width, height, 0) : ""
+        source: face.item.kind === "plugin" && (!face.full || face.quiet) ? face.shaped(face.item.logo || "", width, height, 0) : ""
         asynchronous: false
         cache: true
     }
@@ -161,9 +190,10 @@ Rectangle {
     Image {
         id: pic
         anchors.centerIn: parent
+        anchors.horizontalCenterOffset: face.iconAndName ? -face.width * 0.29 : 0   // mirrored by itself in Arabic
         // a little smaller than the tile allows: the glass around it carries the card
         // largeLogo: a bigger share of the tile, but never blown up past 1.3x the decoded logo (it would blur)
-        width: face.largeLogo ? Math.min(sourceSize.width * 1.3, face.areaWidth * 0.66) : Math.min(sourceSize.width, face.areaWidth * 0.64)
+        width: face.iconAndName ? face.width * 0.28 : face.largeLogo ? Math.min(sourceSize.width * 1.3, face.areaWidth * 0.66) : Math.min(sourceSize.width, face.areaWidth * 0.64)
         height: face.largeLogo ? Math.min(sourceSize.height * 1.3, face.areaHeight * 0.5) : Math.min(sourceSize.height, face.areaHeight * 0.5)
         visible: face.item.kind === "plugin" && !!face.item.image && status !== Image.Error && !face.finished && !face.packLogo
         source: face.item.kind === "plugin" ? (face.item.image || "") : ""
@@ -255,6 +285,27 @@ Rectangle {
             font.weight: Tokens.weightMedium
         }
     }
+    // Clear glass: a plugin's own small icon with its name beside it, as the pack's logos
+    Text {
+        visible: face.iconAndName
+        anchors.right: parent.right
+        anchors.rightMargin: Tokens.spaceXS
+        anchors.verticalCenter: parent.verticalCenter
+        width: face.width * 0.52
+        height: face.height * 0.7
+        text: face.item.title || ""
+        horizontalAlignment: Text.AlignLeft
+        verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.WordWrap
+        fontSizeMode: Text.Fit   // a long word gets smaller, never cut in two
+        minimumPixelSize: 15
+        maximumLineCount: 2
+        elide: Text.ElideRight
+        color: Tokens.textPrimary
+        font.family: Tokens.fontFamily
+        font.pixelSize: Tokens.textSmall
+        font.weight: Tokens.weightSemibold
+    }
     // No usable icon: the name, as the box gives it (not translated)
     Text {
         visible: face.item.kind === "plugin" && !pic.visible && !face.finished && !face.packLogo
@@ -305,7 +356,8 @@ Rectangle {
         active: face.artwork
         sourceComponent: AppArt {
             kind: face.item.icon
-            title: face.item.title || ""
+            title: face.symbolOnly ? "" : face.item.title || ""
+            symbolSize: face.symbolOnly ? 84 : face.clearGlass ? 76 : 66
             radius: face.radius
             bare: face.homeFinish || face.full   // only the symbol and name, on the plate or the full picture
         }

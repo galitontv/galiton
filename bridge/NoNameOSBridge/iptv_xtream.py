@@ -81,10 +81,11 @@ def _int(value, default=None):
 
 
 def parse_account(data):
-	"""player_api answer without action -> {ok, status, maxConnections, expires}. Never returns the login."""
+	"""player_api answer without action -> {ok, status, maxConnections, expires, active}. active: connections in use
+	now, None when the provider does not say. Never returns the login."""
 	info = data.get("user_info") if isinstance(data, dict) else None
 	if not isinstance(info, dict):
-		return {"ok": False, "status": "bad answer", "maxConnections": 1, "expires": None}
+		return {"ok": False, "status": "bad answer", "maxConnections": 1, "expires": None, "active": None}
 	status = _clean(str(info.get("status") or ""), 40)
 	auth = _int(info.get("auth"), 0) == 1
 	max_cons = _int(info.get("max_connections"), 1)
@@ -93,6 +94,7 @@ def parse_account(data):
 		"status": status or ("Active" if auth else "Not signed in"),
 		"maxConnections": max_cons if max_cons and max_cons > 0 else 1,
 		"expires": _int(info.get("exp_date")),
+		"active": _int(info.get("active_cons")),
 	}
 
 

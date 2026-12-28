@@ -44,6 +44,24 @@ public:
     QVariantMap guideSettings() const override { return m_guideSettings; }
     bool setGuideSetting(bool on, const QString &time) override;
     bool guideUpdateNow() override;
+    // Timers (FakeTimers.cpp): hard cases, and Enigma2's answers with one tuner.
+    // Scenarios: "", "empty", "hundred", "two", "noDrive", "fat", "network", "late", "refuse", "noSignal"
+    QVariantMap timers() const override;
+    void loadTimers() override { emit timersChanged(); }
+    bool timerRequest(const QString &what, const QVariantMap &fields) override;
+    Q_INVOKABLE void setTimerScenario(const QString &scenario);
+    Q_INVOKABLE void startFakeTimer(const QString &kind, const QString &name, const QString &channel) { emit timerStarted(kind, name, channel); }
+    // No free tuner and its sisters; "" = the next zap works
+    Q_INVOKABLE void setTuneScenario(const QVariantMap &problem) { setTuneProblem(problem); }
+    // Recordings (FakeRecordings.cpp): hard cases.
+    // Scenarios: "", "empty", "many", "noDrive", "dead", "silent", "full", "network", "loading", "noAnswer",
+    // "deletedOnly", refusals: "gone", "busy", "noPlay", "noReply", "failed", "hangs"
+    QVariantMap recordings() const override { return m_recordings; }
+    void loadRecordings(bool fresh) override;
+    void loadRecordingInfo(const QString &id) override;
+    bool playRecording(const QString &id, bool fromStart) override;
+    bool recordingRequest(const QString &what, const QString &id, bool stop) override;
+    Q_INVOKABLE void setRecordingScenario(const QString &scenario);
     void endHandover() override;
     QVariantMap tracks() const override;
     QVariantMap boxInfo() const override;
@@ -195,6 +213,18 @@ private:
     QVariantMap m_boxSettings = fakeBoxSettings(QStringLiteral("Europe"));
     static QVariantMap fakeBoxSettings(const QString &area);
     // Programme guide: EPG Import with two sources, its own time a little after ours (as on a real box)
+    void makeTimers();
+    void countRecordings();
+    QVariantMap timerAnswer(const QString &what, const QVariantMap &fields);
+    QVariantList m_timers;
+    int m_timerNext = 0;
+    QString m_timerScenario;
+    void makeRecordings();
+    QVariantMap m_recordings;
+    QString m_recordingScenario;
+    QString m_playedRecording;         // in the pretend player
+    QHash<QString, QString> m_recordingState;   // id -> "stopped", "deleted", "erased", "restored"
+    QHash<QString, int> m_stoppedAt;   // where the viewer left it (id -> seconds)
     QVariantMap m_guideSettings {
         { QStringLiteral("on"), true }, { QStringLiteral("time"), QStringLiteral("05:00") },
         { QStringLiteral("iptv"), QVariantMap { { QStringLiteral("accounts"), 2 }, { QStringLiteral("refreshed"), 1764824400 },

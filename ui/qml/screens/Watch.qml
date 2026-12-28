@@ -34,6 +34,8 @@ FocusScope {
     // ask for when the run stops
     property string satTarget: ""
     property string satPending: ""
+    // The box kept the old channel (no free tuner): Ch+/Ch- goes on from the refused one, never back to it
+    property string satRefused: ""
     // Nothing but the picture shows (Main's update notice may slide in)
     readonly property bool pictureOnly: !infobar.shown && !trackPanel.shown && !playerPanel.shown && typed === ""
                                         && !retryTimer.running && !noticeTimer.running
@@ -113,7 +115,7 @@ FocusScope {
                 watch.iptvPending = ({})
                 watch.iptvTarget = ""
             }
-            if (!ok)
+            if (!ok && error !== "recording")   // Main asks then (RecordingAsk)
                 watch.say(words.playErrorText(error))
             watch.showInfobar()
         }
@@ -125,7 +127,10 @@ FocusScope {
             }
             watch.showInfobar()
         }
-        function onIptvStreamEnded(channel) { watch.say(words.playErrorText(channel.why === "start" ? "not started" : "stream ended")) }
+        function onIptvStreamEnded(channel) {
+            if (channel.why !== "recording")   // Main says it, for as long as nothing plays (TuneText)
+                watch.say(words.playErrorText(channel.why === "start" ? "not started" : "stream ended"))
+        }
         function onIptvReconnecting(channel) { watch.say(qsTr("The connection dropped. Reconnecting…")) }
     }
 
@@ -137,12 +142,13 @@ FocusScope {
     function zapStep(step) {
         if (iptvMode)
             return iptvStep(step)
-        const ref = Backend.stepChannel(Session.zapBouquetId, satTarget || Backend.currentRef, step)
+        const ref = Backend.stepChannel(Session.zapBouquetId, satTarget || satRefused || Backend.currentRef, step)
         if (ref === "") {
             notice.text = qsTr("Open the channel list to pick a bouquet first.")
             noticeTimer.restart()
             return
         }
+        satRefused = ""
         satTarget = ref
         if (satQuiet.running) {
             satPending = ref   // a quick run: asked for when it stops
@@ -159,6 +165,7 @@ FocusScope {
         satSettle.stop()
         satPending = ""
         satTarget = ""
+        satRefused = ""
     }
     Timer {
         id: satQuiet
@@ -423,7 +430,12 @@ FocusScope {
     // Any channel change (here or elsewhere) brings the infobar up.
     Connections {
         target: Backend
+        function onTuneProblemChanged() {
+            if (Backend.tuneProblem.kept && !satQuiet.running)
+                watch.satRefused = watch.satTarget
+        }
         function onCurrentChanged() {
+            watch.satRefused = ""
             if (trackPanel.shown)
                 trackPanel.close()
             if (playerPanel.shown) {

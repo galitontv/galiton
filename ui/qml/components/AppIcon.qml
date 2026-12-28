@@ -4,7 +4,7 @@ import NoNameOS
 // Line icons for the Apps center tiles and the IPTV app, drawn once per change (no image files, so
 // nothing to license). kind: "iptv" (screen with a play sign), "skin" (palette), "add" (plus),
 // "account" (list with lines), "star" (filled: a favourite), "health" (screen with a pulse line),
-// "retry" (a circular arrow: Try again in the store), "search" (a magnifier), "plugin" (a square with a plus: a plugin from a feed), "store" (a shopping bag: the Store entry, "Get more in the Store"), "grid" (four squares: All), "infobar" (a screen with a bottom bar), "module" (an arrow out of a box), "dish" / "aerial" / "globe" (signal source in the Cinematic infobar: satellite, terrestrial/cable, IPTV). Always drawn left to right (icons do not mirror).
+// "retry" (a circular arrow: Try again in the store), "search" (a magnifier), "plugin" (a square with a plus: a plugin from a feed), "store" (a shopping bag: the Store entry, "Get more in the Store"), "grid" (four squares: All), "infobar" (a screen with a bottom bar), "pin" (a drawing pin: an app on Home), "module" (an arrow out of a box), "dish" / "aerial" / "globe" (signal source in the Cinematic infobar: satellite, terrestrial/cable, IPTV). Always drawn left to right (icons do not mirror).
 Item {
     id: icon
     property string kind: "iptv"
@@ -64,6 +64,19 @@ Item {
                     ctx.beginPath()
                     ctx.moveTo(...p(0.43, 0.34)); ctx.lineTo(...p(0.64, 0.46)); ctx.lineTo(...p(0.43, 0.58)); ctx.closePath()
                     ctx.fill()
+                } else if (kind === "pin") {
+                    // A drawing pin, leaning: head, collar and body filled, the needle a line
+                    ctx.translate(w / 2, h / 2)
+                    ctx.rotate(Math.PI / 5)
+                    ctx.translate(-w / 2, -h / 2)
+                    const q = (fx, fy) => ctx.lineTo(...p(fx, fy))
+                    ctx.moveTo(...p(0.32, 0.1))
+                    q(0.68, 0.1); q(0.62, 0.2); q(0.62, 0.42); q(0.78, 0.6); q(0.22, 0.6); q(0.38, 0.42); q(0.38, 0.2)
+                    ctx.closePath()
+                    ctx.fill()
+                    ctx.moveTo(...p(0.5, 0.6))
+                    q(0.5, 0.94)
+                    ctx.stroke()
                 } else if (kind === "skin") {
                     ctx.arc(x0 + s / 2, y0 + s / 2, s * 0.38, 0, Math.PI * 2)
                     ctx.stroke()

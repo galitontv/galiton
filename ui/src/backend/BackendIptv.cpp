@@ -447,6 +447,8 @@ bool Backend::iptvSetAccountGuide(int account, const QVariantMap &changes)
         params.insert(QStringLiteral("guideDays"), changes.value(QStringLiteral("guideDays")).toInt());
     if (changes.contains(QStringLiteral("insecure")))
         params.insert(QStringLiteral("insecure"), changes.value(QStringLiteral("insecure")).toBool());
+    if (changes.contains(QStringLiteral("connections")))
+        params.insert(QStringLiteral("connections"), changes.value(QStringLiteral("connections")).toInt());
     return iptvCall(QStringLiteral("iptvAccountSet"), params, [this, account](const QVariantMap &reply) {
         const bool ok = !failedReply(reply);
         if (ok)
@@ -825,6 +827,7 @@ bool Backend::iptvPlay(const QVariantMap &channel)
         return true;
     }
     m_iptvPlayAsked = ref;
+    setTuneProblem({});
     const bool sent = iptvCall(QStringLiteral("iptvPlay"), { { QStringLiteral("account"), account }, { QStringLiteral("key"), key } },
                                [this, row, account](const QVariantMap &reply) {
         const bool ok = !failedReply(reply);
@@ -853,14 +856,33 @@ bool Backend::iptvPlay(const QVariantMap &channel)
                 emit iptvPlayingChanged();
             }
         }
-        if (next.isEmpty() || !iptvPlay(next))
+        if (next.isEmpty() || !iptvPlay(next)) {
             emit iptvPlayDone(ok, error, row);   // not for a channel the viewer already left
+            if (error == QLatin1String("recording"))
+                emit iptvRefused(reply, row);
+        }
     });
     if (!sent) {
         m_iptvPlayAsked.clear();
         qCWarning(lcBackend) << "IPTV play not sent: no connection to the box";
     }
     return sent;
+}
+
+void Backend::setTuneProblem(const QVariantMap &problem)
+{
+    ++m_tuneProblemCount;
+    if (problem.value(QStringLiteral("kept")).toBool()) {
+        // The old picture goes on: a message for a few seconds
+        QTimer::singleShot(8000, this, [this, mine = m_tuneProblemCount] {
+            if (mine == m_tuneProblemCount)
+                setTuneProblem({});
+        });
+    }
+    if (m_tuneProblem == problem)
+        return;
+    m_tuneProblem = problem;
+    emit tuneProblemChanged();
 }
 
 bool Backend::iptvStop()
@@ -896,12 +918,11 @@ void Backend::iptvEndedEvent(int account, const QString &key, const QString &why
         || m_iptvPlaying.value(QStringLiteral("key")).toString() != key
         || m_iptvPlaying.value(QStringLiteral("state")).toString() != QLatin1String("playing"))
         return;
-    qCInfo(lcBackend) << "IPTV stream ended by itself: account" << account << why;
+    qCInfo(lcBackend) << "IPTV stream ended: account" << account << why;
     m_iptvPlaying.insert(QStringLiteral("state"), QStringLiteral("stopped"));
+    m_iptvPlaying.insert(QStringLiteral("why"), why == QLatin1String("start") || why == QLatin1String("recording") ? why : QStringLiteral("end"));
     emit iptvPlayingChanged();
-    QVariantMap ended = m_iptvPlaying;
-    ended.insert(QStringLiteral("why"), why == QLatin1String("start") ? why : QStringLiteral("end"));
-    emit iptvStreamEnded(ended);
+    emit iptvStreamEnded(m_iptvPlaying);
 }
 
 void Backend::iptvPhaseEvent(int account, const QString &key, const QString &phase)
@@ -976,14 +997,16 @@ bool Backend::resetIptvPlayers()
     });
 }
 
-void Backend::iptvPlayingFromBox(const QVariantMap &channel)
+void Backend::iptvPlayingFromBox(const QVariantMap &channel, bool tunerPlays)
 {
     const int account = channel.value(QStringLiteral("account")).toInt();
     const QString key = channel.value(QStringLiteral("key")).toString();
     if (account <= 0 || key.isEmpty()) {
         // Something else plays (a timer, standby, the box's own remote): our stream has ended. A
-        // "Stopped" notice (the stream could not be started) stays until the viewer picks a channel.
-        if (m_iptvPlaying.value(QStringLiteral("state")).toString() == QLatin1String("playing")) {
+        // "Stopped" notice (the stream could not be started) stays until a channel is picked, here or
+        // from a phone, a reminder or a recording that takes the TV.
+        const QString state = m_iptvPlaying.value(QStringLiteral("state")).toString();
+        if (state == QLatin1String("playing") || (tunerPlays && state == QLatin1String("stopped"))) {
             qCInfo(lcBackend) << "IPTV ended: the box plays something else";
             m_iptvPlaying.clear();
             emit iptvPlayingChanged();

@@ -5,7 +5,7 @@ from Components.ConfigList import ConfigListScreen
 from Plugins.Plugin import PluginDescriptor
 from Screens.Screen import Screen
 
-from . import api, apps, av, basics, boxinfo, boxsettings, bootcover, control, debugpage, guide_settings, handover, health, iptv_api, owif, picons, plugins, power, resume, security, startfail, store, tracks, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, guide_settings, health, tracks, volume add commands)
+from . import api, apps, av, basics, boxinfo, boxsettings, bootcover, control, debugpage, guide_settings, handover, health, iptv_api, iptv_record, owif, picons, plugins, power, recordings, recordings_delete, recordings_play, resume, security, startfail, store, takeover, timers, tracks, tuners, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, guide_settings, health, recordings, recordings_play, tracks, volume add commands)
 from .auth import load_or_create_token
 from .branding import product_name
 from .log import get_logger
@@ -53,11 +53,16 @@ def sessionstart(reason, **kwargs):
 		control.watch_service_changes(server.broadcast)
 		handover.start(server.broadcast)
 		power.start(server.broadcast)
+		timers.start(server.broadcast)
+		tuners.start(server.broadcast)
+		recordings_delete.start(server.broadcast)
 		updates.start(server.broadcast)
 		store.start(server.broadcast)
 		plugins.start(server.broadcast)
 		basics.start()   # python and wget for outside installers, once
 		iptv_api.start(server.broadcast)
+		iptv_record.start(server.broadcast)
+		takeover.start(server.broadcast)
 		resume.start()  # plays the last channel again once Enigma2 is up (bug 7)
 		av.sync_output_at_start(broadcast=server.broadcast)
 		config.plugins.nonameos.devmode.addNotifier(_devmode_changed, initial_call=False)
@@ -95,6 +100,9 @@ def main(session, **kwargs):
 def Plugins(**kwargs):
 	# Beta debug page inside OpenWebif: must be added before OpenWebif starts its web server.
 	debugpage.register()
+	# Recording IPTV channels: must be there before Enigma2 reads its timers.
+	iptv_record.install()
+	takeover.install()
 	return [
 		PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart),
 		PluginDescriptor(name=product_name() + " Bridge", description="Bridge for the %s interface" % product_name(),

@@ -1,7 +1,8 @@
 import QtQuick
 import NoNameOS
 
-// Apps > IPTV > an account > "EPG and picons" (Green on the account; docs/DECISIONS.md "IPTV module").
+// Apps > IPTV > an account > "Account settings" (Green on the account; docs/DECISIONS.md "IPTV module"): guide and
+// picons, and how many connections the subscription allows (DECISIONS "Recording IPTV channels").
 // Settings: the account's own guide link (typed with our keyboard; the box never sends it back, so a new
 // one is typed in full), removing it, guide days (Left/Right, up to what the box's storage allows),
 // "Match guide", "Accept the certificate as it is" (off by default; shown only once the box refused the
@@ -36,10 +37,13 @@ FocusScope {
     // The certificate switch only when it matters: this account's last refresh was refused for its certificate
     readonly property bool certRefused: Backend.iptvRefresh.result !== undefined && Backend.iptvRefresh.result.account === account
                                         && Backend.iptvRefresh.result.error === "certificate refused"
-    readonly property var places: ["link"].concat(info.hasOwnGuideLink ? ["removeLink"] : [], ["days", "match"],
+    readonly property var places: ["link"].concat(info.hasOwnGuideLink ? ["removeLink"] : [], ["days", "match", "connections"],
                                                   info.insecure || certRefused ? ["insecure"] : [], ["refresh"])
     readonly property int days: info.guideDays || 3
     readonly property int maxDays: info.guideDaysMax || 3
+    // Watching and recording together: up to what the provider reports; a playlist reports nothing
+    readonly property int connections: info.maxConnections || 1
+    readonly property int connectionsMax: info.connectionsMax || 1
     readonly property bool refreshing: Backend.iptvRefresh.job === account
     readonly property int guideTotal: Backend.iptvRevision < 0 ? -1 : Backend.iptvGuideChannelTotal(account, "")
 
@@ -96,6 +100,11 @@ FocusScope {
         if (!Backend.iptvSetAccountGuide(account, { guideDays: d }))
             say(words.errorText("no answer"), true)
     }
+    function setConnections(value) {
+        const n = Math.max(1, Math.min(connectionsMax, value))
+        if (n !== connections && !Backend.iptvSetAccountGuide(account, { connections: n }))
+            say(words.errorText("no answer"), true)
+    }
     function openPick(channel) {
         matchChannel = channel
         query = ""
@@ -122,7 +131,7 @@ FocusScope {
             if (!ok)
                 return panel.say(words.errorText(error), true)
             if (action === "accountSet")
-                panel.say(qsTr("Saved. It is used at the next refresh."), false)
+                panel.say(panel.place === "connections" ? qsTr("Saved.") : qsTr("Saved. It is used at the next refresh."), false)
             else if (action === "refresh")
                 panel.say("", false)
             else {
@@ -139,14 +148,14 @@ FocusScope {
 
     ScreenFrame {
         anchors.fill: parent
-        title: qsTr("IPTV") + "  ›  " + qsTr("EPG and picons")
+        title: qsTr("IPTV") + "  ›  " + qsTr("Account settings")
         background: "shaded"
         sideShade: 0.95
         hints: panel.editing ? [["OK", qsTr("Type")], ["", qsTr("Delete"), Tokens.keyRed], [qsTr("Back"), qsTr("Close keyboard")]]
              : panel.mode === "settings"
-               ? (panel.place === "days" ? [["‹ ›", qsTr("Change")], [qsTr("Back"), qsTr("Accounts")]]
+               ? (panel.place === "days" || (panel.place === "connections" && panel.connectionsMax > 1) ? [["‹ ›", qsTr("Change")], [qsTr("Back"), qsTr("Accounts")]]
                                          : [["OK", qsTr("Choose")], [qsTr("Back"), qsTr("Accounts")]])
-             : panel.mode === "match" ? [["OK", qsTr("Choose its guide channel")], [qsTr("Back"), qsTr("EPG and picons")]]
+             : panel.mode === "match" ? [["OK", qsTr("Choose its guide channel")], [qsTr("Back"), qsTr("Account settings")]]
              : [["OK", panel.pickIndex < 0 ? qsTr("Search") : qsTr("Match")], [qsTr("Back"), qsTr("Match guide")]]
 
         // ---- Reading side ----
@@ -178,7 +187,7 @@ FocusScope {
                 anchors.topMargin: Tokens.spaceM
                 anchors.left: parent.left
                 anchors.right: parent.right
-                spacing: Tokens.spaceS
+                spacing: panel.places.length > 6 ? Tokens.spaceXS : Tokens.spaceS
                 Repeater {
                     model: panel.places
                     delegate: Focusable {
@@ -186,7 +195,7 @@ FocusScope {
                         required property string modelData
                         readonly property bool here: panel.place === modelData
                         width: parent.width
-                        height: panel.places.length > 5 ? 80 : 104   // six rows still leave room for a two-line message
+                        height: panel.places.length > 6 ? 80 : 88   // seven rows still leave room for a two-line message
                         radius: Tokens.radiusM
                         focusScale: 1.02
                         showRing: false
@@ -204,7 +213,7 @@ FocusScope {
                             anchors.right: parent.right
                             anchors.rightMargin: Tokens.spaceL
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: Tokens.spaceXS
+                            spacing: panel.places.length > 6 ? 2 : Tokens.spaceXS
                             Text {
                                 width: parent.width
                                 horizontalAlignment: Text.AlignLeft
@@ -213,6 +222,7 @@ FocusScope {
                                     : row.modelData === "removeLink" ? qsTr("Remove your own guide link")
                                     : row.modelData === "days" ? qsTr("Guide days")
                                     : row.modelData === "match" ? qsTr("Match guide")
+                                    : row.modelData === "connections" ? qsTr("How many connections does your subscription allow?")
                                     : row.modelData === "insecure" ? qsTr("Accept the certificate as it is")
                                     : qsTr("Refresh now")
                                 color: Tokens.textPrimary
@@ -232,6 +242,9 @@ FocusScope {
                                     : row.modelData === "removeLink" ? qsTr("The list's or the provider's guide is used again.")
                                     : row.modelData === "days" ? "‹  " + qsTr("%n day(s)", "", panel.days) + "  ›"
                                     : row.modelData === "match" ? qsTr("Channels without guide data: pick it by hand.")
+                                    : row.modelData === "connections"
+                                      ? (panel.connectionsMax > 1 ? "‹  " + words.ltr(String(panel.connections)) + "  ›" : words.ltr("1"))
+                                        + (panel.info.kind === "xtream" ? "  ·  " + qsTr("Your provider allows %1").arg(words.ltr(String(panel.connectionsMax))) : "")
                                     : row.modelData === "insecure" ? (panel.info.insecure ? qsTr("On: the provider's https certificate is not checked")
                                                                                          : qsTr("Off. Turn it on only for a provider you trust."))
                                     : panel.refreshing ? words.stageText(Backend.iptvRefresh.stage)
@@ -545,7 +558,7 @@ FocusScope {
                     Text {
                         width: parent.width
                         horizontalAlignment: Text.AlignLeft
-                        text: panel.mode === "settings" ? qsTr("Channel logos") : qsTr("How matching works")
+                        text: panel.mode === "settings" ? (panel.place === "connections" ? qsTr("Connections") : qsTr("Channel logos")) : qsTr("How matching works")
                         color: Tokens.textPrimary
                         font.family: Tokens.fontFamily
                         font.pixelSize: Tokens.textSubtitle
@@ -556,7 +569,9 @@ FocusScope {
                         horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.WordWrap
                         lineHeight: 1.2
-                        text: panel.mode === "settings"
+                        text: panel.mode === "settings" && panel.place === "connections"
+                              ? qsTr("Watching and recording count together: with 1, you cannot watch one channel of this account and record another. Set only what your subscription allows. A provider may block an account that opens more.")
+                              : panel.mode === "settings"
                               ? qsTr("Your own picons come first: the box looks in your Enigma2 picon folders, by the channel's guide id and then its name, as Enigma2 skins do. Then the provider's logo, then a tile with the channel's name. No logos are included.")
                               : qsTr("The box finds most guide channels by their id or name, in the provider's guide first, then in Enigma2's own guide (EPG Import or satellite). For the others, pick the right guide channel here. Matches are kept by the box for everyone using it. A match to the provider's guide is used at the next refresh, one to Enigma2's guide at once.")
                         color: Tokens.textSecondary
@@ -569,7 +584,9 @@ FocusScope {
                         horizontalAlignment: Text.AlignLeft
                         wrapMode: Text.WordWrap
                         lineHeight: 1.2
-                        text: qsTr("A new guide link, guide days and matches are used at the next refresh.")
+                        text: panel.place === "connections"
+                              ? qsTr("For a recording, Enigma2 keeps the channel's link with your user name and password in its timer file. If you share that file (timers.xml) or a backup of the box, you share your login too. The recordings themselves do not hold it.")
+                              : qsTr("A new guide link, guide days and matches are used at the next refresh.")
                         color: Tokens.textSecondary
                         font.family: Tokens.fontFamily
                         font.pixelSize: Tokens.textBody
@@ -597,6 +614,8 @@ FocusScope {
                 move(action === "up" ? -1 : 1)
             } else if ((action === "left" || action === "right") && place === "days") {
                 setDays(days + (forward ? 1 : -1))
+            } else if ((action === "left" || action === "right") && place === "connections") {
+                setConnections(connections + (forward ? 1 : -1))
             } else if (action === "ok") {
                 say("", false)
                 if (place === "link") {

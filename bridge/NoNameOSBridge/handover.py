@@ -15,10 +15,13 @@ KEYS = {
 	"info": 358, "guide": 365, "text": 388, "red": 398, "green": 399, "yellow": 400, "blue": 401,
 	"channelUp": 402, "channelDown": 403, "volumeUp": 115, "volumeDown": 114, "mute": 113,
 	"digit1": 2, "digit2": 3, "digit3": 4, "digit4": 5, "digit5": 6,
+	"play": 207, "playPause": 164, "pause": 119, "stop": 128, "rewind": 168, "forward": 208,
 	"digit6": 7, "digit7": 8, "digit8": 9, "digit9": 10, "digit0": 11,
 }
 REMOTE = "dreambox remote control (native)"
 POLL_MS = 500
+# The look after each key: a plugin closed with Exit gives our UI back at once, not at the next 2 s look
+KEY_CHECK_MS = 300
 
 # Enigma2 screens a client may open
 # SECURITY-CRITICAL (human review): "menu" is Enigma2's whole main menu (every box setting, also
@@ -57,6 +60,7 @@ _broadcast = None
 _open = None      # {"screen": name, "dialog": Screen or None, "base": dialog under it}
 _timer = None
 _rescue_timer = None
+_key_timer = None
 _rescue = {"left": 0}
 _outside_timer = None
 # After a rescue that could not close every screen: no new "outside" handover until Enigma2 is back at its
@@ -165,6 +169,8 @@ def _ended(*args, stuck=False):
 	_restore(_open)
 	_open = None
 	_timer.stop()
+	if _key_timer is not None:
+		_key_timer.stop()
 	_rescue["left"] = 0
 	if _rescue_timer is not None:
 		_rescue_timer.stop()
@@ -173,6 +179,11 @@ def _ended(*args, stuck=False):
 		if stuck:
 			event["stuck"] = True
 		_broadcast(event)
+
+
+def check():
+	"""A screen opened through open_watched has just closed: no need to wait for the next look."""
+	_check()
 
 
 def _check():
@@ -275,20 +286,24 @@ def handover(msg):
 			# Never stay "busy" after a screen failed to open (that blocked every later handover)
 			log.exception("handover to %s failed to open", name)
 			failed, _open = _open, None
-			# Session.open had already put the screen below aside (dialog stack): bring it back
-			session = api.session
-			if not session.in_exec and session.dialog_stack and session.dialog_stack[-1][0] is base:
-				session.popCurrent()
+			_bring_back(base)
 			_restore(failed)
 			return {"error": "could not open"}
 	log.info("handover to %s", name)
 	return {"ok": True}
 
 
-def open_watched(name, opener):
+def _bring_back(base):
+	"""A screen failed while opening: Session.open had already put the one below aside (dialog stack)."""
+	session = api.session
+	if session.current_dialog is base and not session.in_exec and session.dialog_stack and session.dialog_stack[-1][0] is base:
+		session.popCurrent()
+
+
+def open_watched(name, opener, replay=True):
 	"""Another module's way into Enigma2 (apps.py: a plugin) under the handover's rules: one at a time,
 	ended when Enigma2 is back at the screen it started from (the plugin may open further screens), the
-	channel from before played again if nothing plays then. opener() returns an error text or None."""
+	channel from before played again if nothing plays then (replay). opener() returns an error text or None."""
 	global _open
 	if _open is not None:
 		return {"error": "busy"}
@@ -298,12 +313,13 @@ def open_watched(name, opener):
 		playing = session.nav.getCurrentlyPlayingServiceReference()
 	except Exception:
 		playing = None
-	_open = {"screen": name, "dialog": None, "base": base, "replay": playing}
+	_open = {"screen": name, "dialog": None, "base": base, "replay": playing if replay else None}
 	try:
 		error = opener()
 	except Exception:
 		log.exception("handover to %s failed to open", name)
 		error = "could not open"
+		_bring_back(base)
 	if error and session.current_dialog is base:
 		# nothing is open: never stay "busy"
 		_open = None
@@ -322,12 +338,28 @@ def _ui_ready():
 	return status.get("owned") and status.get("ready")
 
 
-def _in_standby():
+def in_standby():
 	try:
 		from Screens import Standby
 		return Standby.inStandby is not None
 	except Exception:
 		return False
+
+
+def outside_screen():
+	"""The Enigma2 screen our UI can step aside for, or None: on top, showing, above Enigma2's channel screen,
+	not in standby and not one of Enigma2's own standby and restart screens."""
+	from Screens.InfoBar import InfoBar
+	bar = InfoBar.instance
+	session = api.session
+	dialog = session.current_dialog
+	if bar is None or dialog is None or dialog is bar or in_standby():
+		return None
+	if type(dialog).__name__ in OUTSIDE_IGNORED or not getattr(dialog, "shown", True):
+		return None
+	if not any(entry[0] is bar for entry in getattr(session, "dialog_stack", None) or []):
+		return None
+	return dialog
 
 
 def _outside_check():
@@ -337,21 +369,13 @@ def _outside_check():
 		return
 	from Screens.InfoBar import InfoBar
 	bar = InfoBar.instance
-	session = api.session
-	dialog = session.current_dialog
-	if bar is None or dialog is None or dialog is bar:
+	if bar is None or api.session.current_dialog in (None, bar):
 		_outside["quiet"] = False   # Enigma2 is back at its channel screen: watch again
 		return
-	if _outside["quiet"] or _in_standby():
+	dialog = None if _outside["quiet"] else outside_screen()
+	if dialog is None:
 		return
 	name = type(dialog).__name__
-	if name in OUTSIDE_IGNORED:
-		return
-	# Only a screen above Enigma2's channel screen, and only once it shows
-	if not any(entry[0] is bar for entry in getattr(session, "dialog_stack", [])):
-		return
-	if not getattr(dialog, "shown", True):
-		return
 	_open = {"screen": OUTSIDE, "dialog": None, "base": bar}
 	_timer.start(POLL_MS * 4, False)
 	# The class name only in our log on the box; clients get "outside" and nothing about the screen
@@ -452,23 +476,42 @@ def key(msg):
 	if _open is None:
 		# keys only go to Enigma2 while one of its screens is in control
 		return {"error": "no handover"}
+	# SECURITY-CRITICAL (human review): Enigma2 is back at the screen we started from and our UI does not know
+	# yet. The key would open Enigma2's own menu or channel list there (a user, 26 Dec): it is not passed on.
+	if _open["dialog"] is None and api.session.current_dialog is _open["base"]:
+		if _open.get("shown"):
+			_ended()
+		return {"ok": True}
+	_open["shown"] = True   # its screen has been on top, so back at the start screen means closed
 	amap = eActionMap.getInstance()
 	amap.keyPressed(REMOTE, code, 0)
 	amap.keyPressed(REMOTE, code, 1)
+	if _key_timer is not None:
+		_key_timer.start(KEY_CHECK_MS, True)
 	return {"ok": True}
 
 
 def start(broadcast):
-	global _broadcast, _timer, _rescue_timer, _outside_timer
+	global _broadcast, _timer, _rescue_timer, _key_timer, _outside_timer
 	_broadcast = broadcast
 	_timer = eTimer()
 	_timer.callback.append(_check)
 	_rescue_timer = eTimer()
 	_rescue_timer.callback.append(_rescue_step)
+	_key_timer = eTimer()
+	_key_timer.callback.append(_check)
 	_outside["quiet"] = False
 	_outside_timer = eTimer()
 	_outside_timer.callback.append(_outside_watch)
 	_outside_timer.start(OUTSIDE_POLL_MS, False)
+
+
+def ui_ready():
+	"""A new UI has just taken the remote. An Enigma2 screen that is already open gets the keys at once, not at
+	the next look; and "quiet" (a rescue that could not close every screen) was for the UI before this one
+	(Codex review, 27 Dec: otherwise a question opened in between could not be answered)."""
+	_outside["quiet"] = False
+	_outside_watch()
 
 
 def _outside_watch():

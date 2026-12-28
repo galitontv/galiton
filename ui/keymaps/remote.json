@@ -19,6 +19,12 @@
     "Key_Subtitle": "subtitle",
     "Key_VolumeUp": "volumeUp",
     "Key_VolumeDown": "volumeDown",
-    "Key_VolumeMute": "mute"
+    "Key_VolumeMute": "mute",
+    "Key_MediaPlay": "play",
+    "Key_MediaTogglePlayPause": "playPause",
+    "Key_MediaPause": "pause",
+    "Key_MediaStop": "stop",
+    "Key_AudioRewind": "rewind",
+    "Key_AudioForward": "forward"
   }
 }

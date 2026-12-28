@@ -46,7 +46,14 @@ QVariantMap programme(const QVariant &value)
         { QStringLiteral("start"), start },
         { QStringLiteral("end"), start + event.value(QStringLiteral("duration")).toLongLong() },
         { QStringLiteral("description"), description },
+        { QStringLiteral("eit"), event.value(QStringLiteral("id")) },   // Enigma2's number of the programme, for a timer
     };
+}
+
+// A channel of the box's tuner: not a recording file, nor a stream (their references hold a path or a link)
+bool isTunerChannel(const QString &ref)
+{
+    return ref.startsWith(QLatin1String("1:")) && !ref.contains(QLatin1Char('/'));
 }
 
 bool failed(const QVariantMap &reply)
@@ -162,6 +169,37 @@ BridgeBackend::BridgeBackend(const Config &config, QObject *parent)
             if (name == QLatin1String("sleepTimerSoon"))
                 emit sleepTimerSoon();
         }
+        // The channel chosen last does not come: why, or {} when it does (tuners.py)
+        else if (name == QLatin1String("tuneProblem"))
+            setTuneProblem(message.value(QStringLiteral("problem")).toMap());
+        // A timer started, ended or was changed, whoever did it: read the list again
+        else if (name == QLatin1String("timersChanged"))
+            loadTimers();
+        // A recording is about to change the channel or to close the IPTV stream, or has done it (takeover.py)
+        else if (name == QLatin1String("recordingSoon"))
+            emit recordingSoon(message);
+        else if (name == QLatin1String("tvSwitched"))
+            emit tvSwitched(message.value(QStringLiteral("name")).toString(), message.value(QStringLiteral("channel")).toString());
+        // IPTV recordings (iptv_record.py): one gets no data; Enigma2 wanted to open a stream they leave no room for
+        else if (name == QLatin1String("recordingProblem"))
+            emit recordingProblem(message.value(QStringLiteral("why")).toString(), message.value(QStringLiteral("name")).toString(),
+                                  message.value(QStringLiteral("channel")).toString());
+        else if (name == QLatin1String("iptvRefused"))
+            emit iptvRefused(message, {});
+        else if (name == QLatin1String("recordingDone"))
+            emit recordingDone(message.value(QStringLiteral("what")).toString(), message.value(QStringLiteral("recording")).toString(),
+                               message.value(QStringLiteral("error")).toString());
+        else if (name == QLatin1String("timerStarted")) {
+            // A reminder has switched. Without a signal no "serviceChanged" follows and the box names no channel
+            const QString ref = message.value(QStringLiteral("ref")).toString();
+            if (message.value(QStringLiteral("kind")).toString() == QLatin1String("remind") && !ref.isEmpty() && !m_standby) {
+                iptvPlayingFromBox({}, isTunerChannel(ref));
+                playsNow(ref, message.value(QStringLiteral("channel")).toString());
+            }
+            loadCurrent();
+            emit timerStarted(message.value(QStringLiteral("kind")).toString(), message.value(QStringLiteral("name")).toString(),
+                              message.value(QStringLiteral("channel")).toString());
+        }
     });
     m_rescueWait.setSingleShot(true);
     m_rescueWait.setInterval(6000);   // the bridge tries for about 3 s
@@ -206,6 +244,7 @@ void BridgeBackend::onReady()
             setStandbyState(reply.value(QStringLiteral("standby")).toBool());
     });
     loadSleepTimer();
+    loadTimers();   // the marks in the Guide
     // What the last update check found (also the bridge's nightly one, made while we were not
     // connected): the bell turns a found update into a message (Notifications.qml)
     loadSoftwareUpdate();
@@ -227,6 +266,7 @@ void BridgeBackend::onLost()
     }
     qCInfo(lcBackend) << "Lost the connection to the bridge";
     m_unreachable = true;
+    setTuneProblem({});
     // Requests that were on their way are gone: ask again after reconnecting.
     m_loading.clear();
     m_piconQueue.clear();
@@ -319,31 +359,39 @@ void BridgeBackend::loadCurrent()
         if (failed(reply))
             return;
         const QString ref = reply.value(QStringLiteral("ref")).toString();
+        if (!m_tuneProblem.value(QStringLiteral("kept")).toBool())
+            setTuneProblem(reply.value(QStringLiteral("tuneProblem")).toMap());
         // The box says which IPTV channel plays (bridge 0.24.0+), so the infobar is right after a UI restart
         if (!ref.isEmpty())
-            iptvPlayingFromBox(reply.value(QStringLiteral("iptv")).toMap());
-        if (ref.isEmpty() || ref == m_current)
-            return;
-        // Its bouquet may not be loaded yet: keep the name so Home can show it.
-        if (!m_channels.contains(ref)) {
-            m_channels.insert(ref, {
-                { QStringLiteral("ref"), ref },
-                { QStringLiteral("name"), displayName(reply.value(QStringLiteral("name")).toString()) },
-                { QStringLiteral("number"), 0 },
-                { QStringLiteral("picon"), QString() },
-                { QStringLiteral("hd"), false },
-                { QStringLiteral("encrypted"), false },
-            });
-            if (!m_picons.contains(ref))
-                loadPicons({ ref });
-        }
-        m_current = ref;
-        m_signal.clear();
-        m_signalFetchedAt = -1;
-        // Never log the reference: IPTV ones can hold logins.
-        qCInfo(lcBackend) << "Playing now:" << m_channels.value(ref).value(QStringLiteral("name")).toString();
-        emit currentChanged();
+            iptvPlayingFromBox(reply.value(QStringLiteral("iptv")).toMap(), isTunerChannel(ref));
+        playsNow(ref, reply.value(QStringLiteral("name")).toString());
     });
+}
+
+// Another channel plays on the box, chosen by something else than our zap
+void BridgeBackend::playsNow(const QString &ref, const QString &name)
+{
+    if (ref.isEmpty() || ref == m_current)
+        return;
+    // Its bouquet may not be loaded yet: keep the name so Home can show it.
+    if (!m_channels.contains(ref)) {
+        m_channels.insert(ref, {
+            { QStringLiteral("ref"), ref },
+            { QStringLiteral("name"), displayName(name) },
+            { QStringLiteral("number"), 0 },
+            { QStringLiteral("picon"), QString() },
+            { QStringLiteral("hd"), false },
+            { QStringLiteral("encrypted"), false },
+        });
+        if (!m_picons.contains(ref))
+            loadPicons({ ref });
+    }
+    m_current = ref;
+    m_signal.clear();
+    m_signalFetchedAt = -1;
+    // Never log the reference: IPTV ones can hold logins.
+    qCInfo(lcBackend) << "Playing now:" << m_channels.value(ref).value(QStringLiteral("name")).toString();
+    emit currentChanged();
 }
 
 void BridgeBackend::loadChannels(const QString &bouquetId)
@@ -703,10 +751,18 @@ bool BridgeBackend::zap(const QString &ref)
         playOnPc(ref);
         return true;
     }
+    setTuneProblem({});
     // The bridge only zaps to channels in the box's bouquets, and stops the old one first.
     m_client.request(QStringLiteral("zap"), { { QStringLiteral("ref"), ref } }, [this, ref, name](const QVariantMap &reply) {
         if (failed(reply)) {
             qCWarning(lcBackend) << "Box refused zap to" << name << reply.value(QStringLiteral("error")).toString();
+            // No free tuner: nothing was closed, the old picture goes on (an IPTV one too)
+            if (reply.contains(QStringLiteral("why")))
+                setTuneProblem({ { QStringLiteral("why"), reply.value(QStringLiteral("why")) },
+                                 { QStringLiteral("channel"), reply.value(QStringLiteral("channel")) },
+                                 { QStringLiteral("recordings"), reply.value(QStringLiteral("recordings")) },
+                                 { QStringLiteral("kept"), true } });
+            loadCurrent();
             return;
         }
         qCInfo(lcBackend) << "Zapped to" << name;
@@ -795,8 +851,13 @@ void BridgeBackend::updateStepAside()
     m_stepAside->setWanted((m_handoverAsked || !m_handover.isEmpty()) && !m_standby);
 }
 
-// The bridge opens the screen; our UI steps aside once it says ok.
 bool BridgeBackend::handover(const QString &screen)
+{
+    return askForScreen(QStringLiteral("handover"), { { QStringLiteral("screen"), screen } }, screen);
+}
+
+// The bridge opens the screen (or a plugin, or the player); our UI steps aside once it says ok.
+bool BridgeBackend::askForScreen(const QString &request, const QVariantMap &params, const QString &screen)
 {
     if (!m_client.isReady() || !m_handover.isEmpty()) {
         qCWarning(lcBackend) << "Handover to" << screen << "refused:"
@@ -807,8 +868,7 @@ bool BridgeBackend::handover(const QString &screen)
     m_handoverAsked = true;
     if (needsStepAside())
         updateStepAside();
-    m_client.request(QStringLiteral("handover"), { { QStringLiteral("screen"), screen } },
-                     [this, screen](const QVariantMap &reply) {
+    m_client.request(request, params, [this, screen](const QVariantMap &reply) {
         m_handoverAsked = false;
         if (failed(reply)) {
             const QString error = reply.isEmpty() ? QStringLiteral("no answer") : reply.value(QStringLiteral("error")).toString();
@@ -1016,6 +1076,110 @@ bool BridgeBackend::guideUpdateNow()
         }
         m_guideSettings = reply.value(QStringLiteral("guide")).toMap();
         emit guideSettingsChanged();
+    });
+    return true;
+}
+
+// Enigma2's timers (timers.py; an older bridge answers "unknown command" and "loaded" stays false)
+void BridgeBackend::loadTimers()
+{
+    if (!m_client.isReady())
+        return;
+    m_client.request(QStringLiteral("timers"), {}, [this](const QVariantMap &reply) {
+        if (failed(reply))
+            return;
+        m_timers = { { QStringLiteral("loaded"), true },
+                     { QStringLiteral("timers"), reply.value(QStringLiteral("timers")) },
+                     { QStringLiteral("drive"), reply.value(QStringLiteral("drive")) },
+                     { QStringLiteral("margins"), reply.value(QStringLiteral("margins")) } };
+        emit timersChanged();
+    });
+}
+
+// The box reads its drives in the background and answers "reading" until it is done (recordings.py). The list
+// from before stays on screen meanwhile.
+void BridgeBackend::loadRecordings(bool fresh)
+{
+    const auto noAnswer = [this] {
+        m_recordings.insert(QStringLiteral("reading"), false);
+        m_recordings.insert(QStringLiteral("failed"), true);
+        emit recordingsChanged();
+    };
+    if (!m_client.isReady()) {
+        noAnswer();
+        return;
+    }
+    m_client.request(QStringLiteral("recordings"), { { QStringLiteral("fresh"), fresh } }, [this, noAnswer](const QVariantMap &reply) {
+        if (failed(reply)) {
+            noAnswer();
+            return;
+        }
+        if (reply.contains(QStringLiteral("recordings"))) {
+            m_recordings.clear();
+            for (const char *key : { "reading", "silent", "recordings", "deleted", "days", "drive", "more" })
+                m_recordings.insert(QLatin1String(key), reply.value(QLatin1String(key)));
+            m_recordings.insert(QStringLiteral("loaded"), true);
+        } else {
+            m_recordings.insert(QStringLiteral("reading"), true);
+            m_recordings.remove(QStringLiteral("failed"));
+        }
+        emit recordingsChanged();
+    });
+}
+
+void BridgeBackend::loadRecordingInfo(const QString &id)
+{
+    if (!m_client.isReady())
+        return;
+    m_client.request(QStringLiteral("recordingInfo"), { { QStringLiteral("recording"), id } }, [this, id](const QVariantMap &reply) {
+        if (!failed(reply))
+            emit recordingInfo(id, reply.value(QStringLiteral("text")).toString());
+    });
+}
+
+// SECURITY-CRITICAL: the box checks everything (recordings_delete.py). What touches the drive answers "working" and
+// ends with the event recordingDone.
+bool BridgeBackend::recordingRequest(const QString &what, const QString &id, bool stop)
+{
+    static const QHash<QString, QString> requests { { QStringLiteral("delete"), QStringLiteral("recordingDelete") },
+        { QStringLiteral("restore"), QStringLiteral("recordingRestore") }, { QStringLiteral("erase"), QStringLiteral("recordingErase") },
+        { QStringLiteral("stop"), QStringLiteral("recordingStop") } };
+    if (!m_client.isReady() || !requests.contains(what))
+        return false;
+    m_client.request(requests.value(what), { { QStringLiteral("recording"), id }, { QStringLiteral("stop"), stop } }, [this, what, id](const QVariantMap &reply) {
+        const QString error = reply.isEmpty() ? QStringLiteral("no answer") : reply.value(QStringLiteral("error")).toString();
+        if (!error.isEmpty() || !reply.value(QStringLiteral("working")).toBool())
+            emit recordingDone(what, id, error);
+    });
+    return true;
+}
+
+// Enigma2's player is a handover like any other screen: our UI steps aside, and comes back when it closes.
+bool BridgeBackend::playRecording(const QString &id, bool fromStart)
+{
+    return askForScreen(QStringLiteral("recordingPlay"),
+                        { { QStringLiteral("recording"), id }, { QStringLiteral("fromStart"), fromStart } }, QStringLiteral("player"));
+}
+
+// SECURITY-CRITICAL (human review): see Backend.h. Titles and channels are not logged.
+bool BridgeBackend::timerRequest(const QString &what, const QVariantMap &fields)
+{
+    static const QHash<QString, QString> kinds {
+        { QStringLiteral("add"), QStringLiteral("timerAdd") }, { QStringLiteral("change"), QStringLiteral("timerChange") },
+        { QStringLiteral("delete"), QStringLiteral("timerDelete") }, { QStringLiteral("stop"), QStringLiteral("timerStop") },
+        { QStringLiteral("turn"), QStringLiteral("timerTurn") }, { QStringLiteral("skip"), QStringLiteral("timerSkip") } };
+    if (!m_client.isReady() || !kinds.contains(what))
+        return false;
+    qCInfo(lcBackend) << "Timer:" << what;
+    m_client.request(kinds.value(what), fields, [this, what](const QVariantMap &reply) {
+        QVariantMap answer = reply;
+        const bool ok = !failed(reply);
+        if (reply.isEmpty())
+            answer.insert(QStringLiteral("error"), QStringLiteral("no answer"));
+        if (!ok)
+            qCWarning(lcBackend) << "Timer" << what << "refused:" << answer.value(QStringLiteral("error")).toString();
+        loadTimers();   // also when the answer got lost: the list then shows what really happened
+        emit timerDone(what, ok, answer);
     });
     return true;
 }
@@ -1890,25 +2054,9 @@ void BridgeBackend::publishPlugins()
 bool BridgeBackend::openPlugin(const QString &id)
 {
     const QString name = pluginName(id);
-    if (!m_client.isReady() || !m_handover.isEmpty() || name.isEmpty()) {
-        qCWarning(lcBackend) << "Plugin not opened:" << (!m_client.isReady() ? "no bridge connection"
-                                                       : !m_handover.isEmpty() ? "a screen is already open" : "not in the list");
+    if (name.isEmpty()) {
+        qCWarning(lcBackend) << "Plugin not opened: not in the list";
         return false;
     }
-    m_handoverAsked = true;   // see handover()
-    if (needsStepAside())
-        updateStepAside();
-    m_client.request(QStringLiteral("pluginOpen"), { { QStringLiteral("plugin"), id } }, [this, name](const QVariantMap &reply) {
-        m_handoverAsked = false;
-        if (failed(reply)) {
-            const QString error = reply.isEmpty() ? QStringLiteral("no answer") : reply.value(QStringLiteral("error")).toString();
-            qCWarning(lcBackend) << "Plugin" << name << "not opened:" << error;
-            handoverRefused(name, error);
-            return;
-        }
-        qCInfo(lcBackend) << "Handover to plugin" << name;
-        m_outsideWaiting = false;
-        setHandover(name);
-    });
-    return true;
+    return askForScreen(QStringLiteral("pluginOpen"), { { QStringLiteral("plugin"), id } }, name);
 }

@@ -2,7 +2,7 @@
 # Zapping only goes to channels found in the box's bouquets, so no client can make the box play any address.
 from enigma import eServiceReference, iPlayableService, iServiceInformation
 
-from . import api, resume
+from . import api, resume, tuners
 from .tunerdata import frame_rate, freq_mhz, pid, polarity, sat_name, symbol_rate, tuner_kind
 from .iptv_play import real_ref
 from .log import get_logger
@@ -30,8 +30,13 @@ def zap(msg):
 	if not real:
 		log.warning("zap refused: channel not in any bouquet")
 		return {"error": "not in bouquets"}
+	service = eServiceReference(real)
+	blocked = tuners.blocked(service)
+	if blocked:
+		return dict(blocked, error="no tuner")
 	# playService stops the old service first, so only one stream is open at a time
-	api.session.nav.playService(eServiceReference(real))
+	api.session.nav.playService(service)
+	tuners.failed_silently(service)
 	resume.note_tv(real)  # the last channel, played again after a reboot (stored without a link)
 	log.info("zapped")
 	return {"ok": True}
@@ -186,6 +191,7 @@ def watch_service_changes(broadcast):
 	def on_event(ev):
 		if ev == iPlayableService.evStart:
 			broadcast({"type": "event", "event": "serviceChanged"})
+		tuners.on_event(ev)
 	api.session.nav.event.append(on_event)
 
 

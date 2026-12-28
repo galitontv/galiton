@@ -69,7 +69,7 @@ here. The package build runs `check-tiles.py` and stops on anything else.
 |---|---|---|
 | audiosync | our own drawing (the plugin's own logo is non-commercial and is not used) | GPL-2.0-or-later |
 | autobackup | the plugin's own logo, enlarged, lettering typed again, on our background | GPL-2.0-or-later |
-| dreamexplorer | the plugin's own picture, enlarged, name typed again; no logo-only copy | GPL (see the table above) |
+| dreamexplorer | full tile: the plugin's own picture, enlarged, name typed again; logo: our own drawing (an eye) | full: GPL (see the table above); logo: GPL-2.0-or-later |
 | epgimport | the plugin's own logo, enlarged, on our background | GPL-2.0-only |
 | mediaplayer | the plugin's own logo, enlarged, on our background | GPL-2.0-only |
 | mediascanner | the plugin's own logo, enlarged, on our background | GPL-2.0-only |

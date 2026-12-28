@@ -152,7 +152,8 @@ FocusScope {
     // The list a satellite tile in focus belongs to (Recently watched channels carry their own)
     readonly property string focusedBouquetId: focusedCard !== null && focusedCard.bouquetId ? focusedCard.bouquetId : favouritesId
     // Channel shown in the hero: the focused card, otherwise the one playing.
-    readonly property string heroRef: focusedCard !== null && !focusedCard.iptv ? (focusedCard.ref || "") : Backend.currentRef
+    readonly property string heroRef: focusedCard !== null && !focusedCard.iptv ? (focusedCard.ref || "")
+        : Backend.iptvPlaying.state === "stopped" ? "" : Backend.currentRef   // its stream was closed: nothing plays
     // The IPTV channel playing now (the box's answer), or null
     readonly property var playingIptv: Backend.iptvPlaying.state === "playing" ? Backend.iptvPlaying : null
     // The IPTV card in focus takes the hero; otherwise the IPTV channel playing, when nothing else is focused
@@ -209,14 +210,22 @@ FocusScope {
     function openPage(page) {
         if (page.screen === "")
             home.showNotice(qsTr("%1 is not available yet.").arg(page.label))
-        else if (page.screen !== "Home")
+        else if (page.screen !== "Home") {
+            Session.settingsReturn = ({})   // opened from here, not from a page of Settings
             home.openScreen(page.screen)
+        }
     }
     // The notifications panel (DECISIONS "Notifications"); focus comes back to the bell it came from
     property Item notificationsReturn: null
     readonly property bool bellFocused: bell.activeFocus || sideBell.activeFocus   // for the screen tour
     readonly property bool notificationsOpen: notificationsPanel.shown
     function notificationCutTexts() { return notificationsPanel.cutTexts() }   // PC tour
+    // The programme shown is being recorded: the button says so
+    readonly property bool heroRecording: {
+        const t = heroNow.start !== undefined ? TimerBook.forProgramme(heroChannel.ref, heroNow.start, heroNow.end) : null
+        return t !== null && t.kind === "record" && t.state === "running" && !t.problem
+    }
+    property alias timerWindow: timerWindow   // screen tour
     function openNotifications(from) {
         notificationsReturn = from
         notificationsPanel.open()
@@ -284,7 +293,7 @@ FocusScope {
             { label: qsTr("Guide"), screen: "Guide", icon: "guide" },
             { label: qsTr("Search"), screen: "Search", icon: "search" },
             { label: qsTr("Movies"), screen: "", icon: "movies" },
-            { label: qsTr("Recordings"), screen: "", icon: "record" },
+            { label: qsTr("Recordings"), screen: TimerBook.loaded ? "Recordings" : "", icon: "record" },
             { label: qsTr("Apps"), screen: "Apps", icon: "grid" },   // the Apps screen (DECISIONS "Apps screens redesign")
             { label: qsTr("Settings"), screen: "SettingsScreen", icon: "adjust" }
         ]
@@ -466,21 +475,22 @@ FocusScope {
             spacing: Tokens.spaceS
             focus: true
             // "ready: false" buttons are shown dimmed and explain why when pressed.
-            model: [
-                { label: home.nothingPlaying ? qsTr("Live TV") : qsTr("Watch"), ready: true },
-                { label: qsTr("Record"), ready: false },
-                { label: qsTr("Picture in picture"), ready: false }
-            ]
+            // The list itself never changes: a new one would put the focus back on the first button.
+            model: ["watch", "record", "pip"]
+            readonly property var labels: ({ watch: home.nothingPlaying ? qsTr("Live TV") : qsTr("Watch"),
+                                             record: home.heroRecording ? qsTr("Recording") : qsTr("Record"),
+                                             pip: qsTr("Picture in picture") })
+            readonly property var ready: ({ watch: true, record: TimerBook.loaded, pip: false })
             delegate: Focusable {
                 id: button
-                required property var modelData
+                required property string modelData
                 anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 width: label.implicitWidth + 2 * Tokens.spaceL
                 height: 76
                 radius: Tokens.buttonRadius(height)
                 showRing: false
                 focused: ListView.isCurrentItem && ListView.view.activeFocus
-                opacity: modelData.ready || focused ? 1 : 0.45
+                opacity: buttons.ready[modelData] || focused ? 1 : 0.45
 
                 Rectangle {
                     anchors.fill: parent
@@ -490,7 +500,7 @@ FocusScope {
                 Text {
                     id: label
                     anchors.centerIn: parent
-                    text: button.modelData.label
+                    text: buttons.labels[button.modelData]
                     color: button.focused ? Tokens.background : Tokens.textPrimary
                     font.family: Tokens.fontFamily
                     font.pixelSize: Tokens.textLabel
@@ -511,8 +521,15 @@ FocusScope {
                     }
                     home.openScreen("Watch")
                 }
+                else if (index === 1) {
+                    // The programme on now on the channel shown; one that records already opens its timer
+                    if (home.nothingPlaying)
+                        home.showNotice(qsTr("Nothing playing"))
+                    else
+                        timerKeys.open(home.heroChannel, home.heroNow)
+                }
                 else
-                    home.showNotice(qsTr("%1 is not available yet.").arg(model[index].label))
+                    home.showNotice(qsTr("%1 is not available yet.").arg(labels[model[index]]))
             }
         }
     }
@@ -889,5 +906,20 @@ FocusScope {
         z: 10
         onClosed: (home.notificationsReturn || bell).forceActiveFocus()
         onOpenScreen: (name) => home.openScreen(name)
+    }
+
+    // Record: the window over Home. It holds the keys while it is open; Power and volume pass on to Main
+    FocusScope {
+        id: timerKeys
+        anchors.fill: parent
+        function open(channel, programme) {
+            timerWindow.openProgramme("record", channel, programme)
+            forceActiveFocus()
+        }
+        TimerWindow {
+            id: timerWindow
+            onShownChanged: if (!shown && timerKeys.activeFocus) buttons.forceActiveFocus()
+        }
+        Keys.onPressed: (event) => { event.accepted = timerWindow.handle(Remote.action(event.key)) }
     }
 }

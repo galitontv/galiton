@@ -30,7 +30,7 @@ Rectangle {
     }
     TextMetrics {
         id: metrics
-        text: "⚠  " + notice.text
+        text: notice.text   // no warning sign: our font has none (it showed as an empty box)
         font: message.font
     }
 }

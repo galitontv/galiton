@@ -447,7 +447,9 @@ FocusScope {
             else
                 list.showNotice(words.playErrorText(error), true)
         }
-        function onIptvStreamEnded(channel) { list.showNotice(words.playErrorText(channel.why === "start" ? "not started" : "stream ended"), true) }
+        function onIptvStreamEnded(channel) {
+            list.showNotice(words.playErrorText(channel.why === "start" ? "not started" : channel.why === "recording" ? "recording" : "stream ended"), true)
+        }
     }
 
     Backdrop {

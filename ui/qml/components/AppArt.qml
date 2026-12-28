@@ -13,6 +13,7 @@ Item {
     property real radius: Tokens.radiusL
     // bare: no background of its own (Home draws the tile's plate under it)
     property bool bare: false
+    property int symbolSize: 66   // on Home's small tile
     readonly property color accent: Tokens.accent
     readonly property color accentHi: Tokens.accentHi
     readonly property color pulse: Tokens.ok
@@ -123,7 +124,7 @@ Item {
         // A picture (soft shading and shadow), decoded once at the size it is shown
         Image {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.round(66 * art.unit)
+            width: Math.round(art.symbolSize * art.unit)
             height: width
             sourceSize: Qt.size(width, height)
             source: "qrc:/assets/apps/" + (art.kind === "health" ? "health" : "iptv") + ".png"

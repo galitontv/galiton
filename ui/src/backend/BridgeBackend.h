@@ -124,6 +124,14 @@ public:
     void loadBoxSettings() override;
     bool setBoxSetting(const QString &key, const QString &value) override;
     QVariantMap guideSettings() const override { return m_guideSettings; }
+    QVariantMap timers() const override { return m_timers; }
+    void loadTimers() override;
+    QVariantMap recordings() const override { return m_recordings; }
+    void loadRecordings(bool fresh) override;
+    void loadRecordingInfo(const QString &id) override;
+    bool playRecording(const QString &id, bool fromStart) override;
+    bool recordingRequest(const QString &what, const QString &id, bool stop) override;
+    bool timerRequest(const QString &what, const QVariantMap &fields) override;
     void loadGuideSettings() override;
     bool setGuideSetting(bool on, const QString &time) override;
     bool guideUpdateNow() override;
@@ -146,6 +154,7 @@ private:
     void reloadChannelData();
     bool bouquetNeeded(const QString &id) const;   // not read yet, or to be read again
     void loadCurrent();
+    void playsNow(const QString &ref, const QString &name);
     void loadChannels(const QString &bouquetId);
     void loadPicons(const QStringList &refs);
     void nextPicons();
@@ -164,6 +173,7 @@ private:
     // while a handover is asked for or open (StepAside.h). HUMAN REVIEW (graphics).
     bool needsStepAside() const;
     void enterOutsideHandover();
+    bool askForScreen(const QString &request, const QVariantMap &params, const QString &screen);
     void handoverRefused(const QString &name, const QString &error);
     void updateStepAside();
     std::unique_ptr<StepAside> m_stepAside;   // made on the first handover, on such a box only
@@ -191,6 +201,8 @@ private:
     bool m_standby = false;
     QVariantMap m_sleepTimer;
     QVariantMap m_guideSettings;  // Programme guide rows (guide_settings.py)
+    QVariantMap m_timers;         // Enigma2's timers (timers.py)
+    QVariantMap m_recordings;     // the recordings on the drives (recordings.py)
     QVariantMap m_boxSettings;  // Enigma2 settings shown in our Settings (boxsettings.py)   // the box's sleep timer (power.py), kept current by its events
     QString m_handover;   // Enigma2 screen in control now, or empty
     QTimer m_rescueWait;  // the rescue's answer (handoverEnded) did not come: take the screen back anyway

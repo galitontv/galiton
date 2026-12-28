@@ -16,6 +16,9 @@ SRCREV:pn-enigma2-plugins = "dc2c19c7f4b59c0356eb1df5cd00ab831714b9d4"
 # (403, 8 Dec 2026), and AUTOREV stopped every build at parsing. Pinned to the commit all earlier images
 # used; the source comes from the build server's download cache (sources/git2).
 SRCREV:pn-blindscan-s2 = "632830aca27f22a412641998dee84319182d44e0"
+# rtl-sdr (OpenPLi, plugin feed only, in no image): its server answered "502" now and then, and asking it for the
+# newest commit stopped two of the r184 image builds at parsing (27 Dec 2026). Pinned to its newest commit.
+SRCREV:pn-rtl-sdr = "797f8143266d983c56d8f35d2d442527529dd8a5"
 # redsea (RDS decoder for the SDG Radio plugin, plugin feed only): its repository uses Git LFS and the
 # build server has no git-lfs, so the fetch stopped (9 Dec 2026). The build does not need the LFS files.
 SRC_URI:pn-redsea = "git://github.com/windytan/redsea.git;protocol=https;branch=master;lfs=0"
