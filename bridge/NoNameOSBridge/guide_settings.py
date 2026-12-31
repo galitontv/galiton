@@ -11,12 +11,23 @@
 #  - "Update now" starts EPG Import's import the way its own "EPG import now" does (only with sources
 #    chosen and none running) and queues every IPTV account (iptv_api.update_all: one after another,
 #    not while an IPTV channel plays; only the providers the user added are contacted).
+#  - Some sources cover only a few hours (Samsung TV Plus: about five), too short for one import a day.
+#    top_up starts the same import again when the guide of the IPTV channels is about to run out: with the
+#    switch on, at most every TOP_UP_GAP_S, not in standby and not while something records (or soon will).
 #  - Changing anything needs the actual remote owner (server.py STRICT_OWNER); reading is open to
 #    signed-in clients and holds no login, link or source address.
+import time
+
 from . import api, iptv_api, iptv_daily, iptv_e2guide
 from .log import get_logger
 
 log = get_logger("guide")
+
+TOP_UP_GAP_S = 4 * 3600  # never sooner after the last import, whoever started it
+TOP_UP_BEFORE_S = 3600  # an hour before the programmes end
+TOP_UP_RETRY_S = 3600  # after a try that loaded nothing
+TOP_UP_LOOK_S = 10 * 60  # how often the guide is looked at
+_top_up = {"started": time.time(), "tried": 0, "looked": 0}
 
 
 def _epgimport_config():
@@ -130,5 +141,40 @@ def guide_update_now(msg=None):
 	return reply
 
 
+def _not_now():
+	"""Standby (nobody watches; looked at again a minute after it ends) or a recording, now or in a few minutes."""
+	from . import power
+	return power._in_standby() or bool(power._recording_reason())
+
+
+def top_up(now=None):
+	"""Main loop, every minute (iptv_api.check_import): EPG Import's import once more when the guide of the
+	IPTV channels is about to run out. -> True when it was started."""
+	now = time.time() if now is None else now
+	section, plugin = _epgimport_config(), _epgimport_plugin()
+	timer = getattr(plugin, "autoStartTimer", None) if plugin else None
+	if timer is None or section is None or not section.enabled.value or not iptv_api.daily_settings()["on"]:
+		return False
+	if now < iptv_daily.SANE_CLOCK or now - _top_up["started"] < iptv_daily.START_DELAY_S:
+		return False
+	if now - _top_up["looked"] < TOP_UP_LOOK_S or now - _top_up["tried"] < TOP_UP_RETRY_S:
+		return False
+	record = iptv_e2guide.last_import()
+	last = 0 if iptv_e2guide.loaded_nothing(record) else iptv_e2guide.import_time(record)
+	if 0 <= now - last < TOP_UP_GAP_S or _running(plugin) or _not_now():
+		return False
+	clears = getattr(section, "clear_oldepg", None)
+	if clears is not None and clears.value:  # the user lets EPG Import empty the whole guide first: once a day is enough
+		return False
+	_top_up["looked"] = now
+	if not iptv_api.guide_runs_out(now, TOP_UP_BEFORE_S) or not _sources():
+		return False
+	_top_up["tried"] = now
+	log.info("the guide of the IPTV channels runs out soon: EPG Import started")
+	timer.runImport()
+	return True
+
+
+iptv_api.guide_top_up = top_up
 api.HANDLERS.update({"guideSettings": guide_settings, "guideSettingSet": guide_setting_set,
 	"guideUpdateNow": guide_update_now})

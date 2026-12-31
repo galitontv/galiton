@@ -2,7 +2,8 @@ import QtQuick
 import NoNameOS
 
 // On-screen keyboard for passwords (setup wizard): small letters, capitals, symbols and digits,
-// that is printable Latin characters without space, the ones every login tool accepts. Four rows
+// that is printable Latin characters without space, the ones every login tool accepts (spaces: true adds the
+// Space key next to Show: a Wi-Fi password may have spaces). Four rows
 // of ten keys and a row of wide keys. Always left to right, also in Arabic (passwords are Latin).
 // Keys: arrows move, OK types, the number keys type digits at once, red deletes, Back closes.
 // The text is never logged. secret: false (IPTV names, servers, links) swaps Show/Hide for a Space key
@@ -19,6 +20,7 @@ FocusScope {
     property int maxLength: 64
     property bool reveal: false   // the field shows the text instead of dots
     property bool secret: true    // a password: Show/Hide key; otherwise a Space key
+    property bool spaces: !secret // a Space key
     property bool arabic: false   // offer the Arabic letter page (never for passwords)
     readonly property bool arabicOn: arabic && !secret
     // Done (wide key): the screen moves on; Back: the screen closes the keyboard.
@@ -60,7 +62,10 @@ FocusScope {
         // The page's name in its own script, like the language names (not translated)
         if (arabicOn)
             keys.push({ kind: "arabic", label: mode === 3 ? "abc" : "عربي" })
-        keys.push(secret ? { kind: "reveal", label: reveal ? qsTr("Hide") : qsTr("Show") } : { kind: "space", label: qsTr("Space") })
+        if (secret)
+            keys.push({ kind: "reveal", label: reveal ? qsTr("Hide") : qsTr("Show") })
+        if (spaces)
+            keys.push({ kind: "space", label: qsTr("Space") })
         keys.push({ kind: "delete", label: qsTr("Delete") })
         keys.push({ kind: "done", label: qsTr("Done") })
         return keys

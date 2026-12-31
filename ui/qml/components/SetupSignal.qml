@@ -6,7 +6,7 @@ import NoNameOS
 // Locked / Weak (asked once a second); the others say when they get measured. Measuring the others
 // would mean tuning away from live TV, so "Fine-tune with signal finder" opens Enigma2's own
 // Satfinder instead (handover, only when the viewer asks) and "Add another satellite" its tuner
-// setup. Decisions: docs/DECISIONS.md "Setup wizard".
+// setup; with our own dish pages (bridge dish.py) those open. Decisions: docs/DECISIONS.md "Setup wizard".
 FocusScope {
     id: step
 
@@ -28,8 +28,8 @@ FocusScope {
         }
         return list
     }
-    // Two cards fit beside "Add another satellite": the one being measured first. A tuner set to
-    // "found automatically" has no list: the satellite in use gets a card of its own.
+    // Two cards fit beside "Add another satellite": the one being measured first. A satellite
+    // in use that is not in the list gets a card of its own.
     readonly property var cards: {
         let list = satellites.slice()
         if (liveTuner) {
@@ -44,6 +44,7 @@ FocusScope {
     property bool noTuner: false      // the signal finder has no tuner with a satellite to use
 
     signal toContinue()
+    signal openPage(string name)   // one of our own pages
 
     function focusFirst() {
         place = "add"
@@ -330,7 +331,8 @@ FocusScope {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - finderButton.width - parent.spacing
-            text: qsTr("Opens the receiver's signal finder. Live TV pauses while it is open. Press Exit to come back.")
+            text: DishBook.loaded ? qsTr("Big numbers while you turn the dish. Live TV pauses while it is open. Back brings you here again.")
+                                  : qsTr("Opens the receiver's signal finder. Live TV pauses while it is open. Press Exit to come back.")
             color: Tokens.textSecondary
             font.family: Tokens.fontFamily
             font.pixelSize: Tokens.textBody
@@ -349,7 +351,9 @@ FocusScope {
         } else if (action === "ok") {
             step.openFailed = false
             step.noTuner = false
-            if (!Backend.handover(step.place === "add" ? "tuners" : "satfinder"))
+            if (DishBook.loaded)
+                step.openPage(step.place === "add" ? "DishScreen" : "FinderScreen")
+            else if (!Backend.handover(step.place === "add" ? "tuners" : "satfinder"))
                 console.warn("Signal step: Enigma2 screen could not open")
         } else {
             return

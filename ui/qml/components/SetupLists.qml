@@ -7,9 +7,11 @@ import NoNameOS
 // hides a list in our channel list and guide, Green makes it the start list they open on.
 // "Edit lists in Enigma2" opens Enigma2's own channel list (handover "channels"; its Menu has the
 // bouquet editor); the lists are read again after Exit. Decisions: docs/DECISIONS.md "Setup wizard".
+// Also Settings > Channels & tuner > Your channel lists (screens/ListsScreen.qml, inSettings).
 FocusScope {
     id: step
 
+    property bool inSettings: false   // its own page in Settings: no Continue button below
     readonly property var lists: Session.allBouquets
     property int index: 0
     property string place: "cards"   // "cards" or "edit"
@@ -175,7 +177,8 @@ FocusScope {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        text: Backend.connected ? qsTr("The box has no channel lists yet. Scan first, or continue and add lists later.")
+        text: Backend.connected ? (step.inSettings ? qsTr("The box has no channel lists yet. Search for channels first.")
+                                                   : qsTr("The box has no channel lists yet. Scan first, or continue and add lists later."))
                                 : qsTr("Channel lists need the connection to the box.")
         color: Tokens.textSecondary
         font.family: Tokens.fontFamily
@@ -274,7 +277,8 @@ FocusScope {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - editButton.width - parent.spacing
-            text: step.openFailed ? qsTr("This screen could not open on the box. Try again, or continue.")
+            text: step.openFailed ? (step.inSettings ? qsTr("This screen could not open on the box. Try again in a moment.")
+                                                     : qsTr("This screen could not open on the box. Try again, or continue."))
                                   : qsTr("Opens the receiver's own channel list; its Menu key has the bouquet editor. Press Exit there to come back here.")
             color: step.openFailed ? Tokens.warn : Tokens.textSecondary
             font.family: Tokens.fontFamily

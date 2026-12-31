@@ -22,6 +22,10 @@ session = None
 iptv_now = None
 # tuners.problem: why the channel chosen last does not come, for a UI that starts again
 tune_problem = None
+# tunerjob.stop: a dish test, signal finder or scan of ours gives its tuner back (the UI is gone, a screen of
+# Enigma2 opens). Until tunerjob starts there is nothing to give back.
+def free_tuner(why):
+	pass
 
 
 def _list(ref_str):

@@ -184,6 +184,7 @@ def release(client=None):
 			log.info("UI ownership released; Enigma2 remote restored")
 	if had_owner:
 		_screen_layer_back()
+		api.free_tuner("ui")   # a dish test or signal finder never outlives the UI that shows it: live TV comes back
 	# Do not re-show stale infobars: their normal key/service behavior is restored.
 	return {"ok": True}
 

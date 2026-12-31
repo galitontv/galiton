@@ -3,6 +3,7 @@
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
+#include <QVariantMap>
 
 // Product name and logo from branding/branding.json. The only place the name lives.
 class Branding : public QObject
@@ -39,6 +40,7 @@ public:
     // The image's components and licences (About -> Licenses), made by build/tools/licenses.py:
     // { image, built, components: [{ name, version, licence, kind, packages }] }
     Q_INVOKABLE QVariantMap licences() const;
+    static QString machineIn(const QString &info);   // the box's name in the text of enigma.info
 
 private:
     QString m_name;

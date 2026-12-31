@@ -244,6 +244,7 @@ def handover(msg):
 		return {"error": "unknown screen"}
 	if _open is not None:
 		return {"error": "busy"}
+	api.free_tuner("screen")   # that screen may want the tuner of our dish test or signal finder
 	if name in ("satfinder", "manualscan"):
 		try:
 			ready = _tuner_ready()
@@ -376,6 +377,7 @@ def _outside_check():
 	if dialog is None:
 		return
 	name = type(dialog).__name__
+	api.free_tuner("screen")   # that screen may want the tuner of our dish test or signal finder
 	_open = {"screen": OUTSIDE, "dialog": None, "base": bar}
 	_timer.start(POLL_MS * 4, False)
 	# The class name only in our log on the box; clients get "outside" and nothing about the screen

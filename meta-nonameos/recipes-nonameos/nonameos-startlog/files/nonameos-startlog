@@ -145,6 +145,8 @@ _MASKS = [
 	(re.compile(r"(?i)(/(?:live|movie|series|timeshift)/)[^/\s]+/[^/\s]+/"), r"\1***/***/"),
 	# an IPTV stream link inside an Enigma2 reference ('5002:0:1:0:0:0:0:0:0:0:http%3a//...:Name')
 	(re.compile(r"(?i)(%3a//)[^:\s\"]+"), r"\1***"),
+	# the start line of the Wi-Fi inside some Vu+ boxes; Enigma2 hides it itself only without a space in it
+	(re.compile(r'(wl-config\.sh .*? -k ").*'), r"\1***"),
 	# e-mail addresses
 	(re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), "***@***"),
 	# MAC addresses: the maker half stays

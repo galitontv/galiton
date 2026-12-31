@@ -13,7 +13,7 @@ from .auth import token_ok
 from .log import get_logger
 
 PORT = 8765
-VERSION = "0.76.0"
+VERSION = "0.77.0"
 AUTH_TIMEOUT = 5
 MAX_HEADER = 8 * 1024
 MAX_FRAME = 512 * 1024  # 200 internet-stream references can pass 64 KB
@@ -50,6 +50,8 @@ STRICT_OWNER = ("handoverRedraw", "securitySet", "updateCheck", "updateInstall",
 	"iptvPlayerSet", "iptvChannelPlayer", "iptvPlayerReset",
 	"guideSettingSet", "guideUpdateNow", "recordingPlay", "recordingDelete", "recordingRestore", "recordingErase", "recordingStop",
 	"timerAdd", "timerChange", "timerDelete", "timerStop", "timerTurn", "timerSkip",
+	"dishTest", "dishFinder", "dishScan", "dishStop", "dishSave", "dishPutBack",
+	"networkSet", "networkJoin", "networkKeep", "networkUndo", "networkRestart", "networkCheck", "networkScan",
 	"pluginsFeedAdd", "pluginsFeedSet", "pluginsFeedRemove", "pluginsCheck", "pluginsInstall", "pluginsRemove")
 _GUID = b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 

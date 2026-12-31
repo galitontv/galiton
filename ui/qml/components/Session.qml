@@ -21,6 +21,14 @@ QtObject {
     // (Profile, Licenses, Software update, Setup) or after the restart for a new interface sharpness:
     // { category, key } or { category, index }; used once and then cleared. {} = Settings home.
     property var settingsReturn: ({})
+    // The setup wizard opened the dish, finder or scan page: where it goes on when the viewer comes back, { step,
+    // network }; {} = not from the wizard
+    property var setupReturn: ({})
+    // Settings > Manual scan: the scan page opens at "one frequency" (used once)
+    property bool scanManual: false
+    // A search of one frequency found nothing: the finder begins with that frequency, { slot, pos, mhz, pol,
+    // rate, system } (used once)
+    property var finderAt: null
     // A new resolution was kept (Settings, the "Started at 1080p" offer, the wizard): Main checks the
     // interface sharpness once the box reports it, and restarts the UI if it no longer matches.
     property bool pictureKept: false

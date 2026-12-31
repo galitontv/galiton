@@ -127,8 +127,10 @@ FocusScope {
         if (app.kind === "ours") {
             if (app.key === "iptv" && !Backend.iptvAvailable)
                 home.showNotice(qsTr("IPTV needs a newer %1 bridge on the box. Install the newest image.").arg(Branding.name))
-            else
+            else {
+                Session.settingsReturn = ({})   // opened from here, not from a page of Settings
                 home.openScreen(app.screen)
+            }
         } else if (!Backend.openPlugin(app.id)) {
             home.showNotice(qsTr("The box cannot open this now. Try again in a moment."))
         }
@@ -905,7 +907,10 @@ FocusScope {
         anchors.fill: parent
         z: 10
         onClosed: (home.notificationsReturn || bell).forceActiveFocus()
-        onOpenScreen: (name) => home.openScreen(name)
+        onOpenScreen: (name) => {
+            Session.settingsReturn = ({})
+            home.openScreen(name)
+        }
     }
 
     // Record: the window over Home. It holds the keys while it is open; Power and volume pass on to Main

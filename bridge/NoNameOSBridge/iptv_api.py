@@ -52,7 +52,7 @@ make_player = None  # tests: a function(store) -> Player with a fake Enigma2 pla
 # Enigma2's own guide (DECISIONS "IPTV channels use Enigma2's own guide"); tests replace these
 e2_guide = iptv_e2guide.Guide()
 read_services = iptv_e2guide.read_lamedb
-read_listed = iptv_e2guide.read_bouquets
+read_listed = iptv_e2guide.read_listed
 pairs_copy = None  # iptv_e2guide.PairsCopy next to the accounts file, made at first use
 PAIRS_CHECK_MS = 10 * 60 * 1000  # how often EPG Import's memory is looked at for a new channel list
 _pairs_timer = None
@@ -118,6 +118,22 @@ def _with_programmes(pairs):
 			kept[gid] = codes
 	log.info("EPG Import ids with programmes in Enigma2's guide: %d of %d", len(kept), len(pairs))
 	return kept
+
+
+def guide_runs_out(now, within, enough=3):
+	"""Main loop: do IPTV channels whose guide EPG Import fills run out of programmes within so many seconds?
+	One or two among many may just be a broken source: enough of them must (or all, when there are fewer)."""
+	linked, filled = _main_store().e2_codes()
+	filled = set(iptv_e2guide.guide_key(code) for codes in filled for code in codes)
+	found = [codes for codes in linked if any(iptv_e2guide.guide_key(code) in filled for code in codes)]
+	short, at = 0, int(now) + within
+	for codes in found:
+		# the short look first: only a channel with nothing on at that moment is asked for the whole day
+		if not e2_guide.programmes(codes, at, at + 60, 1) and not e2_guide.programmes(codes, at, at + 86400, 1):
+			short += 1
+			if short >= min(enough, len(found)):
+				return True
+	return False
 
 
 def _with_e2(store, account, keys, start, end, limit):
@@ -974,6 +990,9 @@ def update_all(now=None):
 	return refresh_if_daily(now)
 
 
+guide_top_up = None  # guide_settings.top_up: loads the guide again before it runs out
+
+
 def check_import():
 	"""Main loop, every minute. Never raises."""
 	try:
@@ -984,6 +1003,11 @@ def check_import():
 		refresh_if_daily()
 	except Exception:
 		log.warning("daily IPTV refresh check failed")
+	try:
+		if guide_top_up is not None:
+			guide_top_up()
+	except Exception:
+		log.warning("guide top-up check failed")
 	if _import_timer is not None:
 		_import_timer.start(IMPORT_CHECK_MS, True)
 

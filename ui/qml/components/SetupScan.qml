@@ -5,7 +5,7 @@ import NoNameOS
 // radio channels from the tuners, read-only bridge "serviceCounts") and what a scan would search
 // (from "tunerSetup"). The scan itself is Enigma2's own: "Automatic scan" opens its ScanSimple
 // (handover "scan"), "Manual scan" its ScanSetup (handover "manualscan"). Exit there brings the
-// viewer back and the counts refresh. We never change Enigma2's scan options. Continue always works.
+// viewer back and the counts refresh. With our own scan page (bridge dishscan.py) both open that one. We never change Enigma2's scan options. Continue always works.
 // Decisions: docs/DECISIONS.md "Setup wizard".
 FocusScope {
     id: step
@@ -33,6 +33,7 @@ FocusScope {
     property bool noTuner: false      // the manual scan has no tuner with a satellite to use
 
     signal toContinue()
+    signal openPage(string name)   // one of our own pages
 
     function focusFirst() {
         place = "auto"
@@ -248,6 +249,7 @@ FocusScope {
               ? qsTr("Manual scan needs a satellite chosen in the tuner setup (Dish step).")
               : step.openFailed
               ? qsTr("This screen could not open on the box. Try again, or continue.")
+              : DishBook.loaded ? qsTr("Shows what will be searched, then the progress. Live TV stops meanwhile. Back brings you here again.")
               : qsTr("Opens the receiver's own scan. Live TV stops while it scans. Press Exit there to come back here.")
         color: step.openFailed || step.noTuner ? Tokens.warn : Tokens.textSecondary
         font.family: Tokens.fontFamily
@@ -260,7 +262,8 @@ FocusScope {
         anchors.right: parent.right
         anchors.top: note.bottom
         anchors.topMargin: Tokens.spaceS
-        text: qsTr("A scan replaces the channels of the satellites it searches and adds a channel list called “Last Scanned”.")
+        text: DishBook.loaded ? qsTr("Everything a scan finds is in a channel list called “Last Scanned”. Nothing is deleted.")
+                              : qsTr("A scan replaces the channels of the satellites it searches and adds a channel list called “Last Scanned”.")
         color: Tokens.textSecondary
         font.family: Tokens.fontFamily
         font.pixelSize: Tokens.textBody
@@ -283,7 +286,10 @@ FocusScope {
         } else if (action === "ok") {
             step.openFailed = false
             step.noTuner = false
-            if (!Backend.handover(step.place === "auto" ? "scan" : "manualscan"))
+            if (DishBook.loaded) {
+                Session.scanManual = step.place === "manual"
+                step.openPage("ScanScreen")
+            } else if (!Backend.handover(step.place === "auto" ? "scan" : "manualscan"))
                 console.warn("Scan step: Enigma2 scan could not open")
         } else {
             return

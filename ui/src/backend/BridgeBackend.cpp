@@ -175,6 +175,17 @@ BridgeBackend::BridgeBackend(const Config &config, QObject *parent)
         // A timer started, ended or was changed, whoever did it: read the list again
         else if (name == QLatin1String("timersChanged"))
             loadTimers();
+        // A step of a network change, the connection check or the Wi-Fi search (network.py)
+        else if (name == QLatin1String("networkChanged"))
+            loadNetwork();
+        // A step of the dish test, the signal finder or the scan (dish.py): the whole state is in it
+        else if (name == QLatin1String("dish")) {
+            const bool scanned = m_dishState.value(QStringLiteral("job")).toString() == QLatin1String("scan");
+            m_dishState = message.value(QStringLiteral("state")).toMap();
+            emit dishStateChanged();
+            if (scanned && m_dishState.value(QStringLiteral("job")).toString() != QLatin1String("scan"))
+                reloadChannelData();   // new channels show at once
+        }
         // A recording is about to change the channel or to close the IPTV stream, or has done it (takeover.py)
         else if (name == QLatin1String("recordingSoon"))
             emit recordingSoon(message);
@@ -1184,6 +1195,88 @@ bool BridgeBackend::timerRequest(const QString &what, const QVariantMap &fields)
     return true;
 }
 
+// The box's network (network.py; an older bridge answers "unknown type" and the page is not offered)
+void BridgeBackend::loadNetwork()
+{
+    if (!m_client.isReady())
+        return;
+    m_client.request(QStringLiteral("networkInfo"), {}, [this](const QVariantMap &reply) {
+        if (failed(reply))
+            return;
+        m_network = reply;
+        m_network.insert(QStringLiteral("loaded"), true);
+        emit networkChanged();
+    });
+}
+
+bool BridgeBackend::networkRequest(const QString &what, const QVariantMap &fields)
+{
+    static const QHash<QString, QString> kinds {
+        { QStringLiteral("set"), QStringLiteral("networkSet") }, { QStringLiteral("join"), QStringLiteral("networkJoin") },
+        { QStringLiteral("keep"), QStringLiteral("networkKeep") }, { QStringLiteral("undo"), QStringLiteral("networkUndo") },
+        { QStringLiteral("restart"), QStringLiteral("networkRestart") }, { QStringLiteral("check"), QStringLiteral("networkCheck") },
+        { QStringLiteral("scan"), QStringLiteral("networkScan") } };
+    if (!m_client.isReady() || !kinds.contains(what))
+        return false;
+    qCInfo(lcBackend) << "Network:" << what;   // never the fields: they may hold the Wi-Fi password
+    m_client.request(kinds.value(what), fields, [this, what](const QVariantMap &reply) {
+        QVariantMap answer = reply;
+        const bool ok = !failed(reply);
+        if (reply.isEmpty())
+            answer.insert(QStringLiteral("error"), QStringLiteral("no answer"));
+        if (!ok)
+            qCWarning(lcBackend) << "Network" << what << "refused:" << answer.value(QStringLiteral("error")).toString();
+        loadNetwork();
+        emit networkDone(what, ok, answer);
+    });
+    return true;
+}
+
+// How the tuners are set up (dish.py; an older bridge answers "unknown type" and Enigma2's screens are offered)
+void BridgeBackend::takeDish(const QVariantMap &answer)
+{
+    m_dish = answer;
+    m_dish.remove(QStringLiteral("state"));
+    m_dish.insert(QStringLiteral("loaded"), true);
+    m_dishState = answer.value(QStringLiteral("state")).toMap();
+    emit dishChanged();
+    emit dishStateChanged();
+}
+
+void BridgeBackend::loadDish()
+{
+    if (!m_client.isReady())
+        return;
+    m_client.request(QStringLiteral("dishInfo"), {}, [this](const QVariantMap &reply) {
+        if (!failed(reply))
+            takeDish(reply);
+    });
+}
+
+bool BridgeBackend::dishRequest(const QString &what, const QVariantMap &fields)
+{
+    static const QHash<QString, QString> kinds {
+        { QStringLiteral("lists"), QStringLiteral("dishLists") }, { QStringLiteral("transponders"), QStringLiteral("dishTransponders") },
+        { QStringLiteral("test"), QStringLiteral("dishTest") }, { QStringLiteral("finder"), QStringLiteral("dishFinder") },
+        { QStringLiteral("stop"), QStringLiteral("dishStop") }, { QStringLiteral("save"), QStringLiteral("dishSave") },
+        { QStringLiteral("putBack"), QStringLiteral("dishPutBack") }, { QStringLiteral("scanPlaces"), QStringLiteral("dishScanPlaces") },
+        { QStringLiteral("scan"), QStringLiteral("dishScan") } };
+    if (!m_client.isReady() || !kinds.contains(what))
+        return false;
+    m_client.request(kinds.value(what), fields, [this, what](const QVariantMap &reply) {
+        QVariantMap answer = reply;
+        const bool ok = !failed(reply);
+        if (reply.isEmpty())
+            answer.insert(QStringLiteral("error"), QStringLiteral("no answer"));
+        if (!ok)
+            qCWarning(lcBackend) << "Dish" << what << "refused:" << answer.value(QStringLiteral("error")).toString();
+        if (ok && answer.contains(QStringLiteral("tuners")))   // save and put back answer with the new setup
+            takeDish(answer);
+        emit dishDone(what, ok, answer);
+    });
+    return true;
+}
+
 void BridgeBackend::endHandover()
 {
     if (m_handover.isEmpty())
@@ -1385,8 +1478,8 @@ void BridgeBackend::loadSecurity()
 
 bool BridgeBackend::applySecurity(const QString &password, bool webLogin, bool ssh, bool telnetFtp)
 {
-    if (!m_client.isReady()) {
-        qCWarning(lcBackend) << "Password step refused: no bridge connection";
+    if (!m_client.isReady() || m_securityPending) {
+        qCWarning(lcBackend) << "Password step refused: no bridge connection, or another change is still running";
         return false;
     }
     QVariantMap params = { { QStringLiteral("webLogin"), webLogin }, { QStringLiteral("ssh"), ssh },
@@ -1403,8 +1496,8 @@ bool BridgeBackend::applySecurity(const QString &password, bool webLogin, bool s
 // the password, the web login and SSH stay as they are.
 bool BridgeBackend::setTelnetFtp(bool on)
 {
-    if (!m_client.isReady()) {
-        qCWarning(lcBackend) << "Telnet and FTP switch refused: no bridge connection";
+    if (!m_client.isReady() || m_securityPending) {
+        qCWarning(lcBackend) << "Telnet and FTP switch refused: no bridge connection, or another change is still running";
         return false;
     }
     qCInfo(lcBackend) << "Telnet and FTP:" << (on ? "on" : "off");
@@ -1414,7 +1507,9 @@ bool BridgeBackend::setTelnetFtp(bool on)
 
 void BridgeBackend::sendSecurity(const QVariantMap &params)
 {
+    m_securityPending = true;
     m_client.request(QStringLiteral("securitySet"), params, [this](const QVariantMap &reply) {
+        m_securityPending = false;   // also after a lost connection or 10 s without an answer
         if (failed(reply)) {
             const QString error = reply.isEmpty() ? QStringLiteral("no answer") : reply.value(QStringLiteral("error")).toString();
             qCWarning(lcBackend) << "Security settings failed:" << error;

@@ -249,18 +249,26 @@ Rectangle {
                 border.color: Tokens.withAlpha(Tokens.videoScrim, 0.8)
             }
         }
-        // No preview yet: the tile picture, with a line saying why
+        // No preview yet: the lake picture, with a line saying why on a dark plate (the lake is too bright for text)
+        Rectangle {
+            anchors.fill: why
+            anchors.margins: -Tokens.spaceM
+            radius: Tokens.spaceM
+            visible: why.visible
+            color: Tokens.withAlpha(Tokens.videoScrim, 0.7)
+        }
         Text {
+            id: why
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: Tokens.spaceM
-            width: parent.width - 2 * Tokens.spaceL
+            anchors.bottomMargin: 3 * Tokens.spaceL
+            width: Math.min(implicitWidth, parent.width - 4 * Tokens.spaceL)
             horizontalAlignment: Text.AlignHCenter
             visible: preview.status !== Image.Ready
             text: Session.storeJob(page.row.key || "") === "preview" || (Session.storeJobKind === "preview")
                   ? qsTr("Loading the preview…")
                   : Session.storeOffline ? qsTr("The preview needs the internet.") : qsTr("No preview for this style.")
-            color: Tokens.textSecondary
+            color: Tokens.textPrimary
             font.family: Tokens.fontFamily
             font.pixelSize: Tokens.textBody
         }

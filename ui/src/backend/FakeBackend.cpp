@@ -110,6 +110,8 @@ FakeBackend::FakeBackend(bool large, QObject *parent)
 
     m_current = favourites.first();
     makeTimers();
+    setNetworkScenario(QString());
+    setDishScenario(QString());
     qCInfo(lcBackend) << "FakeBackend ready:" << m_bouquets.size() << "bouquets,"
                       << m_channels.size() << "channels";
 }
@@ -555,17 +557,17 @@ QVariantMap FakeBackend::tunerSetup() const
                                 sat(70, QStringLiteral("Eutelsat 7B/7C (7.0E)")), sat(-80, QStringLiteral("Eutelsat 8 West B (8.0W)")),
                                 sat(260, QStringLiteral("Badr 4/5/6/7 (26.0E)")) };
     auto tuner = [](const QString &slot, const QString &name, const QString &kind, const QString &mode,
-                    bool autoSat, const QVariantList &list) {
+                    const QVariantList &list) {
         return QVariantMap { { QStringLiteral("slot"), slot }, { QStringLiteral("name"), name },
                              { QStringLiteral("kind"), kind }, { QStringLiteral("mode"), mode },
-                             { QStringLiteral("auto"), autoSat }, { QStringLiteral("sats"), list },
+                             { QStringLiteral("sats"), list },
                              { QStringLiteral("satCount"), list.size() } };
     };
     return { { QStringLiteral("tuners"), QVariantList {
         tuner(QStringLiteral("A"), QStringLiteral("Vuplus DVB-S NIM(SI2166) (DVB-S2X) with a very long hardware description"),
-              QStringLiteral("satellite"), QStringLiteral("advanced"), false, sats),
-        tuner(QStringLiteral("B"), QStringLiteral("Vuplus DVB-T2 NIM(SI2169)"), QStringLiteral("terrestrial"), QString(), false, {}),
-        tuner(QStringLiteral("C"), QStringLiteral("Vuplus DVB-S NIM(SI2166)"), QStringLiteral("satellite"), QStringLiteral("nothing"), false, {}),
+              QStringLiteral("satellite"), QStringLiteral("advanced"), sats),
+        tuner(QStringLiteral("B"), QStringLiteral("Vuplus DVB-T2 NIM(SI2169)"), QStringLiteral("terrestrial"), QString(), {}),
+        tuner(QStringLiteral("C"), QStringLiteral("Vuplus DVB-S NIM(SI2166)"), QStringLiteral("satellite"), QStringLiteral("nothing"), {}),
     } } };
 }
 

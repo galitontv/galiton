@@ -138,6 +138,8 @@ QString mask(const QString &text)
     static const QRegularExpression xtreamPath(QStringLiteral(R"((/(?:live|movie|series|timeshift)/)[^/\s]+/[^/\s]+/)"),
                                                QRegularExpression::CaseInsensitiveOption);
     static const QRegularExpression refLink(QStringLiteral(R"((%3a//)[^:\s\"]+)"), QRegularExpression::CaseInsensitiveOption);
+    // The start line of the Wi-Fi inside some Vu+ boxes; Enigma2 hides it itself only without a space in it
+    static const QRegularExpression wifiKey(QStringLiteral(R"re((wl-config\.sh .*? -k ").*)re"));
     QString result = text;
     // Every name in the rules holds one of these words: other lines skip the slower rules (the login rule,
     // the first one, needs "://")
@@ -149,6 +151,7 @@ QString mask(const QString &text)
     }
     result.replace(xtreamPath, QStringLiteral("\\1***/***/"));
     result.replace(refLink, QStringLiteral("\\1***"));
+    result.replace(wifiKey, QStringLiteral("\\1***"));
     return result;
 }
 

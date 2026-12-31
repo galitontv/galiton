@@ -15,6 +15,7 @@ FocusScope {
     id: page
     focus: true
 
+    readonly property bool fromSettings: Session.settingsReturn.category !== undefined   // Settings > IPTV accounts
     signal openScreen(string name)
 
     // "accounts", "groups" (of groupsAccount), "remove" (confirm, removeAccount), "form" (add account),
@@ -139,14 +140,14 @@ FocusScope {
         // the add-account form and the EPG and picons panel draw their own full frame: hide this one
         // behind them so its titles and panels do not show through
         visible: page.mode !== "form" && page.mode !== "guide"
-        title: qsTr("Apps") + "  ›  " + qsTr("IPTV")
+        title: (page.fromSettings ? qsTr("Settings") : qsTr("Apps")) + "  ›  " + qsTr("IPTV")
         background: "shaded"
         hints: page.mode === "groups" ? [["OK", qsTr("Show / hide")], [qsTr("Back"), qsTr("Accounts")]]
              : page.mode === "remove" || page.mode === "form" || page.mode === "guide" ? []
-             : page.onSwitch ? [["OK", qsTr("On / off")], [qsTr("Back"), qsTr("Apps")]]
-             : page.onAdd ? [["OK", qsTr("Add account")], [qsTr("Back"), qsTr("Apps")]]
+             : page.onSwitch ? [["OK", qsTr("On / off")], [qsTr("Back"), page.fromSettings ? qsTr("Settings") : qsTr("Apps")]]
+             : page.onAdd ? [["OK", qsTr("Add account")], [qsTr("Back"), page.fromSettings ? qsTr("Settings") : qsTr("Apps")]]
              : [["OK", qsTr("Refresh")], ["", qsTr("Account settings"), Tokens.keyGreen], ["", qsTr("Groups"), Tokens.keyYellow],
-                ["", qsTr("Remove"), Tokens.keyRed], [qsTr("Back"), qsTr("Apps")]]
+                ["", qsTr("Remove"), Tokens.keyRed], [qsTr("Back"), page.fromSettings ? qsTr("Settings") : qsTr("Apps")]]
 
         Row {
             anchors.fill: parent

@@ -51,6 +51,20 @@ public:
     bool timerRequest(const QString &what, const QVariantMap &fields) override;
     Q_INVOKABLE void setTimerScenario(const QString &scenario);
     Q_INVOKABLE void startFakeTimer(const QString &kind, const QString &name, const QString &channel) { emit timerStarted(kind, name, channel); }
+    // Network (FakeNetwork.cpp). Scenarios: "" (cable), "wifi" (cable and Wi-Fi), "onWifi", "noCable", "inUse",
+    // "noAddress", "noRouter", "recording", "noNetworks", "noInternet", "old" (a bridge without the page)
+    QVariantMap network() const override;
+    void loadNetwork() override { emit networkChanged(); }
+    bool networkRequest(const QString &what, const QVariantMap &fields) override;
+    Q_INVOKABLE void setNetworkScenario(const QString &scenario);
+    // Dish, signal finder and scan (FakeDish.cpp). Scenarios: "" (switch, same dish, aerial), "one" (one tuner, never set
+    // up), "eight" (eight tuners with every special setup), "crossed", "wrong", "weak", "none", "unknown", "recording",
+    // "recordingSoon", "recordingStarts", "notSaved", "slow", "before" (a setup to put back), "old" (an older bridge)
+    QVariantMap dish() const override { return m_dish; }
+    QVariantMap dishState() const override { return m_dishState; }
+    void loadDish() override { emit dishChanged(); }
+    bool dishRequest(const QString &what, const QVariantMap &fields) override;
+    Q_INVOKABLE void setDishScenario(const QString &scenario);
     // No free tuner and its sisters; "" = the next zap works
     Q_INVOKABLE void setTuneScenario(const QVariantMap &problem) { setTuneProblem(problem); }
     // Recordings (FakeRecordings.cpp): hard cases.
@@ -214,6 +228,26 @@ private:
     static QVariantMap fakeBoxSettings(const QString &area);
     // Programme guide: EPG Import with two sources, its own time a little after ours (as on a real box)
     void makeTimers();
+    void networkStep(const QString &phase, int ms, const QVariantMap &then);
+    void dishTestStep(int turn, int index);
+    void dishFinderStep(int turn);
+    QVariantList dishScanPlaces() const;
+    void dishScanResult();
+    void dishScanStep(int turn, int index, int percent);
+    void dishEnd(const QString &why);
+    QVariantMap dishTuner(int slot) const;
+    QVariantMap m_dish;
+    QVariantMap m_dishState;
+    QVariantMap m_dishOld;        // the tuner's setup before the last save
+    QVariantMap m_dishTry;        // what the test tries: { input: pos }
+    QString m_dishScenario;
+    int m_dishTurn = 0;
+    int m_dishTick = 0;
+    QVariantMap m_network;
+    QVariantMap m_networkOld;
+    QString m_networkScenario;
+    qint64 m_networkUntil = 0;
+    int m_networkTurn = 0;
     void countRecordings();
     QVariantMap timerAnswer(const QString &what, const QVariantMap &fields);
     QVariantList m_timers;

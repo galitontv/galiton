@@ -79,6 +79,26 @@ class Backend : public QObject
     // eit, late (should be recording but is not), wake (a reminder wakes the box) }],
     // drive: { state ("ok", "none", "unknown"), free, total (bytes), fat }, margins: { before, after (minutes) } }
     Q_PROPERTY(QVariantMap timers READ timers NOTIFY timersChanged)
+    // The box's network (bridge network.py; docs/DECISIONS.md "Network page"), after loadNetwork() and then kept
+    // current by the box: { loaded, adapters: [{ name, wifi, ip, mac, cable, on, dhcp, netmask, gateway, dns: [],
+    // ssid, bars }], phase ("idle", "changing", "trial", "back", "restarting"), left (seconds to say Keep), name,
+    // router (true / false: it answered during the trial), last: { result ("kept", "back", "refused", "restarted"),
+    // why }, check: { running, steps: { address, router, names, internet } }, wifi: { running, networks, failed } }.
+    // {} with an older bridge.
+    Q_PROPERTY(QVariantMap network READ network NOTIFY networkChanged)
+    // How the box's tuners are set up (bridge dish.py; docs/DECISIONS.md "Plan for our own dish, signal finder and scan
+    // screens"), after loadDish(): { loaded, tuners: [{ slot, letter, name, kind ("satellite", "aerial", "cable", ""), how
+    // ("one", "two", "four", "same", "nothing", "new", "aerial", "cable", "special"), inputs: [{ input, pos, at, name,
+    // short }], sameAs, region, country, countryName, special ("motor", "unicable", "other", "kinds"), canSame: [slot],
+    // followers: [slot] }], before: { slot } (an older setup can be put back) }. {} with an older bridge.
+    Q_PROPERTY(QVariantMap dish READ dish NOTIFY dishChanged)
+    // What the borrowed tuner does now, kept current by the box: { job ("", "test", "finder", "scan"), slot, inputs:
+    // [{ input, state ("waiting", "testing", "found", "signal", "other", "none"), quality, snr, other: { pos, at, name,
+    // short }, done, total, mhz }], suggest: { input: pos }, crossed, signal: { locked, quality, snr, strength, errors,
+    // sat ("", "found", "unknown", "other"), other }, last: { job, why }, scan: null or { places: [{ id, state ("waiting",
+    // "running", "done", "failed"), percent, found }], percent, found, names: [the last ones], done: null or { tv, radio,
+    // newTv, newRadio } } }. When a scan ends, the channel lists are read again.
+    Q_PROPERTY(QVariantMap dishState READ dishState NOTIFY dishStateChanged)
     // Why the channel chosen last does not come (bridge tuners.py), {} = nothing to tell: { why ("noTuner", "noSignal",
     // "noData", "gone", "notSetUp"), channel (its name), recordings: [{ channel, name }] (only when certain), kept (the
     // old picture goes on; told for a few seconds) }. The words are in TuneText.qml.
@@ -134,7 +154,8 @@ class Backend : public QObject
     Q_PROPERTY(QVariantMap security READ security NOTIFY securityChanged)
     // Setup wizard, dish step (empty until loadTunerSetup(), and without a bridge):
     // { tuners: [{ slot ("A"), name, kind ("satellite"/"cable"/"terrestrial"/"other"), mode,
-    //   auto (satellite found automatically), sats: [{ pos (tenths of a degree, east +), name }], satCount }] }
+    //   sats: [{ pos (tenths of a degree, east +), name }], satCount,
+    //   follows (hangs on another tuner's motor, no list) }] }
     Q_PROPERTY(QVariantMap tunerSetup READ tunerSetup NOTIFY tunerSetupChanged)
     // Setup wizard, signal step: the tuner the channel playing now uses, after loadTunerSignal()
     // (the step asks once a second). Empty without a bridge.
@@ -422,6 +443,21 @@ public:
     QVariantMap tuneProblem() const { return m_tuneProblem; }
     virtual QVariantMap timers() const { return {}; }
     Q_INVOKABLE virtual void loadTimers() {}
+    virtual QVariantMap network() const { return {}; }
+    Q_INVOKABLE virtual void loadNetwork() {}
+    // SECURITY-CRITICAL (human review): asks the box to change its network. The box checks everything, tries it,
+    // and goes back by itself unless "keep" follows in time. what: "set" { name, dhcp, ip, netmask, gateway, dns },
+    // "join" { name, ssid, password, hidden }, "keep", "undo", "restart", "check", "scan" { name }. The answer is
+    // networkDone(what, ok, { error, field }). The password is never logged. false = not sent.
+    Q_INVOKABLE virtual bool networkRequest(const QString &what, const QVariantMap &fields) { Q_UNUSED(what) Q_UNUSED(fields) return false; }
+    virtual QVariantMap dish() const { return {}; }
+    virtual QVariantMap dishState() const { return {}; }
+    Q_INVOKABLE virtual void loadDish() {}
+    // SECURITY-CRITICAL (human review): the box checks everything against its own lists. what: "lists" { slot },
+    // "transponders" { slot, pos }, "test" and "save" { slot, how, inputs: { A: pos } | sameAs | region }, "finder"
+    // { slot, pos, index }, "stop", "putBack", "scanPlaces", "scan" { places: [id] }, or one place with manual: { mhz, pol,
+    // rate, system }. The answer is dishDone(what, ok, answer). false = not sent.
+    Q_INVOKABLE virtual bool dishRequest(const QString &what, const QVariantMap &fields) { Q_UNUSED(what) Q_UNUSED(fields) return false; }
     virtual QVariantMap recordings() const { return {}; }
     // fresh: look at the drives again; else only ask whether the box is done
     Q_INVOKABLE virtual void loadRecordings(bool fresh) { Q_UNUSED(fresh) }
@@ -558,6 +594,11 @@ signals:
     void boxSettingsChanged();
     void guideSettingsChanged();
     void timersChanged();
+    void networkChanged();
+    void networkDone(const QString &what, bool ok, const QVariantMap &answer);
+    void dishChanged();
+    void dishStateChanged();
+    void dishDone(const QString &what, bool ok, const QVariantMap &answer);
     void tuneProblemChanged();
     void recordingsChanged();
     void recordingInfo(const QString &id, const QString &text);

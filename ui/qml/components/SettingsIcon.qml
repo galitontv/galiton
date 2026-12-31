@@ -7,7 +7,8 @@ import NoNameOS
 // ring), "external" (box with an arrow out: "opens Enigma2's own screen"). Also used by Home's side
 // menu (owner, 12 Dec): "home" (house), "guide" (programme rows), "search" (magnifier), "movies" (film
 // frame with a play sign), "cog" (a toothed wheel), "adjust" (three sliders with knobs: Settings in the side menu, owner 12 Dec).
-// Box health card titles (owner, 12 Dec): "chip", "thermo", "updown", "memory", "drive", "list". Icons never mirror.
+// Box health card titles (owner, 12 Dec): "chip", "thermo", "updown", "memory", "drive", "list". Dish & tuners: "swap"
+// (two arrows), "undo" (an arrow turning back). Icons never mirror.
 Item {
     id: icon
     property string kind: "picture"
@@ -204,6 +205,16 @@ Item {
                     line([[0.18, 0.32], [0.34, 0.16], [0.5, 0.32]])
                     line([[0.66, 0.16], [0.66, 0.84]])
                     line([[0.5, 0.68], [0.66, 0.84], [0.82, 0.68]])
+                    ctx.stroke()
+                } else if (kind === "swap") {
+                    line([[0.16, 0.34], [0.84, 0.34]])
+                    line([[0.68, 0.18], [0.84, 0.34], [0.68, 0.5]])
+                    line([[0.84, 0.66], [0.16, 0.66]])
+                    line([[0.32, 0.5], [0.16, 0.66], [0.32, 0.82]])
+                    ctx.stroke()
+                } else if (kind === "undo") {
+                    ctx.arc(...p(0.54, 0.56), 0.28 * s, Math.PI * 1.15, Math.PI * 2.75)
+                    line([[0.2, 0.22], [0.27, 0.45], [0.5, 0.38]])
                     ctx.stroke()
                 } else if (kind === "memory") {
                     const a = p(0.12, 0.3)

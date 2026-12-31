@@ -757,6 +757,7 @@ FocusScope {
                 return say(qsTr("IPTV is switched off for this profile. Switch it on in Settings > Apps."))
             if (row.key === "iptv" && !Backend.iptvAvailable)
                 return say(qsTr("IPTV needs a newer %1 bridge on the box. Install the newest image.").arg(Branding.name))
+            Session.settingsReturn = ({})   // opened from here, not from a page of Settings
             page.openScreen(row.screen)
         } else if (!Backend.openPlugin(row.key)) {
             say(qsTr("The box cannot open this now. Try again in a moment."))

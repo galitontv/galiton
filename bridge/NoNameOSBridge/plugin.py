@@ -5,7 +5,7 @@ from Components.ConfigList import ConfigListScreen
 from Plugins.Plugin import PluginDescriptor
 from Screens.Screen import Screen
 
-from . import api, apps, av, basics, boxinfo, boxsettings, bootcover, control, debugpage, guide_settings, handover, health, iptv_api, iptv_record, owif, picons, plugins, power, recordings, recordings_delete, recordings_play, resume, security, startfail, store, takeover, timers, tracks, tuners, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, guide_settings, health, recordings, recordings_play, tracks, volume add commands)
+from . import api, apps, av, basics, boxinfo, boxsettings, bootcover, control, debugpage, dish, dishscan, guide_settings, handover, health, iptv_api, iptv_record, network, owif, picons, plugins, power, recordings, recordings_delete, recordings_play, resume, security, startfail, store, takeover, timers, tracks, tuners, updates, volume  # noqa: F401 (apps, av, boxinfo, boxsettings, dishscan, guide_settings, health, recordings, recordings_play, tracks, volume add commands)
 from .auth import load_or_create_token
 from .branding import product_name
 from .log import get_logger
@@ -53,6 +53,8 @@ def sessionstart(reason, **kwargs):
 		control.watch_service_changes(server.broadcast)
 		handover.start(server.broadcast)
 		power.start(server.broadcast)
+		dish.start(server.broadcast)
+		network.start(server.broadcast)   # a network change nobody kept goes back
 		timers.start(server.broadcast)
 		tuners.start(server.broadcast)
 		recordings_delete.start(server.broadcast)

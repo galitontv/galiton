@@ -25,23 +25,23 @@ Branding::Branding(QObject *parent)
     qCInfo(lcUi) << "Branding loaded:" << m_name << m_release;
 }
 
-// The box's machine name (gbtrio4k, vuzero4k) from Enigma2's own /usr/lib/enigma.info
-// (machinebuild='gbtrio4k'), as bridge/tools/boxfeed.py reads it. On the PC (no such file):
-// NONAMEOS_MACHINE, else vuzero4k, so the tours show a list. "" when the box gives no usable name.
+// The box's machine name, as in build/boxes.txt, from the text of Enigma2's own /usr/lib/enigma.info.
+// The "machine" line, not "machinebuild": OpenPLi renames that one on the box at the first start, for
+// each version of a model (zgemmah9sse, sf8008c, gbtrio4kpro). "" when there is no usable name.
+QString Branding::machineIn(const QString &info)
+{
+    static const QRegularExpression line(QStringLiteral("^machine=['\"]?([a-z0-9]+)['\"]?\\s*$"),
+                                         QRegularExpression::MultilineOption);
+    return line.match(info).captured(1);
+}
+
+// On the PC (no such file): NONAMEOS_MACHINE, else vuzero4k, so the tours show a list.
 static QString machineName()
 {
     QFile f(QStringLiteral("/usr/lib/enigma.info"));
     if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
         return qEnvironmentVariable("NONAMEOS_MACHINE", QStringLiteral("vuzero4k"));
-    static const QRegularExpression line(QStringLiteral("^machinebuild=['\"]?([a-z0-9]+)['\"]?\\s*$"),
-                                         QRegularExpression::MultilineOption);
-    const QString name = line.match(QString::fromUtf8(f.read(64 * 1024))).captured(1);
-    // Sister models that run the same image but rename themselves at install (OpenPLi's enigma-info.bb)
-    if (name == QLatin1String("gbtrio4kpro"))
-        return QStringLiteral("gbtrio4k");
-    if (name == QLatin1String("ustym4ktwin"))
-        return QStringLiteral("ustym4kpro");
-    return name;
+    return Branding::machineIn(QString::fromUtf8(f.read(64 * 1024)));
 }
 
 QVariantMap Branding::licences() const

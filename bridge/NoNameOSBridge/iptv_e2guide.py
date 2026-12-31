@@ -5,18 +5,21 @@
 # tvg-id in EPG Import's channel list (ids like "DasErste.de" paired with service codes), then the name
 # when exactly one Enigma2 channel fits (satellite names from lamedb, EPG Import ids without their country
 # ending), and last the names in the box's own channel lists (bridge 0.70: EPG Import ids can be codes like
-# "FRBB4900002D4", and only the list says it is "NatureTime France"). Two candidates or more: no match,
-# never a wrong guide.
+# "FRBB4900002D4", and only the list says it is "NatureTime France"), or written behind a channel in the
+# user's own EPG Import channel files (<!-- NatureTime France -->), so no channel list is needed for it.
+# Two candidates or more: no match, never a wrong guide.
 # EPG Import keeps its channel list only in memory (it deletes the downloaded file), so the bridge copies
 # the pairs (ids and service codes, nothing else) into a small file on flash when it sees them.
 # Read-only: nothing is written to Enigma2's guide, epg.dat, bouquets or EPG Import's settings; no download
 # of our own. Plain Python; Enigma2 is only imported inside enigma2_lookup().
 import glob
 import hashlib
+import html
 import json
 import os
 import re
 import sys
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 
@@ -40,6 +43,7 @@ HEAD_LIMIT = 64 * 1024
 TV_TYPES = (1, 17, 22, 25, 31, 32)  # TV service types (SD, MPEG-2 HD, H.264 SD/HD, HEVC...)
 _REF = re.compile(r"^\s*([0-9A-Fa-f]{1,8})((?::[0-9A-Fa-f]{1,8}){9})")
 _COUNTRY = re.compile(r"\.[a-z]{2,3}$")
+_NAMED = re.compile(r"""<channel\s[^<>]*>([^<>]*)</channel>[ \t]*<!--([^\r\n]*?)-->""")
 _LOOSE = ("uhd", "fhd", "hd", "4k")
 
 
@@ -237,6 +241,14 @@ def last_import():
 	return "" if value in ("", "0", "none") else value[:100]
 
 
+def import_time(record):
+	"""When that import finished (its record holds the box's local time), or 0."""
+	try:
+		return time.mktime(time.strptime(record.split(",")[0].strip(), "%d.%m.%Y - %H:%M:%S"))
+	except (ValueError, OverflowError):
+		return 0
+
+
 def loaded_nothing(record):
 	"""True when that record says the import loaded no programme (a failed download, for example)."""
 	return re.search(r",\s*0+\s*$", record) is not None
@@ -319,11 +331,38 @@ def read_bouquets(pairs, pattern=BOUQUET_FILES):
 	return found
 
 
+def read_file_names(pairs, folder=EPGIMPORT_DIR):
+	"""[(code, name)] from the user's own channel files: the name written behind a channel that EPG Import fills
+	(<channel id="...">code</channel> <!-- BBC Earth -->). A comment on its own line is a heading, not a name."""
+	filled = set(guide_key(code) for codes in pairs.values() for code in codes)
+	found, seen = [], set()
+	for path in sorted(glob.glob(os.path.join(folder, "*.channels.xml"))) if filled else []:
+		handle = _safe_xml(path)
+		if handle is None:
+			continue
+		with handle:
+			text = handle.read(MAX_FILE).decode("utf-8", "replace")
+		for m in _NAMED.finditer(text):
+			code, name = clean_ref(m.group(1)), _clean(html.unescape(m.group(2)), MAX_NAME)
+			if (code and name and "://" not in name and code not in seen and guide_key(code) in filled
+					and len(found) < MAX_SERVICES):
+				seen.add(code)
+				found.append((code, name))
+	return found
+
+
+def read_listed(pairs, pattern=BOUQUET_FILES, folder=EPGIMPORT_DIR):
+	"""The names Enigma2's tuner list does not know: from the box's channel lists first, then the channel files."""
+	found = read_bouquets(pairs, pattern)
+	seen = set(guide_key(code) for code, _ in found)
+	return found + [(code, name) for code, name in read_file_names(pairs, folder) if guide_key(code) not in seen]
+
+
 # --- matching ----------------------------------------------------------------------------------------
 
 class Matcher(object):
 	"""One IPTV channel -> Enigma2 guide codes. pairs: {EPG Import id: [codes]}; services: [(code, name)];
-	listed: the same from the box's channel lists, asked only when nothing else has the name."""
+	listed: the same from the box's channel lists and channel files, asked only when nothing else has the name."""
 
 	def __init__(self, pairs, services, listed=()):
 		self.listed = Matcher({}, listed) if listed else None

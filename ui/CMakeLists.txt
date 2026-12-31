@@ -20,7 +20,7 @@ qt_add_executable(nonameos
     src/dev/TestScreens.cpp
 )
 
-set_source_files_properties(qml/design/Tokens.qml qml/components/Session.qml qml/components/Notifications.qml qml/components/IconCache.qml qml/components/TimerBook.qml PROPERTIES
+set_source_files_properties(qml/design/Tokens.qml qml/components/Session.qml qml/components/Notifications.qml qml/components/IconCache.qml qml/components/TimerBook.qml qml/components/DishBook.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE
 )
 
@@ -57,9 +57,13 @@ qt_add_qml_module(nonameos
         qml/components/Notifications.qml
         qml/components/IconCache.qml
         qml/components/TimerBook.qml
+        qml/components/DishBook.qml
+        qml/components/DishRow.qml
+        qml/components/DishWindow.qml
         qml/components/TimerMark.qml
         qml/components/TimerToast.qml
         qml/components/TuneText.qml
+        qml/components/NetworkWindow.qml
         qml/components/TimerWindow.qml
         qml/components/RecordingWindow.qml
         qml/components/RecordingAsk.qml
@@ -125,10 +129,16 @@ qt_add_qml_module(nonameos
         qml/screens/DesignCheck.qml
         qml/screens/Setup.qml
         qml/screens/ProfileScreen.qml
+        qml/screens/AccessScreen.qml
+        qml/screens/ListsScreen.qml
         qml/screens/Apps.qml
         qml/screens/IptvApp.qml
         qml/screens/BoxHealth.qml
         qml/screens/Timers.qml
+        qml/screens/NetworkScreen.qml
+        qml/screens/DishScreen.qml
+        qml/screens/FinderScreen.qml
+        qml/screens/ScanScreen.qml
         qml/screens/Recordings.qml
     SOURCES
         src/design/JsonFile.h
@@ -159,6 +169,8 @@ qt_add_qml_module(nonameos
         src/backend/FakeBackend.cpp
         src/backend/FakePlugins.cpp
         src/backend/FakeTimers.cpp
+        src/backend/FakeNetwork.cpp
+        src/backend/FakeDish.cpp
         src/backend/FakeRecordings.cpp
         src/backend/FakeIptv.h
         src/backend/FakeIptv.cpp
@@ -390,6 +402,17 @@ if(NONAMEOS_TESTS)
     set_target_properties(tst_stepaside PROPERTIES AUTOMOC ON)
     target_include_directories(tst_stepaside PRIVATE src)
     target_link_libraries(tst_stepaside PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
+
+    # About -> Licenses: the name that picks the box's list
+    qt_add_executable(tst_branding
+        tests/tst_branding.cpp
+        src/design/Branding.cpp
+        src/design/JsonFile.cpp
+        src/logging/Log.cpp
+    )
+    set_target_properties(tst_branding PROPERTIES AUTOMOC ON)
+    target_include_directories(tst_branding PRIVATE src)
+    target_link_libraries(tst_branding PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
 
     # Store pictures (catalog tiles and previews): PNG only, size limits, checked before decoding
     qt_add_executable(tst_storeimages

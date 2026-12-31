@@ -875,6 +875,18 @@ class Store(object):
 				found[key] = (refs.split(), False)
 		return found
 
+	def e2_codes(self):
+		"""Over all accounts: ([[codes]] of the channels that take Enigma2's guide, automatic or by hand, and
+		[[codes]] EPG Import had programmes for at the last match)."""
+		with self._lock:
+			rows = self._db.execute("SELECT refs FROM lists.e2_guide UNION SELECT gc.refs FROM guide_matches m"
+				" JOIN lists.epg_channels gc ON gc.account_id = m.account_id AND gc.guide_id = m.guide_id"
+				" WHERE gc.source = ?", (SOURCE_ENIGMA2,)).fetchall()
+			# "enigma2:1:0:..." is a channel by its name (tuner, lists), everything else an EPG Import id
+			filled = self._db.execute("SELECT DISTINCT refs FROM lists.epg_channels WHERE source = ?"
+				" AND guide_id NOT LIKE ?", (SOURCE_ENIGMA2, E2_PREFIX + "1:0:%")).fetchall()
+		return [r.split() for (r,) in rows if r], [r.split() for (r,) in filled if r]
+
 	def guide_channel_list(self, account_id, query="", offset=0, limit=100):
 		"""For "Match guide": the guide's channels by name, optionally containing query. -> (rows, total)"""
 		self._schema(account_id)

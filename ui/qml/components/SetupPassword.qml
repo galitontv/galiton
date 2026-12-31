@@ -5,25 +5,28 @@ import NoNameOS
 // remote access switches. Password fields on the reading side; on the other side the switches,
 // or the keyboard while a field is being typed. The wizard's Continue calls submit().
 // SECURITY-CRITICAL (human review): the password only goes to Backend.applySecurity and is
-// never logged; the fields are cleared once the box answered and when the step is left.
+// never logged; the fields are cleared once the box saved it and when the step is left.
 // Decisions: docs/DECISIONS.md "Setup wizard" (no skip on a fresh box, test mode).
+// Also Settings > System > Password & access (screens/AccessScreen.qml, inSettings).
 FocusScope {
     id: step
 
     // Fresh box: a password is required. From Settings -> Run setup again empty fields keep it.
     property bool firstStart: true
+    property bool inSettings: false   // its own page in Settings: Save tries a failed switch again
     readonly property var status: Backend.security
     readonly property bool testMode: status.testMode === true
     readonly property int minLength: status.minLength || 8
     readonly property int maxLength: status.maxLength || 64
-    readonly property bool canKeep: !firstStart && status.passwordSet === true
+    readonly property bool canKeep: passwordSaved || (!firstStart && status.passwordSet === true)
+    property bool passwordSaved: false   // saved on this visit, but a switch failed: trying again sends only the switches
 
     property string password: ""
     property string repeat: ""
     property bool webLogin: true
     property bool ssh: false
     property bool telnetFtp: false   // unencrypted: off on every new box (owner 2026-11-24)
-    property bool switchesTouched: false
+    property var touched: ({})   // switches the viewer changed here: a late status of the box leaves these alone
     property bool busy: false
     property string error: ""
     // The box said which switches it could not change: the viewer has read it, so Continue goes on (a
@@ -85,6 +88,8 @@ FocusScope {
     function closeKeyboard() {
         place = editing === 1 ? "repeat" : "password"
         editing = -1
+        keyboard.text = ""   // after editing = -1, so the field keeps its value
+        keyboard.reveal = false
         // Else the scope hands its keys straight back to the hidden keyboard
         keyboard.focus = false
         step.forceActiveFocus()
@@ -107,13 +112,14 @@ FocusScope {
                 lines.push(ssh ? qsTr("SSH did not start.") : qsTr("SSH is still on."))
             if (failed.includes("telnetFtp"))
                 lines.push(telnetFtp ? qsTr("Telnet and FTP did not start.") : qsTr("Telnet and FTP are still on."))
-            lines.push(qsTr("Restart the box after the setup and check again. Press Continue to go on."))
+            lines.push(inSettings ? qsTr("Restart the box and check again.")
+                                  : qsTr("Restart the box after the setup and check again. Press Continue to go on."))
             return lines.join(" ")
         }
         return qsTr("The box could not save this. Try again.")
     }
-    function switched() {
-        switchesTouched = true
+    function switched(key) {
+        touched[key] = true
         warned = false
         error = ""
     }
@@ -154,11 +160,11 @@ FocusScope {
     // Switches: a fresh box starts with the safe choice (web login on, SSH off); Run setup again
     // shows what the box has now, once the bridge answered.
     function takeBoxSwitches() {
-        if (firstStart || switchesTouched || status.webLogin === undefined)
+        if (firstStart || status.webLogin === undefined)
             return
-        webLogin = status.webLogin === true
-        ssh = status.ssh === true
-        telnetFtp = status.telnetFtp === true
+        if (!touched.web) webLogin = status.webLogin === true
+        if (!touched.ssh) ssh = status.ssh === true
+        if (!touched.telnet) telnetFtp = status.telnetFtp === true
     }
     onStatusChanged: takeBoxSwitches()
     Component.onCompleted: {
@@ -178,8 +184,14 @@ FocusScope {
                 step.clear()
                 step.applied()
             } else {
+                const switchFailed = error.startsWith("not switched: ")
                 step.error = step.errorText(error)
-                step.warned = error.startsWith("not switched: ")
+                if (switchFailed && step.password !== "") {   // the box saved the password first (security.py)
+                    step.passwordSaved = true
+                    step.password = ""
+                    step.repeat = ""
+                }
+                step.warned = !step.inSettings && switchFailed   // last: clearing the fields resets it
             }
         }
     }
@@ -253,12 +265,12 @@ FocusScope {
                     text: field.value === ""
                           ? (field.typing ? "" : (step.canKeep ? qsTr("Press OK to type, or leave empty to keep the current one")
                                                               : qsTr("Press OK to type")))
-                          : (keyboard.reveal ? field.value : "•".repeat(field.value.length))
+                          : (keyboard.reveal && field.typing ? field.value : "•".repeat(field.value.length))
                     textFormat: Text.PlainText
                     color: field.value === "" ? Tokens.textSecondary : Tokens.textPrimary
                     font.family: Tokens.fontFamily
                     font.pixelSize: field.value === "" ? Tokens.textBody : Tokens.textSubtitle
-                    font.letterSpacing: field.value !== "" && !keyboard.reveal ? 4 : 0
+                    font.letterSpacing: field.value !== "" && !(keyboard.reveal && field.typing) ? 4 : 0
                     horizontalAlignment: Text.AlignLeft
                     elide: field.value === "" ? Text.ElideRight : Text.ElideLeft
                 }
@@ -458,9 +470,9 @@ FocusScope {
         } else if (action === "ok") {
             if (p === "password") step.openKeyboard(0)
             else if (p === "repeat") step.openKeyboard(1)
-            else if (p === "web") { step.webLogin = !step.webLogin; step.switched() }
-            else if (p === "ssh") { step.ssh = !step.ssh; step.switched() }
-            else if (p === "telnet") { step.telnetFtp = !step.telnetFtp; step.switched() }
+            else if (p === "web") { step.webLogin = !step.webLogin; step.switched("web") }
+            else if (p === "ssh") { step.ssh = !step.ssh; step.switched("ssh") }
+            else if (p === "telnet") { step.telnetFtp = !step.telnetFtp; step.switched("telnet") }
         } else if (action.startsWith("digit") && (p === "password" || p === "repeat")) {
             // A number key on a field starts typing there with that digit
             step.openKeyboard(p === "password" ? 0 : 1)

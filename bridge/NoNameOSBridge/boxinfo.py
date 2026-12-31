@@ -175,9 +175,10 @@ def box_info(msg):
 
 # Setup wizard step 3 (Dish), read-only: what each tuner is set up for. Changing it happens in
 # Enigma2's own tuner screen (handover "tuners").
-# { tuners: [{ slot, name, kind ("satellite"/"cable"/"terrestrial"/"other"), mode, auto, sats: [{ pos, name }], satCount }] }
+# { tuners: [{ slot, name, kind ("satellite"/"cable"/"terrestrial"/"other"), mode, sats: [{ pos, name }], satCount, follows }] }
 # mode: Enigma2's config mode ("simple", "advanced", "nothing"...; "" when unknown).
-# auto: the satellite is detected automatically (OpenPLi stores 3600/3601 for that), so no list.
+# No satellites: not set up. Enigma2's own entries "automatic" and "nothing connected" (3600, 3601) are no satellite:
+# it sets up nothing for them. follows: it hangs on another tuner's motor, for which Enigma2 lists no satellites.
 MAX_SATS = 12
 
 
@@ -195,17 +196,16 @@ def _sat_setup(nimmanager, nim):
 	cfg = nimmanager.getNimConfig(nim.slot)
 	cfg = getattr(cfg, "dvbs", cfg)   # newer images keep satellite settings one level down
 	mode = str(cfg.configMode.value) if hasattr(cfg, "configMode") else ""
-	auto = False
-	if mode == "simple" and hasattr(cfg, "diseqcA"):
+	sats, follows = [], mode == "satposdepends"
+	if mode == "advanced":
 		try:
-			auto = int(cfg.diseqcA.value) in (3600, 3601)
-		except (TypeError, ValueError):
+			follows = int(cfg.advanced.sat[3607].lnb.value) != 0
+		except (AttributeError, KeyError, ValueError):
 			pass
-	sats = []
-	if mode not in ("nothing", "") and not auto:
+	if mode not in ("nothing", ""):
 		from .control import orbital
 		sats = [{"pos": orbital(s[0]), "name": s[1]} for s in nimmanager.getSatListForNim(nim.slot)]
-	return mode, auto, sats
+	return mode, sats, follows
 
 
 def tuner_setup(msg):
@@ -215,15 +215,15 @@ def tuner_setup(msg):
 		if getattr(nim, "empty", False):
 			continue
 		kind = _kind(nim)
-		mode, auto, sats = "", False, []
+		mode, sats, follows = "", [], False
 		try:
 			if kind == "satellite":
-				mode, auto, sats = _sat_setup(nimmanager, nim)
+				mode, sats, follows = _sat_setup(nimmanager, nim)
 		except Exception:
 			log.exception("tuner %d: setup not readable", nim.slot)
 		items.append({"slot": chr(ord("A") + nim.slot), "name": nim.friendly_full_description, "kind": kind,
-			"mode": mode, "auto": auto, "sats": sats[:MAX_SATS], "satCount": len(sats)})
-	log.info("tuner setup: %d tuners, %d with satellites", len(items), sum(1 for t in items if t["satCount"] or t["auto"]))
+			"mode": mode, "sats": sats[:MAX_SATS], "satCount": len(sats), "follows": follows})
+	log.info("tuner setup: %d tuners, %d with satellites", len(items), sum(1 for t in items if t["satCount"]))
 	return {"tuners": items}
 
 

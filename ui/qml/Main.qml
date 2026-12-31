@@ -153,7 +153,7 @@ Window {
                     Backend.changeVolume(action === "volumeUp" ? 1 : -1)
                 } else if (action === "mute") {
                     Backend.toggleMute()
-                } else if ((action === "guide" || action === "menu") && window.screenName === "Setup") {
+                } else if ((action === "guide" || action === "menu") && (window.screenName === "Setup" || DishBook.fromSetup)) {
                     // No shortcuts out of the setup wizard (Power and volume still work)
                 } else if (action === "guide") {
                     // Guide key opens the TV guide from any screen.

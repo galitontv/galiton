@@ -58,6 +58,7 @@ FocusScope {
             if (Backend.connected) {
                 Backend.loadBoxInfo()
                 Backend.loadAv()
+                Backend.loadDish()
             }
         }
     }
@@ -73,7 +74,20 @@ FocusScope {
         firstStart = Settings.deviceValue("setupDone") !== true
         Backend.loadBoxInfo()
         Backend.loadAv()
+        Backend.loadDish()
+        const back = Session.setupReturn
+        Session.setupReturn = ({})
+        if (back.step !== undefined) {   // from the dish, finder or scan page: the same step again
+            networkMissing = back.network
+            current = steps.findIndex(s => s.key === back.step)
+            Qt.callLater(focusStep)
+        }
         updateNetwork()
+    }
+    // Our own dish, finder and scan pages (bridge dish.py). They come back to this step
+    function openPage(name) {
+        Session.setupReturn = { step: currentKey, network: networkMissing }
+        openScreen(name)
     }
 
     // Each language card is written in its own language, whatever the menus are in now,
@@ -287,7 +301,8 @@ FocusScope {
               : page.currentKey === "password"
               ? qsTr("This password is needed to reach the box from a PC or phone. Without it, anyone on your network could control it.")
               : page.currentKey === "dish"
-              ? qsTr("The receiver needs to know which satellites your dish points at. For now this uses the receiver's own tuner settings.")
+              ? (DishBook.loaded ? qsTr("Say what your dish or aerial receives. The box tests the signal before anything is saved.")
+                                 : qsTr("The receiver needs to know which satellites your dish points at. For now this uses the receiver's own tuner settings."))
               : page.currentKey === "signal"
               ? qsTr("Adjust the dish until the card turns green. The signal is measured on the channel playing now.")
               : page.currentKey === "scan"
@@ -495,6 +510,7 @@ FocusScope {
         anchors.bottom: continueButton.top
         anchors.bottomMargin: Tokens.spaceM
         visible: page.currentKey === "dish"
+        onOpenPage: (name) => page.openPage(name)
         onToContinue: continueButton.forceActiveFocus()
     }
 
@@ -510,6 +526,7 @@ FocusScope {
         anchors.bottom: continueButton.top
         anchors.bottomMargin: Tokens.spaceM
         visible: page.currentKey === "signal"
+        onOpenPage: (name) => page.openPage(name)
         onToContinue: continueButton.forceActiveFocus()
     }
 
@@ -525,6 +542,7 @@ FocusScope {
         anchors.bottom: continueButton.top
         anchors.bottomMargin: Tokens.spaceM
         visible: page.currentKey === "scan"
+        onOpenPage: (name) => page.openPage(name)
         onToContinue: continueButton.forceActiveFocus()
     }
 
@@ -551,7 +569,7 @@ FocusScope {
         anchors.rightMargin: Tokens.spaceXL
         anchors.verticalCenter: continueButton.verticalCenter
         text: page.currentKey === "picture" ? qsTr("You can change this later: Settings, Picture & sound.")
-            : page.currentKey === "password" ? qsTr("You can change these later: Settings, Run setup again.")
+            : page.currentKey === "password" ? qsTr("You can change these later: Settings, System, Password & access.")
             : page.currentKey === "network" ? qsTr("No cable now? Skip: satellite TV works without a network.")
             : page.currentKey === "profile" ? qsTr("You can change this later: Settings, Profile.")
             : page.currentKey === "watch" ? qsTr("You can change these later: Settings, Run setup again.")
@@ -616,7 +634,9 @@ FocusScope {
 
     Keys.onPressed: (event) => {
         const action = Remote.action(event.key)
-        if (action === "down" && cards.activeFocus) {
+        if (passwordStep.busy && (action === "back" || action === "up")) {
+            event.accepted = true   // the box is saving: its answer belongs to this step
+        } else if (action === "down" && cards.activeFocus) {
             continueButton.forceActiveFocus()
             event.accepted = true
         } else if (action === "up" && continueButton.activeFocus) {

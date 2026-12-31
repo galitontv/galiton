@@ -235,6 +235,8 @@ def _set_web_login(on):
 	if owif is None:
 		log.warning("web interface not installed, login switch skipped")
 		return True
+	if not on and not owif.auth.value:
+		return True   # already off: a login the user keeps for HTTPS only stays
 	from Components.config import configfile
 	owif.auth.value = on
 	if hasattr(owif, "https_auth"):

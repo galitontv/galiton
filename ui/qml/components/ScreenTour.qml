@@ -937,7 +937,7 @@ Item {
             () => { press(Array(10).fill("down")); shot("20s3c-settings-channels-bottom") },
             // Programme guide (bridge 0.43.0): Last update's help, the switch, the time in half hours
             // (the EPG Import note goes once both use one time), Update now, then the fake set back
-            () => { press(Array(4).fill("up")); shot("20s3e-settings-guide-switch") },
+            () => { settingsRow("channels", r => r.key === "guideOn"); shot("20s3e-settings-guide-switch", 800) },
             () => { press(["ok"]); shot("20s3f-settings-guide-off") },
             () => { press(["ok", "down"]); shot("20s3g-settings-guide-time") },
             () => { press([Language.rtl ? "left" : "right", Language.rtl ? "left" : "right"]); shot("20s3h-settings-guide-time-changed") },
@@ -954,6 +954,37 @@ Item {
             () => { press(["ok"]); shot("20a-settings-profile-screen", 1200) },
             () => { press(["down", "down"]); shot("20a1-settings-profile-save-focused") },
             () => { press(["ok"]); shot("20a2-settings-after-profile-save", 1200) },
+            // The wizard's Password and Channel lists steps as pages of their own, and the way to the IPTV
+            // accounts (owner, 28 Dec): each opens, works and comes back to its row
+            () => { setupScenario(""); settingsRow("system", r => r.key === "access"); shot("20w1-settings-access-row", 800) },
+            () => { press(["ok"]); shot("20w2-settings-access-page", 1200) },
+            () => { press(["ok"]); shot("20w3-settings-access-keyboard") },
+            () => { press(["ok", "back", "down", "down", "ok"]); shot("20w4-settings-access-too-short") },
+            () => { press(["back"]); infobarCheck(screenLoader.item.focusedRow !== undefined, "access: Back leaves without saving"); shot("20w5-settings-access-back", 1200) },
+            () => { setupScenario("telnetStaysOn"); press(["ok"]); shot("20w6-settings-access-switches", 1200) },
+            () => { press([Language.rtl ? "left" : "right", "down", "down", "down", "ok"]); shot("20w7-settings-access-switch-failed", 1200) },
+            () => { infobarCheck(screenLoader.item.saved === false, "access: stays open after a failed switch"); setupScenario(""); press(["ok"]); shot("20w8-settings-access-saved", 900) },
+            () => { shot("20w9-settings-access-after-save", 2200) },
+            () => { infobarCheck(screenLoader.item.focusedRow !== undefined && screenLoader.item.focusedRow.key === "access", "access: Save returns to its row"); setupScenario("telnetStaysOn"); press(["ok"]); wait(900) },
+            // A new password and a switch that fails: hidden again after typing, no way out while saving, then only the switches are sent
+            () => { press(["ok"]); press(Array(8).fill("ok")); press(["down", "down", "down", "right", "right", "right", "right", "ok"]); press(Array(8).fill("ok")); press(["down", "down", "down", "right", "right", "ok"]); shot("20wa-settings-access-show") },
+            () => { press(["right", "right", "ok"]); shot("20wb-settings-access-hidden-again") },
+            () => { const a = findNamed(screenLoader.item, "accessStep"); infobarCheck(a && a.password.length === 8 && a.password === a.repeat, "access: both fields typed")
+                    press(["ok", "back", "menu", "guide"]); infobarCheck(win.screenName === "AccessScreen" && a.busy, "access: stays while the box saves"); shot("20wc-settings-access-password-saved-switch-failed", 1200) },
+            () => { const a = findNamed(screenLoader.item, "accessStep"); infobarCheck(a && a.passwordSaved && a.password === "" && a.repeat === "" && a.error !== "", "access: a saved password is cleared, the message stays")
+                    setupScenario(""); press(["ok"]); infobarCheck(a.busy && a.password === "", "access: tries again without the password"); wait(2800) },
+            () => { infobarCheck(win.screenName === "SettingsScreen", "access: back in Settings after the second try"); next() },
+            () => { settingsRow("channels", r => r.key === "lists"); shot("20x1-settings-lists-row", 800) },
+            () => { press(["ok"]); shot("20x2-settings-lists-page", 1500) },
+            () => { press([Language.rtl ? "left" : "right", "ok"]); shot("20x3-settings-lists-hidden") },
+            () => { press(["down", "down", "down", "down", "down", "down", "down"]); shot("20x4-settings-lists-edit-focused") },
+            () => { press(["down", Language.rtl ? "left" : "right"]); infobarCheck(screenLoader.item.activeFocus, "lists: the keys stay on the page"); press(["back"]); shot("20x5-settings-lists-back", 1200) },
+            () => { infobarCheck(screenLoader.item.focusedRow !== undefined && screenLoader.item.focusedRow.key === "lists", "lists: Back returns to its row")
+                    Settings.setValue("hiddenLists", []); Settings.setValue("startList", ""); next() },
+            () => { settingsRow("channels", r => r.key === "iptvAccounts"); shot("20y1-settings-iptv-accounts-row", 800) },
+            () => { press(["ok"]); shot("20y2-settings-iptv-app", 1500) },
+            () => { press(["back"]); shot("20y3-settings-iptv-back", 1200) },
+            () => { infobarCheck(screenLoader.item.focusedRow !== undefined && screenLoader.item.focusedRow.key === "iptvAccounts", "IPTV accounts: Back returns to its row"); next() },
             // Option lists in the help panel (owner, 27 Dec)
             ...optionHelpSteps("interface", "homeChannelTiles", 7, "20v1-settings-help-channel-tiles"),
             ...optionHelpSteps("interface", "homeAppTiles", 7, "20v2-settings-help-app-tiles"),
@@ -1045,7 +1076,8 @@ Item {
     function homeSteps(language) {
         const forward = () => Language.rtl ? "left" : "right"
         return [
-            () => { Language.setLanguage(language); next() },
+            // Both channel rows: these steps count the rows (a fresh profile starts with Recently watched + Apps)
+            () => { Language.setLanguage(language); Settings.setValue("homeRows", "both"); next() },
             // Bug 8: nothing plays (after a reboot with no last channel): the hero says so, OK opens Live TV
             () => { Backend.setIptvScenario("nothingPlays"); open("Home"); shot("01a-home-nothing-playing", 1200) },
             () => { infobarCheck(!screenLoader.item.leaveArmed, "home: nothing plays, Home stays (no leave timer)"); next() },
@@ -1548,6 +1580,7 @@ Item {
             // keyboard with a short password, the error on Continue, the switches, then a valid
             // password typed twice (eight q's) and Continue finishing to Home
             ...wizardSteps(language),
+            () => { if (Backend.setDishScenario) Backend.setDishScenario("old"); next() },   // this part: an older bridge, Enigma2's screens
             () => { Language.setLanguage(language); setupAt("password"); shot("22i-setup-password") },
             () => { press(["ok", "ok", "right", "right", "ok"]); shot("22j-setup-password-keyboard") },
             () => { press(["back", "down", "down", "ok"]); shot("22k-setup-password-too-short") },
@@ -1801,6 +1834,13 @@ Item {
         return [
             () => { Language.setLanguage(language); Backend.setPluginScenario(""); resetPins(); zapFavourite(1); next() },
             // Blue on live TV opens the Apps screen (DECISIONS "Apps screens redesign": layout B is the only one)
+            // IPTV opened from Home or Apps after IPTV accounts was left with the Guide key: not "Settings > IPTV"
+            () => { Session.settingsReturn = { category: "channels", index: 1 }; open("Apps")
+                    screenLoader.item.openApp({ kind: "app", key: "iptv", screen: "IptvApp" }); next() },
+            () => { infobarCheck(win.screenName === "IptvApp" && !screenLoader.item.fromSettings, "apps: IPTV opened from Apps is not a page of Settings")
+                    Session.settingsReturn = { category: "channels", index: 1 }; open("Home")
+                    screenLoader.item.openApp({ kind: "ours", key: "iptv", screen: "IptvApp" }); next() },
+            () => { infobarCheck(win.screenName === "IptvApp" && !screenLoader.item.fromSettings, "apps: IPTV opened from Home is not a page of Settings"); next() },
             () => { open("Watch"); press(["blue"]); shot("40-apps-from-watch-blue", 1500) },
             () => { press(["blue"]); shot("40a-apps-blue-closes", 1200) },
             () => { open("Apps"); shot("40s-apps-installed", 1500) },
@@ -2027,6 +2067,344 @@ Item {
         if (Backend.setTimerScenario)
             Backend.setTimerScenario(name)
     }
+    // Settings > Channels & tuner > Dish & tuners (DECISIONS "Plan for our own dish, signal finder and scan screens")
+    function dishCheck(ok, what) {
+        if (ok) {
+            log("dish: " + what)
+            return
+        }
+        log("CHECK FAILED dish: " + what)
+        ++infobarFailures
+    }
+    function dishSteps(language) {
+        const p = () => screenLoader.item, w = () => p().dishWindow
+        const fake = (name) => { if (Backend.setDishScenario) Backend.setDishScenario(name) }
+        const go = (key) => { p().onCard = false; p().at = p().rows.findIndex(r => r.key === key || (r.tuner && r.tuner.letter === key)) }
+        const side = (forward) => forward !== Language.rtl ? "right" : "left"
+        // From the tuner list to the satellites of tuner A
+        const satellites = (way) => { p().show("tuners", 0); press(["ok"]); go(way); press(["ok"]) }
+        return [
+            () => { Language.setLanguage(language); fake("old"); settingsRow("channels", r => r.screen === "tuners"); wait(300) },
+            () => { dishCheck(screenLoader.item.rows.some(r => r.screen === "tuners"), "an older bridge: Enigma2's screen as before"); fake("")
+                    settingsRow("channels", r => r.key === "dish"); shot("110a-settings-row") },
+            () => { press(["ok"]); shot("110b-tuners") },
+            () => { dishCheck(win.screenName === "DishScreen" && p().rows.length === 5, "three tuners, the search and the way out"); press(["down"]); shot("110c-same-dish") },
+            () => { go("C"); shot("110d-aerial-tuner") },
+            () => { go("scan"); shot("110e-search-row") },
+            () => { go("else"); shot("110e2-way-out"); },
+            () => { press(["ok"]); wait(400) },
+            () => { dishCheck(Backend.handoverScreen === "tuners", "Enigma2's own screen from the first page"); press(["back"]); wait(400) },
+            () => { go("A"); press(["ok"]); shot("110f-how") },
+            () => { dishCheck(p().view === "how" && p().current.key === "two", "starts at what is set up now"); go("else"); shot("110g-something-else") },
+            () => { press(["down"]); dishCheck(p().current.key === "one", "Down goes round"); go("two"); press(["ok"]); shot("110h-satellites") },
+            () => { dishCheck(p().view === "sats" && p().onCard && p().actions.current === "test", "nothing starts by itself: Test has the focus")
+                    press(["ok", "ok"]); shot("110i-testing", 450) },   // the second press comes too early to mean Stop
+            () => { dishCheck(p().testing && Backend.dishState.job === "test", "the test runs"); wait(1500) },
+            () => { shot("110j-found") },
+            () => { dishCheck(p().allFound && p().actions.current === "save", "both found: Save has the focus"); press([side(true)]); dishCheck(p().actions.current === "test", "Right: Test again")
+                    press([side(false), side(false)]); dishCheck(!p().onCard, "back to the list"); press(["ok"]); shot("110k-choose-satellite") },
+            () => { dishCheck(w().mode === "list" && w().items.length === 113, "all satellites: " + w().items.length); press(["channelDown", "channelDown"]); shot("110l-further-down") },
+            () => { press(["back"]); dishCheck(!w().shown && p().view === "sats", "Back closes the list only"); press(["down", "ok"]); wait(200) },
+            () => { press(["up", "up"]); dishCheck(w().at === 0, "the first entry: nothing on this input"); press(["ok"]); shot("110m-one-input-empty", 1600) },
+            () => { dishCheck(p().picked.length === 1 && p().tested, "one input empty, tested again"); go("input"); p().at = 1; press(["ok"]); wait(200) },
+            () => { press(["down", "ok"]); wait(200) },   // Astra 19.2, which is on input 1
+            () => { dishCheck(p().chosen["B"] === 192 && p().chosen["A"] === undefined && p().at === 0, "one satellite on one input only"); shot("110n-choose-the-other") },
+            () => { press(["back"]); dishCheck(p().view === "how", "Back: how it is connected"); press(["back"]); dishCheck(p().view === "tuners" && Backend.dish.tuners[0].inputs[1].pos === 130, "nothing was saved"); wait(200) },
+            // Crossed, another satellite, no signal, weak, no name
+            () => { fake("crossed"); satellites("two"); press(["ok"]); shot("111a-crossed", 1800) },
+            () => { dishCheck(p().crossed && p().current.key === "swap" && !p().onCard, "crossed: Swap has the focus"); press(["ok"]); shot("111b-swapped", 1800) },
+            () => { dishCheck(p().allFound && p().chosen["A"] === 130 && p().chosen["B"] === 192, "one press, tested again: right"); press(["ok"]); shot("111c-saved") },
+            () => { dishCheck(w().shown && Backend.dish.tuners[0].inputs[0].pos === 130, "saved, offers the search"); press([side(true), "ok"]); shot("111d-can-put-back") },
+            () => { dishCheck(!w().shown && p().view === "tuners" && p().rows.some(r => r.key === "before"), "the old setup can be put back"); go("before"); press(["ok"]); shot("111e-put-back-question") },
+            () => { press(["ok"]); shot("111f-put-back") },
+            () => { dishCheck(Backend.dish.tuners[0].inputs[0].pos === 192 && !p().rows.some(r => r.key === "before"), "as before"); press(["ok"]); fake("wrong"); satellites("two"); press(["ok"]); shot("111g-other-satellite", 1800) },
+            () => { dishCheck(p().better !== null && !p().crossed && p().current.key === "swap", "another satellite: use what the box found"); fake("none"); satellites("two"); press(["ok"]); shot("111h-no-signal", 1800) },
+            () => { dishCheck(p().tested && !p().allFound && p().buttons[0].key === "save" && p().actions.current !== "save", "no signal: Save anyway is there, not in focus"); fake("weak"); satellites("two"); press(["ok"]); shot("111i-weak", 1800) },
+            () => { fake("unknown"); satellites("two"); press(["ok"]); shot("111j-no-name", 1800) },
+            // The box says no, or stops
+            () => { fake("recording"); satellites("two"); press(["ok"]); shot("111k-recording") },
+            () => { dishCheck(p().notice !== "" && !p().testing, "refused while recording"); press([side(false)]); press(["ok"]); wait(200) },
+            // A good test, then another choice that is refused: the good answers do not count for it
+            () => { w().close(); fake(""); satellites("two"); press(["ok"]); wait(1800) },
+            () => { dishCheck(p().allFound, "found"); if (Backend.setDishScenario) Backend.setDishScenario("recording+"); p().chosen = { A: 192, B: 282 }; p().test(); wait(200) },
+            () => { dishCheck(p().notice !== "" && p().answers.length === 0 && !p().allFound && !p().buttons.some(b => b.key === "save"), "a refused test: no old answers, no Save"); wait(100) },
+            // The satellite list does not come: the page says so, OK asks again
+            () => { fake("noLists"); satellites("two"); wait(200) },
+            () => { p().onCard = false; p().at = 0; press(["ok"]); wait(200) },
+            () => { dishCheck(!w().shown && p().notice !== "", "no list: says so"); fake(""); press(["ok"]); wait(200) },
+            () => { dishCheck(w().shown && p().notice === "", "OK asks again"); press(["back"]); wait(100) },
+            () => { fake("recordingSoon"); satellites("two"); press(["ok"]); shot("111l-recording-soon") },
+            () => { fake("recordingStarts"); satellites("two"); press(["ok"]); shot("111m-recording-starts", 1200) },
+            () => { dishCheck(p().notice !== "" && !p().testing, "a recording ends the test and the page says so"); fake("slow"); satellites("two"); press(["ok"]); wait(500) },
+            () => { dishCheck(p().testing && p().actions.current === "stop", "Stop the test"); press(["ok"]); shot("111n-stopped") },
+            () => { dishCheck(!p().testing && p().buttons.length === 3, "stopped: test again or save anyway"); press(["ok"]); wait(400) },
+            () => { press(["back"]); wait(200) },
+            () => { dishCheck(Backend.dishState.job === "" && p().view === "how", "Back stops the test"); fake("notSaved"); satellites("two"); press(["ok"]); wait(1800) },
+            () => { press(["ok"]); shot("111o-not-saved") },
+            () => { dishCheck(w().shown && p().view === "sats", "not saved: says so and stays"); press(["ok"]); go("A"); fake(""); p().show("tuners", 0); press(["ok"]); go("nothing"); press(["ok"]); shot("111p-nothing-question") },
+            () => { press(["ok"]); shot("111q-another-tuner-follows") },
+            () => { dishCheck(w().shown && Backend.dish.tuners[0].how === "two", "another tuner uses this dish: refused"); press(["ok"]); wait(100) },
+            // The same dish as another tuner, one satellite, four
+            () => { p().show("tuners", 1); press(["ok"]); dishCheck(p().current.key === "same", "tuner B: same as another tuner"); press(["ok"]); shot("112a-same-as") },
+            () => { press(["ok"]); shot("112b-same-tested", 1800) },
+            () => { dishCheck(p().allFound && p().answers.length === 2, "tests the satellites of the other tuner"); fake("one"); p().show("tuners", 0); shot("112c-never-set-up") },
+            () => { press(["ok"]); dishCheck(p().rows.length === 5, "one tuner: no other to follow"); go("one"); press(["ok"]); shot("112d-first-satellite") },
+            () => { press(["ok"]); shot("112e-one-satellite", 1500) },
+            () => { dishCheck(p().allFound && p().rows.length === 1, "one satellite found"); press(["back"]); go("four"); press(["ok"]); wait(200) },
+            () => { dishCheck(p().rows.length === 4 && p().at === 1 && !p().onCard, "four inputs, the next empty one in focus"); shot("112f-four-inputs") },
+            () => { press([side(true), "ok"]); shot("112f2-the-rest-is-empty", 1500) },
+            () => { dishCheck(p().tested && ["B", "C", "D"].every(i => p().chosen[i] === 0) && p().buttons[0].key === "save", "inputs without an answer: shown as empty before Save"); wait(100) },
+            // Eight tuners with everything
+            () => { fake("motor"); p().show("tuners", 1); shot("112f2-copy-of-a-motor") },
+            () => { fake("eight"); p().show("tuners", 0); shot("112g-eight-tuners") },
+            () => { dishCheck(p().rows.length === 10, "eight tuners"); go("C"); shot("112h-motor") },
+            () => { go("D"); shot("112i-unicable") },
+            () => { press(["ok"]); dishCheck(p().view === "tuners", "a special setup is never opened here"); wait(400) },
+            () => { dishCheck(Backend.handoverScreen === "tuners", "but in Enigma2's own screen"); press(["back"]); wait(400) },
+            () => { p().show("tuners", 7); shot("112j-last-tuner") },
+            () => { p().show("tuners", 0); press(["ok"]); go("four"); press(["ok"]); press(["ok"]); shot("112k-four-tested", 3000) },
+            // Aerial
+            () => { fake(""); p().show("tuners", 2); press(["ok"]); shot("113a-aerial-how") },
+            () => { press(["ok"]); shot("113b-aerial-region") },
+            () => { press(["ok"]); shot("113c-aerial-found", 1300) },
+            () => { dishCheck(p().allFound, "the aerial has a signal"); go("country"); press(["ok"]); shot("113d-countries") },
+            () => { p().dishWindow.close(); go("region"); press(["ok"]); shot("113e-regions") },
+            () => { dishCheck(w().items.length === 2, "the regions of the country"); press(["back"]); fake("none"); p().show("tuners", 2); press(["ok"]); press(["ok"]); press(["ok"]); shot("113f-aerial-none", 1300) },
+            () => { fake("weak"); p().show("tuners", 2); press(["ok"]); press(["ok"]); press(["ok"]); shot("113f2-aerial-weak", 1300) },
+            () => { fake("before"); p().show("tuners", 0); shot("113g-older-setup") },
+            () => { fake(""); press(["back"]); wait(300) },
+            () => { dishCheck(win.screenName === "SettingsScreen", "Back: Settings"); wait(100) },
+        ]
+    }
+
+    // Settings > Channels & tuner > Signal finder. The pretend dish is turned over the satellite and a little too far
+    function finderSteps(language) {
+        const p = () => screenLoader.item
+        const fake = (name) => { if (Backend.setDishScenario) Backend.setDishScenario(name) }
+        const side = (forward) => forward !== Language.rtl ? "right" : "left"
+        const open = (name) => { win.show("SettingsScreen"); fake(name); settingsRow("channels", r => r.key === "finder"); press(["ok"]) }
+        return [
+            () => { Language.setLanguage(language); fake(""); settingsRow("channels", r => r.key === "finder"); shot("114a-settings-row") },
+            () => { press(["ok"]); shot("114b-starting", 60) },
+            () => { dishCheck(win.screenName === "FinderScreen" && p().sat.pos === 192 && p().tp === 35, "begins with the first satellite and a strong transponder"); wait(700) },
+            () => { dishCheck(p().running, "runs by itself"); shot("114c-no-signal", 200) },
+            () => { shot("114d-found", 1300) },
+            () => { dishCheck(p().locked && p().signalNow.sat === "found" && p().samples.length > 5, "locked, the right satellite"); wait(1500) },
+            () => { dishCheck(p().best > 75 && p().bestText.length > 0, "best " + p().best); shot("114e-too-far", 300) },
+            () => { press(["ok"]); dishCheck(p().best === 0 && p().samples.length === 0, "OK: best starts again"); press([side(true)]); wait(400) },
+            () => { dishCheck(p().sat.pos === 130, "Right: the next satellite"); press(["down", side(false), side(false)]); dishCheck(p().tp === 33 && p().waiting, "Left twice: two transponders back"); shot("114f-transponder", 1500) },
+            () => { dishCheck(p().running, "follows when the key rests"); press(["down", side(true)]); shot("114g-other-tuner", 1200) },
+            () => { dishCheck(p().slot === 1 && p().pos === 130 && p().running, "the same satellite on tuner B"); press([side(true)]); shot("114h-aerial", 3000) },
+            () => { dishCheck(p().aerial && p().cards.length === 3 && p().locked, "the aerial has no satellite card"); press(["down"]); shot("114i-advanced") },
+            () => { press(["ok"]); wait(400) },
+            () => { dishCheck(Backend.handoverScreen === "satfinder", "Advanced: Enigma2's own finder"); press(["back"]); wait(600) },
+            () => { dishCheck(Backend.dishState.job === "finder", "comes back and goes on"); press(["back"]); wait(300) },
+            () => { dishCheck(win.screenName === "SettingsScreen" && !Backend.dishState.job, "Back stops it"); open("wrong"); shot("114j-other-satellite", 2600) },
+            () => { dishCheck(p().signalNow.sat === "other", "another satellite"); open("unknown"); shot("114k-no-name", 2600) },
+            () => { open("none"); shot("114l0-still-trying", 450) },
+            () => { dishCheck(!p().answered && p().running, "too early for No signal"); open("none"); shot("114l-nothing", 1500) },
+            () => { dishCheck(p().answered && !p().locked, "now it says so"); wait(100) },
+            () => { p().choose(p().usable.find(t => t.kind === "aerial").slot, 0); shot("114l2-aerial-nothing", 1500) },
+            () => { open("recording"); shot("114m-recording", 600) },
+            () => { dishCheck(p().notice !== "", "refused, the page says why"); fake(""); press(["ok"]); wait(800) },
+            () => { dishCheck(p().running && p().notice === "", "OK: try again"); open("recordingStarts"); shot("114n-recording-starts", 3500) },
+            () => { dishCheck(p().notice !== "" && !p().running, "a recording ends it"); open("one"); shot("114o-not-set-up", 400) },
+            () => { dishCheck(p().nothing && p().cards.length === 1, "nothing set up: only Advanced"); open("eight"); shot("114p-long-names", 1500) },
+            () => { press([side(true)]); shot("114q-long-name", 1500) },
+            () => { dishCheck(p().usable.length === 2, "motor and Unicable stay with Enigma2: " + p().usable.length); press(["back"]); fake(""); wait(200) },
+        ]
+    }
+
+    // Settings > Channels & tuner > Automatic scan and Manual scan
+    // The wizard's Dish, Signal and Scan steps open our own pages and go on at the same step
+    function dishSetupSteps(language) {
+        const p = () => screenLoader.item
+        const fake = (name) => { if (Backend.setDishScenario) Backend.setDishScenario(name) }
+        const at = (key) => win.screenName === "Setup" && p().currentKey === key
+        return [
+            () => { Language.setLanguage(language); fake(""); setupScenario(""); Settings.setValue("watchMode", ""); setupAt("dish"); shot("117a-dish-step", 600) },
+            () => { press(["ok"]); shot("117b-dish-page") },
+            () => { dishCheck(win.screenName === "DishScreen" && DishBook.fromSetup, "our own page"); press(["menu"]); press(["guide"]); wait(300) },
+            () => { dishCheck(win.screenName === "DishScreen", "Menu and Guide do not leave the wizard"); press(["ok"]); shot("117c-how") },
+            () => { press(["back"]); press(["back"]); wait(400) },
+            () => { dishCheck(at("dish") && !DishBook.fromSetup, "Back: the Dish step again"); press(["down", "ok"]); shot("117d-signal-step", 1500) },
+            () => { dishCheck(at("signal"), "Continue: Signal"); press(["ok"]); wait(300) },
+            () => { dishCheck(win.screenName === "DishScreen", "Add another satellite: our page"); press(["back"]); wait(400) },
+            () => { dishCheck(at("signal"), "back at Signal"); press(["down", "ok"]); shot("117e-finder", 1500) },
+            () => { dishCheck(win.screenName === "FinderScreen", "our finder"); press(["back"]); wait(400) },
+            () => { dishCheck(at("signal"), "back at Signal"); press(["down", "down", "ok"]); shot("117f-scan-step", 800) },
+            () => { dishCheck(at("scan"), "Continue: Scan"); press([Language.rtl ? "left" : "right", "ok"]); wait(500) },
+            () => { dishCheck(win.screenName === "ScanScreen" && p().view === "manual", "Manual scan: one frequency"); press(["back"]); wait(200) },
+            () => { press(["back"]); wait(400) },
+            () => { dishCheck(at("scan"), "back at Scan"); press(["ok"]); wait(400) },
+            () => { dishCheck(p().view === "auto", "Automatic scan"); press(["ok"]); shot("117g-searching", 1500) },
+            () => { wait(3000) },
+            () => { dishCheck(p().fresh > 0, "found"); press(["ok"]); wait(500) },
+            () => { dishCheck(at("scan"), "Done: back at Scan"); press(["down", "ok"]); wait(500) },
+            () => { dishCheck(at("lists"), "Continue: Channel lists"); wait(100) },
+        ]
+    }
+    function scanSteps(language) {
+        const p = () => screenLoader.item, w = () => p().scanWindow
+        const fake = (name) => { if (Backend.setDishScenario) Backend.setDishScenario(name) }
+        const side = (forward) => forward !== Language.rtl ? "right" : "left"
+        const open = (name, key) => { win.show("SettingsScreen"); fake(name); settingsRow("channels", r => r.key === (key || "scan")); press(["ok"]) }
+        const type = (text) => press(text.split("").map(d => "digit" + d))
+        return [
+            () => { Language.setLanguage(language); fake("old"); settingsRow("channels", r => r.screen === "scan"); wait(300) },
+            () => { dishCheck(p().rows.some(r => r.key === "handover" && r.screen === "manualscan"), "an older bridge: Enigma2's scan as before"); fake("")
+                    settingsRow("channels", r => r.key === "handover" && r.screen === "manualscan"); shot("115a2-settings-way-out")
+                    dishCheck(["tuners", "satfinder", "scan", "manualscan"].every(s => p().rows.some(r => r.kind === "enigma2" && r.screen === s)), "Enigma2's four screens stay in Settings") },
+            () => { press(["ok"]); wait(400) },
+            () => { dishCheck(Backend.handoverScreen === "manualscan", "Enigma2's own scan opens"); press(["back"]); wait(400) },
+            () => { settingsRow("channels", r => r.key === "scan"); shot("115a-settings-row") },
+            () => { press(["ok"]); shot("115b-places") },
+            () => { dishCheck(win.screenName === "ScanScreen" && p().rows.length === 5 && p().onCard && p().actions.current === "search", "three places, Search now has the focus")
+                    press([side(false)]); press(["down", "ok"]); shot("115c-one-left-out") },
+            () => { dishCheck(p().wanted.length === 2, "one left out"); press(["ok"]); press(["down", "down"]); shot("115d-one-frequency-row") },
+            () => { press(["down"]); shot("115e-something-else") },
+            () => { press([side(true)]); dishCheck(p().onCard, "to the button"); press(["ok"]); shot("115f-searching", 900) },
+            () => { dishCheck(p().running && p().scan.percent > 0 && p().buttons[0].key === "stop", "searches: " + p().scan.percent + " %"); shot("115g-second", 700) },
+            () => { press(["back"]); shot("115h-stop-question") },
+            () => { dishCheck(w().shown && p().running, "Back asks first"); press(["ok"]); wait(3500) },
+            () => { dishCheck(!p().running && p().fresh > 0 && p().actions.current === "close", "finished: " + p().fresh); shot("115i-result") },
+            () => { press([side(true), "ok"]); wait(300) },
+            () => { dishCheck(!p().scan && p().wanted.length === 3, "Search again: from the start"); press(["ok"]); wait(1400) },
+            () => { press(["ok"]); press([side(true), "ok"]); shot("115j-stopped") },
+            () => { dishCheck(!p().running && p().ended === "stop", "stopped"); press(["ok"]); wait(300) },
+            () => { dishCheck(win.screenName === "SettingsScreen" && p().rows[p().rows.findIndex(r => r.key === "scan")] !== undefined, "Done: back to Settings"); open("known"); wait(300) },
+            () => { press(["ok"]); wait(4000) },
+            () => { dishCheck(p().fresh === 0 && p().scan.found > 0, "nothing new"); shot("115k-nothing-new") },
+            () => { open("none"); wait(300) },
+            () => { press(["ok"]); wait(4000) },
+            () => { dishCheck(p().buttons[0].key === "finder", "nothing found: offers the signal finder"); shot("115l-nothing-found") },
+            () => { press(["ok"]); wait(300) },
+            () => { dishCheck(win.screenName === "FinderScreen", "opens it"); open("failed"); wait(300) },
+            () => { press(["ok"]); wait(4000) },
+            () => { shot("115m-one-failed") },
+            () => { open("recording"); wait(300) },
+            () => { press(["ok"]); shot("115n-recording") },
+            () => { dishCheck(p().notice !== "" && !p().running && p().buttons.length === 1, "refused while recording"); open("recordingStarts"); wait(300) },
+            () => { press(["ok"]); wait(2600) },
+            () => { dishCheck(p().ended === "recording", "a recording ends it"); shot("115o-recording-starts") },
+            () => { open("motor"); shot("115o2-motor-only", 400) },
+            () => { dishCheck(p().places.length === 0 && p().rows.length === 1 && p().rows[0].key === "else", "a motor: Enigma2's own scan"); open("one"); shot("115p-not-set-up", 400) },
+            () => { dishCheck(p().places.length === 0 && p().rows.length === 2, "nothing set up"); press(["ok"]); wait(300) },
+            () => { dishCheck(win.screenName === "DishScreen", "to Dish & tuners"); open("eight"); shot("115q-long-names", 400) },
+            () => { press(["ok"]); shot("115r-long-names-searching", 1800) },
+            () => { dishCheck(p().scan.places.length === 4, "four satellites, the motor is left alone"); press(["ok"]); press([side(true), "ok"]); wait(300) },
+            // One frequency
+            () => { open("none", "manualscan"); wait(500) },
+            () => { p().mhz = 10780; p().pol = "V"; p().rate = 27500; p().system = "DVB-S2"; press([side(true), "ok"]); wait(3000) },
+            () => { dishCheck(p().buttons[0].key === "finder", "one frequency, nothing found: offers the finder"); press(["ok"]); wait(900) },
+            () => { dishCheck(win.screenName === "FinderScreen" && p().transponder.mhz === 10780 && p().transponder.pol === "V" && !p().instead, "the finder begins with that frequency"); press(["back"]); wait(500) },
+            () => { p().mhz = 10780; p().pol = "V"; p().rate = 22000; p().system = "DVB-S2"; press([side(true), "ok"]); wait(3000) },
+            () => { press(["ok"]); shot("116a0-not-in-the-list", 1500) },
+            () => { dishCheck(p().instead && p().tp === 35, "other numbers: the finder says that it shows another one"); press([side(true)]); dishCheck(!p().instead, "until the viewer chooses"); press(["back"]); wait(500) },
+            () => { dishCheck(win.screenName === "ScanScreen" && p().view === "manual", "back to one frequency"); press(["back"]); wait(300) },
+            () => { open("", "manualscan"); shot("116a-manual", 500) },
+            () => { dishCheck(p().view === "manual" && p().mhz === 11484 && p().rate > 0 && !p().onCard && p().current.key === "mhz", "starts with a strong transponder"); type("1149"); shot("116b-typing") },
+            () => { type("4"); dishCheck(p().mhz === 11494, "typed " + p().mhz); press(["down", "ok"]); dishCheck(p().pol === "H" || p().pol === "L", "OK: next polarisation " + p().pol)
+                    press(["down"]); type("22000"); press(["down", "ok", "ok"]); dishCheck(p().rate === 22000, "symbol rate"); shot("116c-typed") },
+            () => { press([side(true), "ok"]); shot("116d-searching", 700) },
+            () => { dishCheck(p().running && p().rows.length === 1, "one place"); wait(1200) },
+            () => { dishCheck(p().fresh > 0, "found"); shot("116e-result") },
+            () => { press([side(true), "ok"]); wait(300) },
+            () => { dishCheck(p().view === "manual" && p().mhz === 11494, "the numbers stay"); press([side(false)]); p().at = 1; type("13000"); press([side(true), "ok"]); shot("116f-not-possible") },
+            () => { dishCheck(p().notice !== "" && !p().running, "says what is possible"); press([side(false)]); p().at = 0; press(["ok"]); shot("116g-where") },
+            () => { press(["up", "ok"]); wait(300) },
+            () => { dishCheck(p().aerial && p().mhz === 474 && p().rows.length === 2, "the aerial: only a frequency"); shot("116h-aerial") },
+            () => { press(["back"]); dishCheck(p().view === "auto" && p().current.key === "one", "Back: all places"); press(["back"]); wait(300) },
+            () => { dishCheck(win.screenName === "SettingsScreen", "Back: Settings"); wait(100) },
+        ]
+    }
+
+    // Settings > Network (DECISIONS "Network page"): the page, an address by hand, the trial, Wi-Fi, the check
+    function networkCheck(ok, what) {
+        if (ok) {
+            log("network: " + what)
+            return
+        }
+        log("CHECK FAILED network: " + what)
+        ++infobarFailures
+    }
+    function networkSteps(language) {
+        const p = () => screenLoader.item, w = () => p().netWindow
+        const fake = (name) => { if (Backend.setNetworkScenario) Backend.setNetworkScenario(name) }
+        const type = (text) => press(text.split("").map(c => "digit" + c))
+        const go = (key) => { p().at = p().rows.findIndex(r => r.key === key) }
+        const side = (forward) => forward !== Language.rtl ? "right" : "left"
+        return [
+            () => { Language.setLanguage(language); fake("old"); settingsRow("network", r => r.screen === "network"); wait(300) },
+            () => { networkCheck(screenLoader.item.rows.some(r => r.screen === "network"), "an older bridge: Enigma2's screen as before"); fake("")
+                    settingsRow("network", r => r.key === "network"); shot("100a-settings-row") },
+            () => { press(["ok"]); shot("100b-cable") },
+            () => { networkCheck(win.screenName === "NetworkScreen" && p().rows.length === 4, "no Wi-Fi rows without Wi-Fi"); go("restart"); shot("100c-restart-row") },
+            // Fixed: the numbers of now are there, only the last one changes
+            () => { p().at = 0; press(["ok"]); shot("100d-automatic") },
+            () => { press([side(true)]); shot("100e-fixed") },
+            () => { networkCheck(w().text("ip") === "192.168.1.20" && w().text("dns1") === "192.168.1.1", "starts with the numbers of now")
+                    press(["down"]); type("50"); shot("100f-typing") },
+            () => { networkCheck(w().text("ip") === "192.168.1.50", "the last number typed over"); press(["red"]); type("19216810"); press(["right"]); type("50"); wait(100) },
+            () => { networkCheck(w().text("ip") === "192.168.10.50", "a whole address without dots: " + w().text("ip")); press(["red"]); type("10"); press(["right"]); type("0"); press(["right"]); type("0"); press(["right"]); type("7"); wait(100) },
+            () => { networkCheck(w().text("ip") === "10.0.0.7", "short numbers with Right: " + w().text("ip")); press(["red"]); type("192168150"); wait(100) },
+            () => { networkCheck(w().text("ip") === "192.168.150.", "a number that fits three digits: " + w().text("ip")); w().wrong = "ip"; w().row = 1; shot("100g-wrong-address") },
+            () => { press(["left"]); type("1"); press(["right"]); type("50"); networkCheck(w().text("ip") === "192.168.1.50", "corrected with Left"); w().wrong = "gateway"; w().row = 3; shot("100h-wrong-router") },
+            () => { press(["down", "down", "down", "ok"]); shot("100i-trying", 500) },
+            () => { networkCheck(w().view === "changing", "the box tries it"); shot("100j1-asking-router", 700) },
+            () => { networkCheck(w().view === "trial" && w().warningText === "" && w().buttons.map(b => b.key).join() === "undo", "asks the router first, without Keep"); shot("100j-keep", 1000) },
+            () => { networkCheck(w().view === "trial" && w().secondsLeft > 20 && w().buttons[0].key === "keep", "waits for Keep"); press(["volumeUp", side(true), "up", "down"]); networkCheck(w().view === "trial", "no key but Keep and Go back"); press(["ok"]); wait(1500) },
+            () => { networkCheck(!w().shown && p().ports[0].ip === "192.168.1.20" && p().ports[0].dhcp, "Go back: as before"); press(["ok", side(true), "down"]); type("50"); press(["down", "down", "down", "down", "down", "ok"]); wait(2200) },
+            () => { press(["ok"]); wait(400) },
+            () => { networkCheck(!w().shown && p().ports[0].ip === "192.168.1.50" && !p().ports[0].dhcp, "Keep: the new address stays"); shot("100k-kept") },
+            // What the box may answer
+            () => { fake("noRouter"); press(["ok", side(true), "down", "up", "up"]); press(["down", "down", "down", "down", "down", "down", "ok"]); shot("100l-no-router", 2200) },
+            () => { networkCheck(w().warningText !== "" && w().buttons[0].key === "undo", "says that the router does not answer, Go back first"); press(["back"]); wait(1500) },
+            () => { fake("inUse"); press(["ok", side(true)]); press(["down", "down", "down", "down", "down", "down", "ok"]); shot("100m-in-use", 1500) },
+            () => { networkCheck(w().view === "message", "address already used"); press(["ok"]); fake("noAddress"); press(["ok", "down", "ok"]); shot("100n-no-address", 1500) },
+            () => { press(["ok"]); fake("recording"); press(["ok", "down", "ok"]); shot("100o-recording") },
+            () => { networkCheck(w().view === "message" && !w().waiting, "refused while recording"); press(["back"]); networkCheck(!w().shown, "closed"); fake("recordingSoon"); press(["ok", "down", "ok"]); shot("100o1-recording-soon") },
+            () => { networkCheck(w().view === "message", "refused before a recording"); press(["ok"]); fake("notUsed"); press(["ok", "down", "ok"]); shot("100o2-not-used", 1500) },
+            () => { networkCheck(w().view === "message", "the box did not use the address"); press(["ok"]); fake("unfinished"); press(["ok", "down", "ok"]); shot("100o3-unfinished") },
+            () => { networkCheck(w().view === "message", "no new change over an unfinished one"); press(["ok"]); fake("offline"); press(["ok", "down", "ok"]); wait(1800) },
+            () => { press(["back"]); shot("100o4-back-offline", 1300) },
+            () => { networkCheck(w().view === "message", "back, but offline: says so"); press(["ok"]); fake("stuck"); press(["ok", "down", "ok"]); wait(1800) },
+            () => { press(["back"]); shot("100o5-stuck", 1300) },
+            () => { networkCheck(w().view === "message", "the files are not back: says so"); press(["ok"]); fake("offline"); go("restart"); press(["ok"]); shot("100o6-restart-offline", 1300) },
+            () => { networkCheck(w().view === "message", "restarted, but offline: says so"); press(["ok"]); networkCheck(!w().shown, "closed"); p().at = 0; fake("noCable"); shot("100p-no-cable") },
+            // The check
+            () => { go("check"); press(["ok"]); shot("100q-check-no-cable") },
+            () => { fake(""); go("check"); press(["ok"]); shot("100r-checking", 250) },
+            () => { shot("100s-check-fine") },
+            () => { networkCheck(p().check.steps.internet === true, "all four steps"); fake("noRouter"); go("check"); press(["ok"]); shot("100t-check-no-router", 1400) },
+            () => { fake("noInternet"); go("check"); press(["ok"]); shot("100u-check-no-internet", 1400) },
+            () => { fake(""); go("restart"); press(["ok"]); shot("100v-restarting", 400) },
+            () => { wait(900) },
+            // Wi-Fi
+            () => { networkCheck(!w().shown, "restarted without a message"); fake("wifi"); p().at = 1; shot("100w-with-wifi") },
+            () => { go("wifi"); press(["ok"]); shot("100x-searching", 250) },
+            () => { shot("100y-networks", 1200) },
+            () => { networkCheck(w().networks.length === 9, "nine networks"); press(["down", "down", "down", "down", "ok"]); shot("100z-too-old") },
+            () => { networkCheck(w().view === "message", "WEP is not offered"); press(["ok"]); networkCheck(!w().shown, "closed"); go("wifi"); press(["ok"]); wait(1200) },
+            () => { press(["down", "ok"]); wait(300) },
+            () => { networkCheck(w().view === "password", "asks the password"); press(["down", "down", "down", "right", "right", "right", "right", "right", "right", "ok"])
+                    networkCheck(w().view === "password" && w().wrong === "password", "an empty password is refused"); type("1234"); networkCheck(w().wrong === "", "typing again"); press(["ok"]); shot("101a-password-short") },
+            () => { networkCheck(w().view === "password" && w().wrong === "password", "at least 8 characters"); type("5678"); press(["ok"]); shot("101b-connecting", 500) },
+            () => { networkCheck(w().view === "changing", "tries the Wi-Fi"); shot("101c-wifi-keep", 1500) },
+            () => { press(["ok"]); wait(400) },
+            () => { networkCheck(!w().shown && p().ports.find(a => a.wifi).ip !== "" && !p().ports.find(a => !a.wifi).on, "on Wi-Fi, the cable off"); p().at = 1; shot("101d-on-wifi") },
+            () => { networkCheck(p().activeFocus, "the page has the keys again"); press(["up"]); shot("101e-cable-off") },
+            () => { fake("wifi"); go("wifi"); press(["ok"]); wait(1200) },
+            () => { press(["down", "down", "down", "down", "down", "down", "down", "down", "down"]); shot("101f-other-network") },
+            () => { press(["ok"]); shot("101g-type-the-name") },
+            () => { networkCheck(w().view === "name", "a hidden network"); press(["back"]); networkCheck(!w().shown && p().activeFocus, "Back closes the keyboard"); fake("noNetworks"); go("wifi"); press(["ok"]); shot("101h-none-found", 1200) },
+            () => { press(["back"]); wait(100) },
+            () => { fake("wifi"); w().ssid = "Home sweet home"; w().port = p().wifiPort; w().join("wrong password"); shot("101i-wrong-password", 1500) },
+            () => { networkCheck(w().view === "message", "wrong password: says so"); press(["ok"]); go("enigma2"); shot("101j-enigma2-row") },
+            () => { fake(""); open("Home"); next() },
+        ]
+    }
+
     function timerSteps(language) {
         const page = () => screenLoader.item
         const ids = () => TimerBook.all.map(t => t.id + t.state).join()
@@ -2520,6 +2898,15 @@ Item {
               : shotsPart === "iptvrec" ? iptvRecordSteps("en").concat(iptvRecordSteps("fr"), iptvRecordSteps("ar"))
               : shotsPart === "tuner" ? tunerSteps("en").concat(tunerSteps("fr"), tunerSteps("ar"))
               : shotsPart === "recordings" ? recordingSteps("en").concat(recordingSteps("fr"), recordingSteps("ar"))
+              : ["dish-en", "dish-fr", "dish-ar"].includes(shotsPart) ? dishSteps(shotsPart.slice(5))
+              : shotsPart === "dish" ? dishSteps("en").concat(dishSteps("fr"), dishSteps("ar"))
+              : ["finder-en", "finder-fr", "finder-ar"].includes(shotsPart) ? finderSteps(shotsPart.slice(7))
+              : shotsPart === "finder" ? finderSteps("en").concat(finderSteps("fr"), finderSteps("ar"))
+              : ["scan-en", "scan-fr", "scan-ar"].includes(shotsPart) ? scanSteps(shotsPart.slice(5))
+              : ["dishsetup-en", "dishsetup-fr", "dishsetup-ar"].includes(shotsPart) ? dishSetupSteps(shotsPart.slice(10))
+              : shotsPart === "dishsetup" ? dishSetupSteps("en").concat(dishSetupSteps("fr"), dishSetupSteps("ar"))
+              : shotsPart === "scan" ? scanSteps("en").concat(scanSteps("fr"), scanSteps("ar"))
+              : shotsPart === "network" ? networkSteps("en").concat(networkSteps("fr"), networkSteps("ar"))
               : shotsPart === "timers" ? timerSteps("en").concat(timerSteps("fr"), timerSteps("ar"))
               : shotsPart === "guide" ? guideSteps("en").concat(guideSteps("fr"), guideSteps("ar"))
               : shotsPart === "plugins" ? pluginSteps("en").concat(pluginSteps("fr"), pluginSteps("ar"))

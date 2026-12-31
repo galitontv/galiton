@@ -126,6 +126,13 @@ public:
     QVariantMap guideSettings() const override { return m_guideSettings; }
     QVariantMap timers() const override { return m_timers; }
     void loadTimers() override;
+    QVariantMap network() const override { return m_network; }
+    void loadNetwork() override;
+    bool networkRequest(const QString &what, const QVariantMap &fields) override;
+    QVariantMap dish() const override { return m_dish; }
+    QVariantMap dishState() const override { return m_dishState; }
+    void loadDish() override;
+    bool dishRequest(const QString &what, const QVariantMap &fields) override;
     QVariantMap recordings() const override { return m_recordings; }
     void loadRecordings(bool fresh) override;
     void loadRecordingInfo(const QString &id) override;
@@ -202,6 +209,10 @@ private:
     QVariantMap m_sleepTimer;
     QVariantMap m_guideSettings;  // Programme guide rows (guide_settings.py)
     QVariantMap m_timers;         // Enigma2's timers (timers.py)
+    QVariantMap m_network;        // the box's network (network.py)
+    void takeDish(const QVariantMap &answer);
+    QVariantMap m_dish;           // how the tuners are set up (dish.py)
+    QVariantMap m_dishState;      // the dish test, signal finder or scan that runs
     QVariantMap m_recordings;     // the recordings on the drives (recordings.py)
     QVariantMap m_boxSettings;  // Enigma2 settings shown in our Settings (boxsettings.py)   // the box's sleep timer (power.py), kept current by its events
     QString m_handover;   // Enigma2 screen in control now, or empty
@@ -233,6 +244,7 @@ private:
     QVariantMap m_av;        // last "avSettings" answer
     QVariantMap m_volume;    // { level, muted } from the last volume answer
     void sendSecurity(const QVariantMap &params);
+    bool m_securityPending = false;   // one change at a time: the answer carries no name of who asked
     QVariantMap m_security;  // last "securityStatus" answer
     QVariantMap m_store;          // last "storeStatus" answer or "store" event
     void storeRequest(const QString &type, const QVariantMap &params);

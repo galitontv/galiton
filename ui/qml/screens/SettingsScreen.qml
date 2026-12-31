@@ -213,6 +213,7 @@ FocusScope {
     readonly property bool epgImportOffered: !!Backend.guideSettings.epgimport
     // Telnet and FTP: once the box told how the switch stands (never with OpenWebif on the PC)
     readonly property bool telnetOffered: (Backend.kind === "bridge" || Backend.kind === "fake") && Backend.security.telnetFtp !== undefined
+    readonly property bool accessOffered: (Backend.kind === "bridge" || Backend.kind === "fake") && Backend.security.webLogin !== undefined
     property bool telnetAsked: false   // sent, no answer yet
     property bool telnetWanted: false
     // IPTV playback rows: a bridge that answers iptvPlayer (0.66) and has exteplayer3 to switch to
@@ -295,18 +296,41 @@ FocusScope {
         // the same screens the setup wizard opens). Satfinder and the manual scan need a tuner with a
         // satellite set up; the bridge says so and a notice explains it.
         const scan = qsTr("Satellites & scan"), lists = qsTr("Channel lists")
-        list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "tuners", label: qsTr("Satellite & tuner setup"),
+        // Our own pages (bridge dish.py); Enigma2's screens only with an older bridge
+        const dishPages = Backend.dish.loaded === true
+        if (dishPages)
+            list.push({ cat: "channels", group: scan, kind: "action", key: "dish", label: qsTr("Dish & tuners"),
+                        help: qsTr("Which satellites your dish points at and how each tuner is connected. The box tests it before you save, and the setup from before can be put back.") })
+        else
+            list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "tuners", label: qsTr("Satellite & tuner setup"),
                     help: qsTr("Which satellites your dish points at and how each tuner is connected. Change it when you add a dish, a satellite or a cable.") })
-        list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "satfinder", label: qsTr("Signal finder"),
+        if (dishPages)
+            list.push({ cat: "channels", group: scan, kind: "action", key: "finder", label: qsTr("Signal finder"),
                     help: qsTr("Shows signal strength and quality while you turn your dish. Live TV stops while it is open and comes back afterwards.") })
-        list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "scan", label: qsTr("Automatic scan"),
+        else
+            list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "satfinder", label: qsTr("Signal finder"),
+                    help: qsTr("Shows signal strength and quality while you turn your dish. Live TV stops while it is open and comes back afterwards.") })
+        const scanKind = dishPages ? "action" : "enigma2"
+        list.push({ cat: "channels", group: scan, kind: scanKind, key: dishPages ? "scan" : "handover", screen: "scan", label: qsTr("Automatic scan"),
                     help: qsTr("Searches your satellites for new and changed channels. Live TV stops while the scan runs and comes back afterwards.") })
-        list.push({ cat: "channels", group: scan, kind: "enigma2", key: "handover", screen: "manualscan", label: qsTr("Manual scan"),
+        list.push({ cat: "channels", group: scan, kind: scanKind, key: dishPages ? "manualscan" : "handover", screen: "manualscan", label: qsTr("Manual scan"),
                     help: qsTr("Searches one frequency that you type in, for channels the automatic scan did not find. Live TV stops while it runs.") })
         // Signal of the channel playing now (DECISIONS "five simple settings"): read only, asked once a
         // second while the page is open (bridge "tunerSignal", as the wizard's Signal step); never retunes
         list.push({ cat: "channels", group: scan, kind: "info", key: "signal", label: qsTr("Signal information"),
                     help: "" })   // the help panel asks signalHelp() itself (a row list rebuilt every second would flicker)
+        // The way out while our own pages have not met many dishes yet (owner, 28 Dec): Enigma2's screens stay in sight
+        if (dishPages) {
+            const theirs = qsTr("If a page above does not work for you"), asBefore = qsTr("The receiver's own screen, as before. Use it if our page does not find your signal or does not know your setup.")
+            list.push({ cat: "channels", group: theirs, kind: "enigma2", key: "handover", screen: "tuners", label: qsTr("Satellite & tuner setup"), help: asBefore },
+                      { cat: "channels", group: theirs, kind: "enigma2", key: "handover", screen: "satfinder", label: qsTr("Signal finder"), help: asBefore },
+                      { cat: "channels", group: theirs, kind: "enigma2", key: "handover", screen: "scan", label: qsTr("Automatic scan"), help: asBefore },
+                      { cat: "channels", group: theirs, kind: "enigma2", key: "handover", screen: "manualscan", label: qsTr("Manual scan"),
+                        help: asBefore + " " + qsTr("It can also delete old channels: look at its options before you start.") })
+        }
+        // The wizard's Channel lists step as a page of its own (owner, 28 Dec)
+        list.push({ cat: "channels", group: lists, kind: "action", key: "lists", label: qsTr("Your channel lists"),
+                    help: qsTr("Choose which lists you see in the channel list and the guide, and which one opens first. Only for your profile: nothing is deleted on the box.") })
         list.push({ cat: "channels", group: lists, kind: "enigma2", key: "handover", screen: "channels", label: qsTr("Edit channel lists"),
                     help: qsTr("Opens the receiver's own channel list. Press Menu there to add, move or remove channels, favourites and bouquets.") })
         list.push({ cat: "channels", group: lists, kind: "choice", key: "logoStyle", label: qsTr("Channel logos"),
@@ -317,7 +341,7 @@ FocusScope {
         if (guideOffered) {
             const guide = qsTr("Programme guide")
             list.push({ cat: "channels", group: guide, kind: "choice", key: "guideOn", label: qsTr("Update the guide automatically"),
-                        help: qsTr("Once a day the box fetches the TV guide: from the guide sources you chose for satellite and terrestrial channels, and from your internet TV providers. The box must be on or in standby at that time; if it was off, internet channels catch up a few minutes after it starts.") })
+                        help: qsTr("Once a day the box fetches the TV guide: from the guide sources you chose for satellite and terrestrial channels, and from your internet TV providers. The box must be on or in standby at that time; if it was off, internet channels catch up a few minutes after it starts. A guide that covers only a few hours is loaded again before it runs out.") })
             list.push({ cat: "channels", group: guide, kind: "choice", key: "guideTime", label: qsTr("Update time"), help: "" })
             if (epgImportOffered)
                 list.push({ cat: "channels", group: guide, kind: "enigma2", key: "handover", screen: "epgsources", label: qsTr("Guide sources"),
@@ -327,6 +351,9 @@ FocusScope {
             list.push({ cat: "channels", group: guide, kind: "info", key: "guideLast", label: qsTr("Last update"), help: "" })
         }
 
+        if (Session.iptvShown)
+            list.push({ cat: "channels", group: qsTr("IPTV playback"), kind: "action", key: "iptvAccounts", label: qsTr("IPTV accounts"),
+                        help: qsTr("Opens the IPTV app: add, change, refresh or remove the accounts from your own provider.") })
         // IPTV playback (bridge 0.66): for the whole box, not per profile (the player depends on the stream
         // and the box, not on who watches). A channel's own pick is made in the infobar's Player panel (Green).
         if (playerOffered) {
@@ -404,8 +431,13 @@ FocusScope {
 
         if ((Backend.boxInfo.network || []).length > 0)
             list.push({ cat: "network", kind: "info", key: "connection", label: qsTr("Connection"), help: networkText() })
-        list.push({ cat: "network", kind: "enigma2", key: "handover", screen: "network", label: qsTr("Network setup"),
-                    help: qsTr("Wired and Wi-Fi settings, in the receiver's own network screen. While the network restarts, the box is offline for a moment.") })
+        // Our own page; Enigma2's screen only with an older bridge
+        if (Backend.network.loaded === true)
+            list.push({ cat: "network", kind: "action", key: "network", label: qsTr("Network setup"),
+                        help: qsTr("Address, Wi-Fi and a check of the connection. A change is tried first: if it does not work, the box goes back by itself.") })
+        else
+            list.push({ cat: "network", kind: "enigma2", key: "handover", screen: "network", label: qsTr("Network setup"),
+                        help: qsTr("Wired and Wi-Fi settings, in the receiver's own network screen. While the network restarts, the box is offline for a moment.") })
         // Telnet and FTP (the wizard's Password step has the same switch): off on every new box
         if (telnetOffered)
             list.push({ cat: "network", kind: "choice", key: "telnetFtp", label: qsTr("Telnet and FTP"),
@@ -469,6 +501,11 @@ FocusScope {
         if (Backend.boxInfo.multiboot === true)
             list.push({ cat: "system", group: power, kind: "enigma2", key: "handover", screen: "multiboot", label: qsTr("Start another image"),
                         help: qsTr("For a box with more than one image. Choose one in the receiver's own list, and the box restarts with it. To come back, choose %1 in the other image's multiboot menu. Careful: the yellow button there deletes an image.").arg(Branding.name) })
+        // The wizard's Password step as a page of its own (owner, 28 Dec). Only once the box told its
+        // switches: Save sends all of them, never a guess
+        if (accessOffered)
+            list.push({ cat: "system", group: qsTr("Security"), kind: "action", key: "access", label: qsTr("Password & access"),
+                        help: qsTr("Change the password of the box, and choose what may reach it from your home network: the web interface, SSH, Telnet and FTP.") })
         const updates = qsTr("Setup and updates")
         list.push({ cat: "system", group: updates, kind: "action", key: "setup", label: qsTr("Run setup again"),
                     help: qsTr("Opens the first-start setup. Nothing changes until you choose something there, and Back brings you here.") })
@@ -580,6 +617,8 @@ FocusScope {
     // ---- Receiver details, asked from the box once when Settings opens and after Enigma2's screens ----
     function readBox() {
         Backend.loadBoxInfo()
+        Backend.loadNetwork()
+        Backend.loadDish()
         Backend.loadAv()
         Backend.loadTunerSetup()
         Backend.loadServiceCounts()
@@ -758,10 +797,8 @@ FocusScope {
         const t = tuners.find(x => x.kind === "satellite" && x.mode !== "nothing") || null
         if (!t)
             return tuners.length > 0 ? qsTr("No dish settings needed") : ""
-        if (t.auto)
-            return qsTr("Tuner %1: found automatically").arg(ltr(t.slot))
-        if (!t.satCount)
-            return qsTr("Not set up yet")
+        if (!t.satCount)   // names the tuner: the aerial beside it may well be set up
+            return qsTr("Tuner %1: %2").arg(ltr(t.slot)).arg(t.follows ? qsTr("Uses another tuner's dish") : qsTr("Not set up yet"))
         const s = t.sats[0]
         // Each piece isolated, so the Latin names and numbers keep their order in Arabic
         let text = qsTr("Tuner %1: %2").arg(ltr(t.slot)).arg(ltr(String(s.name).split(" ")[0] + " " + position(s.pos)))
@@ -926,6 +963,10 @@ FocusScope {
             return appsScreenName(Settings.value("appsScreen", "classic"))
         if (row.key === "uiResolution")
             return Session.sharpnessName(sharpnessPicked || uiResolution.mode)
+        if (row.key === "dish")
+            return tunerValue()
+        if (row.key === "scan" || row.key === "manualscan")
+            return enigma2Value(row.key)
         if (row.key === "boxHost")
             return boxHost || qsTr("Not set")
         if (row.key === "connection")
@@ -1172,8 +1213,23 @@ FocusScope {
             openFromPage("Recordings")
         } else if (row.key === "timers" && step === 0) {
             openFromPage("Timers")
+        } else if (row.key === "network" && step === 0) {
+            openFromPage("NetworkScreen")
+        } else if (row.key === "dish" && step === 0) {
+            openFromPage("DishScreen")
+        } else if (row.key === "finder" && step === 0) {
+            openFromPage("FinderScreen")
+        } else if ((row.key === "scan" || row.key === "manualscan") && step === 0) {
+            Session.scanManual = row.key === "manualscan"
+            openFromPage("ScanScreen")
         } else if (row.key === "feeds" && step === 0) {
             openFromPage("Feeds")
+        } else if (row.key === "access" && step === 0) {
+            openFromPage("AccessScreen")
+        } else if (row.key === "lists" && step === 0) {
+            openFromPage("ListsScreen")
+        } else if (row.key === "iptvAccounts" && step === 0) {
+            openFromPage("IptvApp")
         } else if (row.key === "profile" && step === 0) {
             openFromPage("ProfileScreen")
         } else if (row.key === "setup" && step === 0) {
@@ -1249,7 +1305,7 @@ FocusScope {
             if (ok && testMode)
                 page.showNotice(qsTr("This box is in test mode, nothing was changed."))
             else if (error === "password needed")
-                page.showNotice(qsTr("Choose a box password first, in System > Run setup again."))
+                page.showNotice(qsTr("Choose a box password first, in System > Password & access."))
             else if (error.startsWith("not switched"))
                 page.showNotice((page.telnetWanted ? qsTr("Telnet and FTP did not start.") : qsTr("Telnet and FTP are still on."))
                                 + " " + qsTr("Restart the box and check again."))

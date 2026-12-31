@@ -2,7 +2,7 @@ import QtQuick
 import NoNameOS
 
 // Setup wizard step 3, Dish: one card per tuner saying what it is set up for (read-only), and a
-// button that opens Enigma2's own tuner setup (handover "tuners", until we build our own). Exit
+// button that opens our own Dish & tuners page, or with an older bridge Enigma2's (handover "tuners"). Back or Exit
 // there brings the viewer back here and the cards refresh. Continue always works: viewers with
 // internet channels only need no dish. Decisions: docs/DECISIONS.md "Setup wizard".
 FocusScope {
@@ -13,6 +13,7 @@ FocusScope {
     property bool openFailed: false   // the tuner setup did not open
 
     signal toContinue()
+    signal openPage(string name)   // one of our own pages
 
     function focusFirst() {
         setupButton.forceActiveFocus()
@@ -42,10 +43,8 @@ FocusScope {
             return [qsTr("No dish settings needed"), true]
         if (t.mode === "nothing")
             return [qsTr("Not used"), false]
-        if (t.auto)
-            return [qsTr("Satellite found automatically"), true]
         if (!t.satCount)
-            return [qsTr("Not set up yet"), false]
+            return t.follows ? [qsTr("Uses another tuner's dish"), true] : [qsTr("Not set up yet"), false]
         const shown = t.sats.slice(0, 2).map(s => "⁦" + position(s.pos) + "⁩ " + shortName(s.name))
         let text = shown.join(" · ")
         if (t.satCount > 2)
@@ -189,7 +188,9 @@ FocusScope {
                 const action = Remote.action(event.key)
                 if (action === "ok") {
                     step.openFailed = false
-                    if (!Backend.handover("tuners"))
+                    if (DishBook.loaded)
+                        step.openPage("DishScreen")
+                    else if (!Backend.handover("tuners"))
                         console.warn("Dish step: tuner setup could not open")
                     event.accepted = true
                 } else if (action === "down") {
@@ -202,6 +203,7 @@ FocusScope {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - setupButton.width - parent.spacing
             text: step.openFailed ? qsTr("This screen could not open on the box. Try again, or continue.")
+                : DishBook.loaded ? qsTr("Choose your satellites or your region, test and save. Back brings you here again.")
                                   : qsTr("Opens the receiver's own tuner settings. Press Exit there to come back here.")
             color: step.openFailed ? Tokens.rec : Tokens.textSecondary
             font.family: Tokens.fontFamily
